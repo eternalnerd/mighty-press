@@ -8,7 +8,9 @@ const maps = new URL( '../../schema/blocks/', import.meta.url );
 
 for ( const file of readdirSync( dir ).sort() ) {
 	const fixture = JSON.parse( readFileSync( new URL( file, dir ) ) );
-	const map = JSON.parse( readFileSync( new URL( fixture.map + '.json', maps ) ) );
+	const map = JSON.parse(
+		readFileSync( new URL( fixture.map + '.json', maps ) )
+	);
 	test( `${ file }: ${ fixture.name }`, () => {
 		assert.equal(
 			generate( map, fixture.attributes, fixture.id, fixture.customCss ),

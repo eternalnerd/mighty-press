@@ -1,0 +1,6 @@
+// Editor canvas (inside the iframe). Blocks hidden on the current preview
+// device stay editable but faded.
+.is-mighty-press-hidden {
+	opacity: 0.35;
+	outline: 1px dashed currentcolor;
+}

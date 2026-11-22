@@ -40,7 +40,11 @@ export function generate( map, attributes, id, customCss = '' ) {
 	}
 
 	const root = selector( map.base, id );
-	const buckets = { desktop: new Map(), tablet: new Map(), mobile: new Map() };
+	const buckets = {
+		desktop: new Map(),
+		tablet: new Map(),
+		mobile: new Map(),
+	};
 
 	for ( const rule of map.rules || [] ) {
 		const value = getPath( attributes, rule.attr );
@@ -69,7 +73,10 @@ export function generate( map, attributes, id, customCss = '' ) {
 		if ( block === '' ) {
 			continue;
 		}
-		css += MEDIA[ device ] === '' ? block : MEDIA[ device ] + '{' + block + '}';
+		css +=
+			MEDIA[ device ] === ''
+				? block
+				: MEDIA[ device ] + '{' + block + '}';
 	}
 
 	return css + scopeCustomCss( customCss || '', root );
@@ -150,7 +157,9 @@ function declarations( rule, value ) {
 					continue;
 				}
 				const name = type === 'corners' ? CORNERS[ side ] : side;
-				out.push( property.replace( '{side}', name ) + ':' + css + ';' );
+				out.push(
+					property.replace( '{side}', name ) + ':' + css + ';'
+				);
 			}
 			return out;
 		}

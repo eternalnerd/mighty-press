@@ -1,0 +1,66 @@
+<?php
+/**
+ * Global assets: token stylesheet, utilities, editor data.
+ *
+ * @package MightyPress
+ */
+
+namespace MightyPress;
+
+use MightyPress\Tokens\Store;
+
+/**
+ * Enqueues CSS shared by every block on the front end and in the editor iframe.
+ */
+final class Assets {
+
+	/**
+	 * Register hooks.
+	 */
+	public static function register(): void {
+		// Fires on the front end and inside the editor iframe.
+		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_shared' ) );
+		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_editor' ) );
+	}
+
+	/**
+	 * Token stylesheet and global utilities.
+	 */
+	public static function enqueue_shared(): void {
+		$sheet = Store::stylesheet();
+		if ( isset( $sheet['url'] ) ) {
+			wp_enqueue_style( 'mighty-press-tokens', $sheet['url'], array(), $sheet['version'] );
+		} else {
+			wp_register_style( 'mighty-press-tokens', false, array(), $sheet['version'] );
+			wp_add_inline_style( 'mighty-press-tokens', $sheet['inline'] );
+			wp_enqueue_style( 'mighty-press-tokens' );
+		}
+
+		$global = MIGHTY_PRESS_DIR . 'build/global.css';
+		if ( is_readable( $global ) ) {
+			wp_enqueue_style( 'mighty-press-global', MIGHTY_PRESS_URL . 'build/global.css', array( 'mighty-press-tokens' ), (string) filemtime( $global ) );
+		}
+
+		if ( is_admin() ) {
+			$canvas = MIGHTY_PRESS_DIR . 'build/editor-canvas.css';
+			if ( is_readable( $canvas ) ) {
+				wp_enqueue_style( 'mighty-press-editor-canvas', MIGHTY_PRESS_URL . 'build/editor-canvas.css', array( 'mighty-press-global' ), (string) filemtime( $canvas ) );
+			}
+		}
+	}
+
+	/**
+	 * Expose resolved tokens to the block editor as `window.mightyPress`.
+	 */
+	public static function enqueue_editor(): void {
+		$data = array(
+			'tokens'       => Store::resolved(),
+			'canCustomCss' => current_user_can( 'unfiltered_html' ),
+		);
+		$ui   = MIGHTY_PRESS_DIR . 'build/editor-ui.css';
+		if ( is_readable( $ui ) ) {
+			wp_enqueue_style( 'mighty-press-editor-ui', MIGHTY_PRESS_URL . 'build/editor-ui.css', array( 'wp-components' ), (string) filemtime( $ui ) );
+		}
+		wp_add_inline_script( 'wp-blocks', 'window.mightyPress = ' . wp_json_encode( $data, JSON_FORCE_OBJECT ) . ';', 'before' );
+	}
+}

@@ -1,0 +1,47 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/spacer",
+	"version": "0.1.0",
+	"title": "Spacer",
+	"category": "mighty-press",
+	"description": "Responsive vertical space.",
+	"textdomain": "mighty-press",
+	"keywords": [
+		"gap",
+		"space"
+	],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"height": {
+			"type": "object",
+			"default": {
+				"desktop": {
+					"token": "space.12"
+				}
+			}
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"editorStyle": "file:./index.css"
+}

@@ -1,5 +1,5 @@
 {
-	"name": "button hover, corners and typography",
+	"name": "button colors as variables, corners and typography",
 	"map": "button",
 	"id": "btn00001",
 	"attributes": {
@@ -45,5 +45,5 @@
 			"mobile": "full"
 		}
 	},
-	"expected": ":root .mighty-press-button.mighty-press-block-btn00001{font-size:var(--mighty-press-size-text-lg);font-weight:600;text-transform:uppercase;background-color:var(--mighty-press-color-primary);border-top-left-radius:var(--mighty-press-radius-md);border-top-right-radius:var(--mighty-press-radius-md);border-bottom-right-radius:0;border-bottom-left-radius:0;}:root .mighty-press-button.mighty-press-block-btn00001:hover{background-color:var(--mighty-press-color-primary-hover);}@media (max-width:767px){:root .mighty-press-button.mighty-press-block-btn00001{font-size:var(--mighty-press-size-text-base);width:100%;}}"
+	"expected": ":root .mighty-press-button.mighty-press-block-btn00001{font-size:var(--mighty-press-size-text-lg);font-weight:600;text-transform:uppercase;--mighty-press-button-bg:var(--mighty-press-color-primary);--mighty-press-button-bg-hover:var(--mighty-press-color-primary-hover);border-top-left-radius:var(--mighty-press-radius-md);border-top-right-radius:var(--mighty-press-radius-md);border-bottom-right-radius:0;border-bottom-left-radius:0;}@media (max-width:767px){:root .mighty-press-button.mighty-press-block-btn00001{font-size:var(--mighty-press-size-text-base);width:100%;}}"
 }

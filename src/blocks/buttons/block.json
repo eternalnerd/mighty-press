@@ -1,0 +1,44 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/buttons",
+	"version": "0.1.0",
+	"title": "Buttons",
+	"category": "mighty-press",
+	"description": "A group of buttons.",
+	"textdomain": "mighty-press",
+	"keywords": [
+		"cta",
+		"link"
+	],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"justify": {
+			"type": "object"
+		},
+		"gap": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

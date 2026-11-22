@@ -1,0 +1,7 @@
+:root .mighty-press-row {
+	display: grid;
+	box-sizing: border-box;
+	grid-template-columns: repeat(var(--mighty-press-row-count, 2), minmax(0, 1fr));
+	column-gap: var(--mighty-press-space-8);
+	row-gap: var(--mighty-press-space-8);
+}

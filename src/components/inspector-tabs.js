@@ -1,0 +1,49 @@
+import { __ } from '@wordpress/i18n';
+import { InspectorControls } from '@wordpress/block-editor';
+import { TabPanel } from '@wordpress/components';
+import { useState } from '@wordpress/element';
+
+const TABS = [
+	{ name: 'content', title: __( 'Content', 'mighty-press' ) },
+	{ name: 'style', title: __( 'Style', 'mighty-press' ) },
+	{ name: 'advanced', title: __( 'Advanced', 'mighty-press' ) },
+];
+
+// Remember the last tab across blocks, so switching blocks keeps your place.
+let lastTab = 'content';
+
+/**
+ * Content / Style / Advanced tabs in the block sidebar (standard 6.1).
+ *
+ * @param {Object}  props
+ * @param {Element} props.content  Content tab.
+ * @param {Element} props.style    Style tab.
+ * @param {Element} props.advanced Advanced tab.
+ */
+export function InspectorTabs( { content, style, advanced } ) {
+	const [ initial ] = useState( lastTab );
+	const panes = { content, style, advanced };
+	const tabs = TABS.filter( ( tab ) => panes[ tab.name ] );
+	return (
+		<InspectorControls>
+			<TabPanel
+				className="mighty-press-inspector-tabs"
+				tabs={ tabs }
+				initialTabName={
+					tabs.some( ( t ) => t.name === initial )
+						? initial
+						: tabs[ 0 ]?.name
+				}
+				onSelect={ ( name ) => {
+					lastTab = name;
+				} }
+			>
+				{ ( tab ) => (
+					<div className="mighty-press-inspector-tabs__pane">
+						{ panes[ tab.name ] }
+					</div>
+				) }
+			</TabPanel>
+		</InspectorControls>
+	);
+}

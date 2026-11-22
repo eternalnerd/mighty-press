@@ -1,0 +1,60 @@
+// Colors are block-local variables: variants set defaults, instance CSS
+// overrides them, and hover falls back to the normal color (standard 7.3).
+:root .mighty-press-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.5em;
+	box-sizing: border-box;
+	padding: var(--mighty-press-space-3) var(--mighty-press-space-6);
+	border-width: 2px;
+	border-style: solid;
+	border-radius: var(--mighty-press-radius-md);
+	color: var(--mighty-press-button-color);
+	background-color: var(--mighty-press-button-bg);
+	border-color: var(--mighty-press-button-border);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+
+	&:hover,
+	&:focus-visible {
+		color: var(--mighty-press-button-color-hover, var(--mighty-press-button-color));
+		background-color: var(--mighty-press-button-bg-hover, var(--mighty-press-button-bg));
+		border-color: var(--mighty-press-button-border-hover, var(--mighty-press-button-border));
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mighty-press-color-primary);
+		outline-offset: 2px;
+	}
+}
+
+:root .mighty-press-button--fill {
+	--mighty-press-button-color: var(--mighty-press-color-white);
+	--mighty-press-button-bg: var(--mighty-press-color-primary);
+	--mighty-press-button-border: var(--mighty-press-color-primary);
+	--mighty-press-button-bg-hover: var(--mighty-press-color-primary-hover);
+	--mighty-press-button-border-hover: var(--mighty-press-color-primary-hover);
+}
+
+:root .mighty-press-button--outline {
+	--mighty-press-button-color: var(--mighty-press-color-primary);
+	--mighty-press-button-bg: transparent;
+	--mighty-press-button-border: var(--mighty-press-color-primary);
+	--mighty-press-button-color-hover: var(--mighty-press-color-white);
+	--mighty-press-button-bg-hover: var(--mighty-press-color-primary);
+}
+
+:root .mighty-press-button--text {
+	--mighty-press-button-color: var(--mighty-press-color-primary);
+	--mighty-press-button-bg: transparent;
+	--mighty-press-button-border: transparent;
+	--mighty-press-button-color-hover: var(--mighty-press-color-primary-hover);
+	padding-inline: 0;
+
+	&:hover {
+		text-decoration: underline;
+	}
+}

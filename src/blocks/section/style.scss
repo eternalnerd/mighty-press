@@ -1,0 +1,33 @@
+// Section. Selectors use `:root .x` (0,2,0) so they beat theme element
+// styles; instance CSS (0,3,0) beats these. See design standard 7.1.
+:root .mighty-press-section {
+	position: relative;
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	margin-block: 0;
+	padding-block: var(--mighty-press-space-16);
+	padding-inline: var(--mighty-press-space-6);
+	background-position: center center;
+	background-size: cover;
+	background-repeat: no-repeat;
+
+	&.has-overlay::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background-color: var(--mighty-press-color-black);
+		opacity: 0.5;
+		pointer-events: none;
+	}
+}
+
+:root .mighty-press-section__inner {
+	position: relative;
+	z-index: 1;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: var(--mighty-press-section-inner-width, var(--mighty-press-width-wide));
+	margin-inline: auto;
+}

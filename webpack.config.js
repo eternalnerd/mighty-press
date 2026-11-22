@@ -11,6 +11,7 @@ module.exports = {
 	entry: {
 		...defaultEntry,
 		global: path.resolve( __dirname, 'src/styles/global.scss' ),
-		'editor-global': path.resolve( __dirname, 'src/styles/editor-global.scss' ),
+		'editor-canvas': path.resolve( __dirname, 'src/styles/editor-canvas.scss' ),
+		'editor-ui': path.resolve( __dirname, 'src/styles/editor-ui.scss' ),
 	},
 };

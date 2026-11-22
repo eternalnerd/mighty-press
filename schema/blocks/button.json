@@ -35,30 +35,27 @@
 		},
 		{
 			"attr": "colors.text",
-			"property": "color"
+			"property": "--mighty-press-button-color"
 		},
 		{
 			"attr": "colors.background",
-			"property": "background-color"
+			"property": "--mighty-press-button-bg"
 		},
 		{
 			"attr": "colors.border",
-			"property": "border-color"
+			"property": "--mighty-press-button-border"
 		},
 		{
 			"attr": "colors.textHover",
-			"property": "color",
-			"selector": ":hover"
+			"property": "--mighty-press-button-color-hover"
 		},
 		{
 			"attr": "colors.backgroundHover",
-			"property": "background-color",
-			"selector": ":hover"
+			"property": "--mighty-press-button-bg-hover"
 		},
 		{
 			"attr": "colors.borderHover",
-			"property": "border-color",
-			"selector": ":hover"
+			"property": "--mighty-press-button-border-hover"
 		},
 		{
 			"attr": "width",

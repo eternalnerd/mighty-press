@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/button",
+	"version": "0.1.0",
+	"title": "Button",
+	"category": "mighty-press",
+	"description": "A button link.",
+	"textdomain": "mighty-press",
+	"parent": [
+		"mighty-press/buttons"
+	],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"text": {
+			"type": "string",
+			"default": ""
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"opensInNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"rel": {
+			"type": "string",
+			"default": ""
+		},
+		"variant": {
+			"type": "string",
+			"default": "fill"
+		},
+		"width": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"shadow": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

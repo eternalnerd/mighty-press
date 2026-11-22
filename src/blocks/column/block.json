@@ -1,0 +1,50 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/column",
+	"version": "0.1.0",
+	"title": "Column",
+	"category": "mighty-press",
+	"description": "A column inside a Row.",
+	"textdomain": "mighty-press",
+	"parent": [
+		"mighty-press/row"
+	],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"verticalAlign": {
+			"type": "string"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"shadow": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": true,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

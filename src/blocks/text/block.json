@@ -1,0 +1,51 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/text",
+	"version": "0.1.0",
+	"title": "Advanced Text",
+	"category": "mighty-press",
+	"description": "Paragraph with text style presets and responsive typography.",
+	"textdomain": "mighty-press",
+	"keywords": [
+		"paragraph",
+		"copy"
+	],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"content": {
+			"type": "string",
+			"default": ""
+		},
+		"textAlign": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false,
+		"className": true
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

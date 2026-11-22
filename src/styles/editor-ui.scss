@@ -1,0 +1,154 @@
+// Block sidebar controls (outer editor document).
+
+.mighty-press-inspector-tabs {
+
+	.components-tab-panel__tabs {
+		display: flex;
+		border-bottom: 1px solid #e0e0e0;
+
+		> button {
+			flex: 1;
+			justify-content: center;
+		}
+	}
+}
+
+.mighty-press-field {
+	margin-bottom: 16px;
+}
+
+.mighty-press-control-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	min-height: 32px;
+	margin-bottom: 4px;
+
+	&__label {
+		display: inline-flex;
+		align-items: center;
+		gap: 6px;
+		font-size: 11px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+
+	&__dot {
+		width: 6px;
+		height: 6px;
+		border-radius: 50%;
+		background: var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&__actions {
+		display: inline-flex;
+		align-items: center;
+	}
+}
+
+.mighty-press-device-switcher {
+	display: inline-flex;
+	margin-right: 4px;
+
+	.components-button.is-small.has-icon {
+		min-width: 24px;
+		padding: 0 2px;
+	}
+}
+
+.mighty-press-color-picker {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.mighty-press-swatch.components-button {
+	width: 26px;
+	height: 26px;
+	min-width: 26px;
+	padding: 0;
+	border-radius: 50%;
+	background: var(--swatch, transparent);
+	box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2);
+
+	&.is-pressed,
+	&.is-pressed:hover {
+		background: var(--swatch, transparent);
+		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #3858e9);
+	}
+
+	&--custom {
+		background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
+
+		&.is-pressed {
+			background: var(--swatch);
+		}
+	}
+}
+
+.mighty-press-size-control {
+
+	.components-range-control {
+		margin-bottom: 0;
+	}
+
+	&__value {
+		display: inline-block;
+		margin-right: 8px;
+		font-size: 12px;
+		color: #757575;
+	}
+}
+
+.mighty-press-box-control {
+	display: flex;
+	align-items: flex-start;
+	gap: 4px;
+
+	&__linked {
+		display: flex;
+		flex: 1;
+		align-items: flex-start;
+		gap: 4px;
+
+		> .mighty-press-size-control {
+			flex: 1;
+		}
+	}
+
+	&__grid {
+		display: grid;
+		flex: 1;
+		grid-template-columns: 1fr 1fr;
+		gap: 8px;
+	}
+
+	&__side-label {
+		display: block;
+		margin-bottom: 2px;
+		font-size: 11px;
+		color: #757575;
+	}
+}
+
+.mighty-press-token-select .components-text-control__input {
+	margin-top: 4px;
+}
+
+.mighty-press-media {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+
+	&__preview {
+		max-height: 120px;
+		object-fit: cover;
+		border-radius: 2px;
+	}
+}
+
+.mighty-press-custom-css textarea {
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 12px;
+	min-height: 120px;
+}

@@ -1,0 +1,32 @@
+// Loaded on the front end and in the editor canvas.
+
+// Stack spacing inside MightyPress containers. (0,2,0) via :root + :is().
+:root :is(.mighty-press-section__inner, .mighty-press-column) > * {
+	margin-block: 0;
+}
+
+:root :is(.mighty-press-section__inner, .mighty-press-column) > * + * {
+	margin-block-start: var(--mighty-press-space-4);
+}
+
+// Visibility utilities (standard 7.3: the one place !important is allowed).
+@media (min-width: 1025px) {
+
+	.mighty-press-u-hide-desktop {
+		display: none !important;
+	}
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+
+	.mighty-press-u-hide-tablet {
+		display: none !important;
+	}
+}
+
+@media (max-width: 767px) {
+
+	.mighty-press-u-hide-mobile {
+		display: none !important;
+	}
+}
