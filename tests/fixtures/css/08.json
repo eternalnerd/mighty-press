@@ -1,0 +1,11 @@
+{
+	"name": "number out of range is rejected",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {
+		"background": {
+			"overlayOpacity": 3
+		}
+	},
+	"expected": ""
+}

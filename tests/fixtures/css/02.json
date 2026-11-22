@@ -1,0 +1,13 @@
+{
+	"name": "invalid id produces no CSS",
+	"map": "section",
+	"id": "Bad ID!",
+	"attributes": {
+		"colors": {
+			"text": {
+				"token": "color.primary"
+			}
+		}
+	},
+	"expected": ""
+}

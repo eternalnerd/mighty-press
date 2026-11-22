@@ -1,0 +1,14 @@
+{
+	"name": "bad token names are dropped",
+	"map": "heading",
+	"id": "abcd1234",
+	"attributes": {
+		"colors": {
+			"text": {
+				"token": "color.primary);x:y"
+			}
+		},
+		"textAlign": "center"
+	},
+	"expected": ":root .mighty-press-heading.mighty-press-block-abcd1234{text-align:center;}"
+}

@@ -1,0 +1,13 @@
+{
+	"name": "image url with quotes is rejected",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {
+		"background": {
+			"image": {
+				"url": "https://e.com/a\".jpg"
+			}
+		}
+	},
+	"expected": ""
+}

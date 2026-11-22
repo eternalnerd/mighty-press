@@ -1,0 +1,96 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-button",
+	"rules": [
+		{
+			"attr": "typography.family",
+			"property": "font-family"
+		},
+		{
+			"attr": "typography.size",
+			"property": "font-size"
+		},
+		{
+			"attr": "typography.weight",
+			"property": "font-weight"
+		},
+		{
+			"attr": "typography.lineHeight",
+			"property": "line-height"
+		},
+		{
+			"attr": "typography.letterSpacing",
+			"property": "letter-spacing"
+		},
+		{
+			"attr": "typography.transform",
+			"type": "raw",
+			"enum": [
+				"none",
+				"uppercase",
+				"lowercase",
+				"capitalize"
+			],
+			"property": "text-transform"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color"
+		},
+		{
+			"attr": "colors.border",
+			"property": "border-color"
+		},
+		{
+			"attr": "colors.textHover",
+			"property": "color",
+			"selector": ":hover"
+		},
+		{
+			"attr": "colors.backgroundHover",
+			"property": "background-color",
+			"selector": ":hover"
+		},
+		{
+			"attr": "colors.borderHover",
+			"property": "border-color",
+			"selector": ":hover"
+		},
+		{
+			"attr": "width",
+			"type": "raw",
+			"values": {
+				"auto": "auto",
+				"full": "100%"
+			},
+			"property": "width"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius"
+		},
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "shadow",
+			"property": "box-shadow"
+		}
+	]
+}

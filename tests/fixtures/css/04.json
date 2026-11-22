@@ -1,0 +1,29 @@
+{
+	"name": "responsive box padding",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {
+		"spacing": {
+			"padding": {
+				"desktop": {
+					"top": {
+						"token": "space.16"
+					},
+					"bottom": {
+						"token": "space.16"
+					},
+					"linked": true
+				},
+				"mobile": {
+					"top": {
+						"token": "space.8"
+					},
+					"left": {
+						"custom": "5%"
+					}
+				}
+			}
+		}
+	},
+	"expected": ":root .mighty-press-section.mighty-press-block-abcd1234{padding-top:var(--mighty-press-space-16);padding-bottom:var(--mighty-press-space-16);}@media (max-width:767px){:root .mighty-press-section.mighty-press-block-abcd1234{padding-top:var(--mighty-press-space-8);padding-left:5%;}}"
+}

@@ -1,0 +1,9 @@
+{
+	"name": "unknown lookup key is rejected",
+	"map": "row",
+	"id": "row00001",
+	"attributes": {
+		"layout": "constructor"
+	},
+	"expected": ""
+}

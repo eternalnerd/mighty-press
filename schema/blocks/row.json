@@ -1,0 +1,67 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-row",
+	"rules": [
+		{
+			"attr": "columns",
+			"type": "raw",
+			"min": 1,
+			"max": 6,
+			"property": "--mighty-press-row-count"
+		},
+		{
+			"attr": "layout",
+			"type": "raw",
+			"property": "grid-template-columns",
+			"values": {
+				"equal": "repeat(var(--mighty-press-row-count,2),minmax(0,1fr))",
+				"stack": "minmax(0,1fr)",
+				"two": "repeat(2,minmax(0,1fr))",
+				"1-2": "minmax(0,1fr) minmax(0,2fr)",
+				"2-1": "minmax(0,2fr) minmax(0,1fr)",
+				"1-3": "minmax(0,1fr) minmax(0,3fr)",
+				"3-1": "minmax(0,3fr) minmax(0,1fr)",
+				"1-2-1": "minmax(0,1fr) minmax(0,2fr) minmax(0,1fr)",
+				"1-1-2": "minmax(0,1fr) minmax(0,1fr) minmax(0,2fr)",
+				"2-1-1": "minmax(0,2fr) minmax(0,1fr) minmax(0,1fr)"
+			}
+		},
+		{
+			"attr": "columnGap",
+			"property": "column-gap"
+		},
+		{
+			"attr": "rowGap",
+			"property": "row-gap"
+		},
+		{
+			"attr": "verticalAlign",
+			"type": "raw",
+			"values": {
+				"top": "start",
+				"center": "center",
+				"bottom": "end",
+				"stretch": "stretch"
+			},
+			"property": "align-items"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color"
+		},
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		}
+	]
+}

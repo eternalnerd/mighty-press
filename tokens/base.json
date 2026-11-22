@@ -1,0 +1,208 @@
+{
+	"$comment": "Neutral base design tokens. Sites override any key from Settings > MightyPress. Text sizes are rem; {min,max} pairs become fluid clamp() values between 360px and 1280px viewports.",
+	"color": {
+		"primary": "#2f5bea",
+		"primary-hover": "#2448c0",
+		"secondary": "#0f766e",
+		"secondary-hover": "#0b5d56",
+		"accent": "#d97706",
+		"heading": "#111418",
+		"text": "#1f2328",
+		"text-muted": "#59636e",
+		"background": "#ffffff",
+		"surface": "#f6f8fa",
+		"surface-alt": "#eaeef2",
+		"border": "#d0d7de",
+		"success": "#1a7f37",
+		"warning": "#9a6700",
+		"danger": "#cf222e",
+		"white": "#ffffff",
+		"black": "#000000"
+	},
+	"font": {
+		"heading": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+		"body": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
+		"mono": "ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+	},
+	"size": {
+		"text": {
+			"xs": {
+				"min": 0.75,
+				"max": 0.75
+			},
+			"sm": {
+				"min": 0.875,
+				"max": 0.875
+			},
+			"base": {
+				"min": 1,
+				"max": 1.0625
+			},
+			"lg": {
+				"min": 1.125,
+				"max": 1.25
+			},
+			"xl": {
+				"min": 1.25,
+				"max": 1.5
+			},
+			"2xl": {
+				"min": 1.5,
+				"max": 1.875
+			},
+			"3xl": {
+				"min": 1.75,
+				"max": 2.25
+			},
+			"4xl": {
+				"min": 2,
+				"max": 3
+			},
+			"5xl": {
+				"min": 2.5,
+				"max": 3.75
+			}
+		}
+	},
+	"leading": {
+		"none": "1",
+		"tight": "1.15",
+		"snug": "1.3",
+		"normal": "1.5",
+		"relaxed": "1.7"
+	},
+	"weight": {
+		"regular": "400",
+		"medium": "500",
+		"semibold": "600",
+		"bold": "700"
+	},
+	"tracking": {
+		"tight": "-0.02em",
+		"normal": "0",
+		"wide": "0.04em",
+		"wider": "0.1em"
+	},
+	"space": {
+		"0": "0",
+		"1": "0.25rem",
+		"2": "0.5rem",
+		"3": "0.75rem",
+		"4": "1rem",
+		"5": "1.25rem",
+		"6": "1.5rem",
+		"8": "2rem",
+		"10": "2.5rem",
+		"12": "3rem",
+		"16": "4rem",
+		"20": "5rem",
+		"24": "6rem"
+	},
+	"radius": {
+		"none": "0",
+		"sm": "0.25rem",
+		"md": "0.5rem",
+		"lg": "1rem",
+		"full": "9999px"
+	},
+	"shadow": {
+		"sm": "0 1px 2px rgba(0, 0, 0, 0.06)",
+		"md": "0 4px 12px rgba(0, 0, 0, 0.08)",
+		"lg": "0 12px 32px rgba(0, 0, 0, 0.12)"
+	},
+	"width": {
+		"content": "720px",
+		"wide": "1200px",
+		"full": "100%"
+	},
+	"textStyles": {
+		"display": {
+			"label": "Display",
+			"family": "font.heading",
+			"size": "size.text.5xl",
+			"weight": "weight.bold",
+			"lineHeight": "leading.tight",
+			"letterSpacing": "tracking.tight"
+		},
+		"h1": {
+			"label": "Heading 1",
+			"family": "font.heading",
+			"size": "size.text.4xl",
+			"weight": "weight.bold",
+			"lineHeight": "leading.tight",
+			"letterSpacing": "tracking.tight"
+		},
+		"h2": {
+			"label": "Heading 2",
+			"family": "font.heading",
+			"size": "size.text.3xl",
+			"weight": "weight.bold",
+			"lineHeight": "leading.tight"
+		},
+		"h3": {
+			"label": "Heading 3",
+			"family": "font.heading",
+			"size": "size.text.2xl",
+			"weight": "weight.semibold",
+			"lineHeight": "leading.snug"
+		},
+		"h4": {
+			"label": "Heading 4",
+			"family": "font.heading",
+			"size": "size.text.xl",
+			"weight": "weight.semibold",
+			"lineHeight": "leading.snug"
+		},
+		"h5": {
+			"label": "Heading 5",
+			"family": "font.heading",
+			"size": "size.text.lg",
+			"weight": "weight.semibold",
+			"lineHeight": "leading.snug"
+		},
+		"h6": {
+			"label": "Heading 6",
+			"family": "font.heading",
+			"size": "size.text.base",
+			"weight": "weight.semibold",
+			"lineHeight": "leading.normal"
+		},
+		"lead": {
+			"label": "Lead",
+			"family": "font.body",
+			"size": "size.text.xl",
+			"weight": "weight.regular",
+			"lineHeight": "leading.relaxed"
+		},
+		"body": {
+			"label": "Body",
+			"family": "font.body",
+			"size": "size.text.base",
+			"weight": "weight.regular",
+			"lineHeight": "leading.relaxed"
+		},
+		"small": {
+			"label": "Small",
+			"family": "font.body",
+			"size": "size.text.sm",
+			"weight": "weight.regular",
+			"lineHeight": "leading.normal"
+		},
+		"eyebrow": {
+			"label": "Eyebrow",
+			"family": "font.body",
+			"size": "size.text.sm",
+			"weight": "weight.semibold",
+			"lineHeight": "leading.normal",
+			"letterSpacing": "tracking.wider",
+			"transform": "uppercase"
+		},
+		"button": {
+			"label": "Button",
+			"family": "font.body",
+			"size": "size.text.base",
+			"weight": "weight.semibold",
+			"lineHeight": "leading.none"
+		}
+	}
+}

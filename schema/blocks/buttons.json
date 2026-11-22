@@ -1,0 +1,26 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-buttons",
+	"rules": [
+		{
+			"attr": "justify",
+			"type": "raw",
+			"values": {
+				"left": "flex-start",
+				"center": "center",
+				"right": "flex-end",
+				"between": "space-between"
+			},
+			"property": "justify-content"
+		},
+		{
+			"attr": "gap",
+			"property": "gap"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		}
+	]
+}

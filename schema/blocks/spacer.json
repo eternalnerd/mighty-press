@@ -1,0 +1,10 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-spacer",
+	"rules": [
+		{
+			"attr": "height",
+			"property": "height"
+		}
+	]
+}

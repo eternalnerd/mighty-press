@@ -1,0 +1,57 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-heading",
+	"rules": [
+		{
+			"attr": "typography.family",
+			"property": "font-family"
+		},
+		{
+			"attr": "typography.size",
+			"property": "font-size"
+		},
+		{
+			"attr": "typography.weight",
+			"property": "font-weight"
+		},
+		{
+			"attr": "typography.lineHeight",
+			"property": "line-height"
+		},
+		{
+			"attr": "typography.letterSpacing",
+			"property": "letter-spacing"
+		},
+		{
+			"attr": "typography.transform",
+			"type": "raw",
+			"enum": [
+				"none",
+				"uppercase",
+				"lowercase",
+				"capitalize"
+			],
+			"property": "text-transform"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "textAlign",
+			"type": "raw",
+			"enum": [
+				"left",
+				"center",
+				"right",
+				"justify"
+			],
+			"property": "text-align"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		}
+	]
+}

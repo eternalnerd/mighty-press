@@ -1,0 +1,49 @@
+{
+	"name": "button hover, corners and typography",
+	"map": "button",
+	"id": "btn00001",
+	"attributes": {
+		"typography": {
+			"size": {
+				"desktop": {
+					"token": "size.text.lg"
+				},
+				"mobile": {
+					"token": "size.text.base"
+				}
+			},
+			"transform": "uppercase",
+			"weight": {
+				"custom": 600
+			}
+		},
+		"colors": {
+			"background": {
+				"token": "color.primary"
+			},
+			"backgroundHover": {
+				"token": "color.primary-hover"
+			}
+		},
+		"border": {
+			"radius": {
+				"top": {
+					"token": "radius.md"
+				},
+				"right": {
+					"token": "radius.md"
+				},
+				"bottom": {
+					"custom": "0"
+				},
+				"left": {
+					"custom": "0"
+				}
+			}
+		},
+		"width": {
+			"mobile": "full"
+		}
+	},
+	"expected": ":root .mighty-press-button.mighty-press-block-btn00001{font-size:var(--mighty-press-size-text-lg);font-weight:600;text-transform:uppercase;background-color:var(--mighty-press-color-primary);border-top-left-radius:var(--mighty-press-radius-md);border-top-right-radius:var(--mighty-press-radius-md);border-bottom-right-radius:0;border-bottom-left-radius:0;}:root .mighty-press-button.mighty-press-block-btn00001:hover{background-color:var(--mighty-press-color-primary-hover);}@media (max-width:767px){:root .mighty-press-button.mighty-press-block-btn00001{font-size:var(--mighty-press-size-text-base);width:100%;}}"
+}

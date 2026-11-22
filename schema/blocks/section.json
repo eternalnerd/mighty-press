@@ -1,0 +1,127 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-section",
+	"rules": [
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color"
+		},
+		{
+			"attr": "colors.link",
+			"property": "color",
+			"selector": " a"
+		},
+		{
+			"attr": "background.image",
+			"type": "image",
+			"property": "background-image"
+		},
+		{
+			"attr": "background.position",
+			"type": "raw",
+			"enum": [
+				"center center",
+				"top center",
+				"bottom center",
+				"center left",
+				"center right"
+			],
+			"property": "background-position"
+		},
+		{
+			"attr": "background.size",
+			"type": "raw",
+			"enum": [
+				"cover",
+				"contain",
+				"auto"
+			],
+			"property": "background-size"
+		},
+		{
+			"attr": "background.repeat",
+			"type": "raw",
+			"enum": [
+				"no-repeat",
+				"repeat",
+				"repeat-x",
+				"repeat-y"
+			],
+			"property": "background-repeat"
+		},
+		{
+			"attr": "background.overlayColor",
+			"property": "background-color",
+			"selector": "::before"
+		},
+		{
+			"attr": "background.overlayOpacity",
+			"type": "raw",
+			"min": 0,
+			"max": 1,
+			"property": "opacity",
+			"selector": "::before"
+		},
+		{
+			"attr": "minHeight",
+			"property": "min-height"
+		},
+		{
+			"attr": "verticalAlign",
+			"type": "raw",
+			"values": {
+				"top": "flex-start",
+				"center": "center",
+				"bottom": "flex-end"
+			},
+			"property": "justify-content"
+		},
+		{
+			"attr": "innerWidth",
+			"property": "--mighty-press-section-inner-width"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius"
+		},
+		{
+			"attr": "shadow",
+			"property": "box-shadow"
+		}
+	]
+}

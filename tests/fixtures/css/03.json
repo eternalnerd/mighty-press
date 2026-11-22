@@ -1,0 +1,16 @@
+{
+	"name": "token and custom colors",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {
+		"colors": {
+			"text": {
+				"token": "color.text"
+			},
+			"background": {
+				"custom": "#ff0000"
+			}
+		}
+	},
+	"expected": ":root .mighty-press-section.mighty-press-block-abcd1234{color:var(--mighty-press-color-text);background-color:#ff0000;}"
+}

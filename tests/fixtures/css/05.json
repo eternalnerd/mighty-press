@@ -1,0 +1,19 @@
+{
+	"name": "unsafe custom values are dropped",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {
+		"colors": {
+			"text": {
+				"custom": "red;}body{display:none"
+			},
+			"background": {
+				"custom": "url(javascript:x)"
+			}
+		},
+		"minHeight": {
+			"custom": "</style>"
+		}
+	},
+	"expected": ""
+}

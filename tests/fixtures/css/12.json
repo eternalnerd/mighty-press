@@ -1,0 +1,8 @@
+{
+	"name": "custom CSS is scoped and cleaned",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {},
+	"customCss": "  selector:hover { opacity: .9 } <script> @IMPORT url(x); selector .a{color:red}  ",
+	"expected": ":root .mighty-press-section.mighty-press-block-abcd1234:hover { opacity: .9 } script>  url(x); :root .mighty-press-section.mighty-press-block-abcd1234 .a{color:red}"
+}

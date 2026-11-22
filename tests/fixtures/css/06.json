@@ -1,0 +1,21 @@
+{
+	"name": "background image, overlay and raw enums",
+	"map": "section",
+	"id": "abcd1234",
+	"attributes": {
+		"background": {
+			"image": {
+				"url": "https://example.com/a.jpg",
+				"id": 5
+			},
+			"size": "cover",
+			"position": "bogus",
+			"overlayColor": {
+				"token": "color.black"
+			},
+			"overlayOpacity": 0.5
+		},
+		"verticalAlign": "center"
+	},
+	"expected": ":root .mighty-press-section.mighty-press-block-abcd1234{background-image:url(\"https://example.com/a.jpg\");background-size:cover;justify-content:center;}:root .mighty-press-section.mighty-press-block-abcd1234::before{background-color:var(--mighty-press-color-black);opacity:0.5;}"
+}
