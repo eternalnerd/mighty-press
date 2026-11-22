@@ -3,7 +3,7 @@
 > The rulebook for this plugin. Every block, setting, and stylesheet follows it.
 > If code and this document disagree, fix one of them in the same change and log it in [CHANGELOG.md](../CHANGELOG.md).
 
-- **Status:** Draft v0.2
+- **Status:** Draft v0.3
 - **Last updated:** 2026-11-22
 - **Plugin name:** MightyPress. Code prefix `mighty-press` (see Section 2.1).
 
@@ -11,7 +11,7 @@
 
 ## 1. Goals
 
-1. **One design system, three sites.** A shared base of design tokens, with small per-site overrides (brand color, fonts, logo) that never fork the code.
+1. **One design system, any site.** A neutral base of design tokens that any site can override (colors, fonts, scales, logo) from its settings. Nothing in the code is tailored to a particular site.
 2. **Tabbed, responsive editing.** Each block has a settings sidebar (Inspector) on the right with tabs for **Content / Style / Advanced**, plus responsive controls (desktop, tablet, mobile).
 3. **Extensible CSS.** Blocks get their styling from tokens and a layered stylesheet, so a visual change happens in one place and every site picks it up.
 4. **No lock-in.** Content stays readable and editable if the plugin is ever turned off. No paid dependencies.
@@ -143,7 +143,7 @@ Tokens are the only source of raw values. **Blocks never hard-code a color, size
 
 Text styles bundle tokens into presets that the Inspector shows as a dropdown, such as **Display, H1–H6, Lead, Body, Small, Eyebrow, Button**. Each preset defines family, size, weight, line height, letter spacing, and text transform. Picking a preset then changing one value saves only that override.
 
-### 4.4 Multi-site model
+### 4.4 Base and site overrides
 
 ```
 base.json            ← shared, in this repo, versioned
@@ -151,7 +151,7 @@ base.json            ← shared, in this repo, versioned
        = resolved tokens → compiled CSS file in uploads/, cache-busted by hash
 ```
 
-- **Expected use:** all three sites share fonts, type scale and spacing. Site overrides are normally just brand colors and the logo. Anything more is allowed but should be rare.
+- **Site-agnostic:** `base.json` holds neutral defaults, not any one site's branding. Every token can be overridden per site, and no site-specific value belongs in the code.
 - `base.json` is **bundled in the plugin**. Changes reach the sites through a plugin release and update. No site depends on another site being online.
 - Overrides are edited from **Settings → MightyPress** with live preview.
 - Overrides can be **exported/imported as JSON**, so a site's look can be backed up or copied.

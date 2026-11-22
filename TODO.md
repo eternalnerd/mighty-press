@@ -12,7 +12,7 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 | ID | Question | Decision | Decided |
 |---|---|---|---|
 | D-1 | Plugin name and code prefix | **MightyPress**, prefix `mighty-press` (PHP `MightyPress\` / `mighty_press_`) | 2026-11-22 |
-| D-2 | How do the three sites differ? | Same fonts, type scale and spacing; only brand colors and logo differ. Site domains still to list. | 2026-11-22 |
+| D-2 | Tailor to specific sites? | No. The plugin is general-purpose; every site-specific value is a token override set in that site's settings. | 2026-11-22 |
 | D-3 | Theme | Twenty Twenty-Five | 2026-11-22 |
 | D-4 | Where shared `base.json` lives | Bundled in the plugin; rolled out by plugin update | 2026-11-22 |
 | D-5 | Code hosting | Private GitHub repo; sites self-update from its releases | 2026-11-22 |
@@ -21,7 +21,6 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 
 ## Phase 0: Setup
 
-- [ ] **P2** List the three site domains and their brand colors (finishes D-2)
 - [ ] **P1** Create the private GitHub repo and push
 - [ ] **P1** `git init`, add `.gitignore` (`node_modules/`, `build/`, `vendor/`)
 - [ ] **P1** Local WordPress dev environment (`@wordpress/env` with Docker, or LocalWP)
@@ -84,8 +83,8 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 ## Phase 4: Site parts & rollout
 - [ ] **P2** Pattern library (hero, feature grid, CTA band, FAQ)
 - [ ] **P3** Header and footer helpers
-- [ ] **P1** Install on site 1, collect issues
-- [ ] **P1** Install on sites 2 and 3 with their overrides
+- [ ] **P1** Install on a first real site, collect issues
+- [ ] **P1** Install on further sites using only token overrides (no code changes)
 - [ ] **P2** Self-hosted update checker (from the private GitHub releases)
 
 ---
@@ -94,3 +93,4 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 
 - [x] 2026-11-22: Wrote design standard v0.1, TODO, and CHANGELOG
 - [x] 2026-11-22: Settled decisions D-1 to D-5; standard updated to v0.2
+- [x] 2026-11-22: Made the standard site-agnostic (v0.3)

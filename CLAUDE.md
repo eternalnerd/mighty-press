@@ -1,6 +1,6 @@
 # CLAUDE.md
 
-WordPress block plugin: tabbed, responsive Inspector settings (Content / Style / Advanced) on top of a design token CSS system, shared across the owner's three sites.
+WordPress block plugin: tabbed, responsive Inspector settings (Content / Style / Advanced) on top of a design token CSS system, general-purpose and reusable on any site (not tailored to specific sites).
 
 ## Before any change
 
