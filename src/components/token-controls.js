@@ -118,7 +118,11 @@ export function TokenSizeControl( { category, value, onChange, inherited } ) {
 	}
 
 	return (
-		<div className="mighty-press-size-control">
+		<div
+			className={
+				'mighty-press-size-control' + ( index < 0 ? ' is-unset' : '' )
+			}
+		>
 			<RangeControl
 				__next40pxDefaultSize
 				min={ 0 }

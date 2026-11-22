@@ -1,6 +1,6 @@
 import { __ } from '@wordpress/i18n';
 import { Button } from '@wordpress/components';
-import { desktop, tablet, mobile, reset as resetIcon } from '@wordpress/icons';
+import { desktop, tablet, mobile, undo as resetIcon } from '@wordpress/icons';
 import { useDevice } from '../hooks';
 
 const DEVICE_ICONS = { desktop, tablet, mobile };

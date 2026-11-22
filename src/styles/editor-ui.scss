@@ -92,6 +92,11 @@
 		margin-bottom: 0;
 	}
 
+	// No value yet: the thumb position means nothing, so fade it.
+	&.is-unset .components-range-control__wrapper {
+		opacity: 0.35;
+	}
+
 	&__value {
 		display: inline-block;
 		margin-right: 8px;

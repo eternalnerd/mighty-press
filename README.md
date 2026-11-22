@@ -12,4 +12,34 @@ A personal Gutenberg block plugin with tabbed, responsive block settings (Conten
 
 ## Status
 
-Planning. No code yet. Phase 0 (setup) is next.
+**0.1.0-alpha.1.** Foundation blocks, the token system and the settings page work and were tested on WordPress 7.1 with Twenty Twenty-Five. Not yet used on a real site.
+
+## Install
+
+1. Download `mighty-press.zip` from the latest CI run or release (or build it, below).
+2. In WordPress: **Plugins → Add New → Upload Plugin**, then activate.
+3. Set this site's colors and fonts under **Settings → MightyPress**.
+4. In the editor, find the blocks under the **MightyPress** category.
+
+Requires WordPress 6.6+ and PHP 8.1+.
+
+## Develop
+
+```bash
+npm install
+composer install
+npm start        # watch build
+npm test         # PHP/JS generator parity + compiler tests
+npm run lint:js && npm run lint:css && npm run lint:php
+npm run zip      # installable mighty-press.zip
+```
+
+Local WordPress: any install works. Symlink this folder into `wp-content/plugins/mighty-press`. The alpha was tested with WordPress + the SQLite Database Integration plugin served by `php -S`, kept in the git-ignored `.wp-dev/` folder.
+
+## How styling works (short version)
+
+- **Tokens** (`tokens/base.json` + site overrides) become `--mighty-press-*` CSS variables.
+- **Style maps** (`schema/blocks/*.json`) say which block setting becomes which CSS property.
+- PHP renders that CSS on the front end, and identical JS renders it live in the editor.
+
+Details are in the [design standard](docs/DESIGN-STANDARD.md).

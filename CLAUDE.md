@@ -15,6 +15,14 @@ WordPress block plugin: tabbed, responsive Inspector settings (Content / Style /
 
 - Dynamic blocks (`render.php`); `save()` returns `null` or `InnerBlocks.Content`.
 - No hard-coded colors, sizes, or fonts; use tokens (`--mighty-press-*`) with a custom-value escape hatch.
-- All CSS inside the `mighty-press.*` cascade layers; never style bare elements globally.
+- No cascade layers. Component CSS is `:root .mighty-press-x` (0,2,0), instance CSS is (0,3,0) (standard 7.1). Never style bare elements globally.
 - Shared Inspector components in `src/components`; never copy controls between blocks.
 - Prefix is `mighty-press` (PHP: `MightyPress\`, `mighty_press_`). Never rename it; full table in standard Section 2.1.
+- PHP and JS CSS generators must stay byte-identical: change `includes/Css/Generator.php` and `src/css/generator.js` together, and add a fixture in `tests/fixtures/css/`.
+
+## Commands
+
+- `npm run build` / `npm start`: build blocks and styles (`--webpack-copy-php`)
+- `npm test`: JS + PHP generator parity and compiler tests
+- `npm run lint:js`, `npm run lint:css`, `npm run lint:php`
+- `npm run zip`: installable `mighty-press.zip`

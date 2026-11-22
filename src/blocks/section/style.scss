@@ -12,7 +12,8 @@
 	background-size: cover;
 	background-repeat: no-repeat;
 
-	&.has-overlay::before {
+	// :where() keeps this at (0,2,1) so instance ::before rules (0,3,1) win.
+	&:where(.has-overlay)::before {
 		content: "";
 		position: absolute;
 		inset: 0;

@@ -3,7 +3,7 @@
 > The rulebook for this plugin. Every block, setting, and stylesheet follows it.
 > If code and this document disagree, fix one of them in the same change and log it in [CHANGELOG.md](../CHANGELOG.md).
 
-- **Status:** Draft v0.3
+- **Status:** v0.4 (matches 0.1.0-alpha.1)
 - **Last updated:** 2026-11-22
 - **Plugin name:** MightyPress. Code prefix `mighty-press` (see Section 2.1).
 
@@ -13,7 +13,7 @@
 
 1. **One design system, any site.** A neutral base of design tokens that any site can override (colors, fonts, scales, logo) from its settings. Nothing in the code is tailored to a particular site.
 2. **Tabbed, responsive editing.** Each block has a settings sidebar (Inspector) on the right with tabs for **Content / Style / Advanced**, plus responsive controls (desktop, tablet, mobile).
-3. **Extensible CSS.** Blocks get their styling from tokens and a layered stylesheet, so a visual change happens in one place and every site picks it up.
+3. **Extensible CSS.** Blocks get their styling from tokens and a predictable specificity ladder (Section 7.1), so a visual change happens in one place and every site picks it up.
 4. **No lock-in.** Content stays readable and editable if the plugin is ever turned off. No paid dependencies.
 
 ### Non-goals (for now)
@@ -48,7 +48,8 @@
 | Block namespace | `mighty-press/` | `mighty-press/section` |
 | CSS classes | `.mighty-press-` | `.mighty-press-section__inner` |
 | CSS variables | `--mighty-press-` | `--mighty-press-color-primary` |
-| Cascade layers | `mighty-press.` | `@layer mighty-press.components` |
+| Instance class | `mighty-press-block-` | `.mighty-press-block-ab12cd34` |
+| Text style class | `mighty-press-text-` | `.mighty-press-text-h2` |
 | Text domain | `mighty-press` | `__( 'Padding', 'mighty-press' )` |
 | PHP namespace | `MightyPress\` | `MightyPress\Tokens\Compiler` |
 | PHP functions, options, hooks | `mighty_press_` | `mighty_press_tokens` option, `mighty_press_instance_css` filter |
@@ -91,24 +92,36 @@ Blocks are **dynamic**: `save()` returns `null` (or only `<InnerBlocks.Content /
 
 - Each block gets a stable `uniqueId` attribute, set once on insert and regenerated if the block is duplicated.
 - The wrapper gets the class `mighty-press-block-{uniqueId}`.
-- PHP builds the instance CSS from the block's attributes and collects it during render. All of it prints once in a single `<style id="mighty-press-instance-css">` tag. No inline `style=""` soup.
-- Only attributes that differ from the default produce CSS.
-- The editor builds the same CSS in JS so the preview matches. **Rule:** the PHP and JS generators share one schema (Section 5) and are covered by the same test fixtures.
+- Instance selector: `:root .{base-class}.mighty-press-block-{uniqueId}` (see 7.1 for why).
+- **Front end:** `MightyPress\Blocks\Render::wrapper()` generates the CSS during render and adds it to one src-less style handle, `mighty-press-instance`. WordPress prints it once as `<style id="mighty-press-instance-inline-css">`: in `<head>` for block themes (templates render before `wp_head`), with the late styles in the footer for classic themes. No inline `style=""` soup.
+- **Editor:** `useInstanceCss()` runs the JS generator and keeps one `<style id="mighty-press-css-{clientId}">` per block in the editor iframe's `<head>`.
+- Empty values produce no CSS. Defaults declared in `block.json` are real values and do produce CSS.
+- **Rule:** PHP (`includes/Css/Generator.php`) and JS (`src/css/generator.js`) read the same style maps (5.5) and must produce byte-identical output for every fixture in `tests/fixtures/css/`. `npm test` checks both. Change them together.
 
 ### 3.3 Directory layout
 
 ```
 mighty-press/
-├── mighty-press.php                  # Plugin bootstrap (header, constants, autoload)
-├── includes/                # PHP: token compiler, CSS generator, REST, settings
+├── mighty-press.php         # Plugin bootstrap (header, constants, autoloader)
+├── includes/                # PHP, PSR-4 under MightyPress\
+│   ├── Css/                 # Generator (pure PHP), Instance (collects CSS)
+│   ├── Tokens/              # Compiler (pure PHP), Store (options + CSS file)
+│   ├── Blocks/              # Registry, Render helper, Security (customCss filter)
+│   └── Admin/               # Settings page
+├── schema/blocks/*.json     # Style maps, shared by PHP and JS (5.5)
+├── tokens/base.json         # Neutral base design tokens
 ├── src/
-│   ├── blocks/<block-name>/ # block.json, edit.js, render.php, style.scss, editor.scss
-│   ├── components/          # Shared Inspector controls (ResponsiveControl, TokenColorPicker…)
-│   ├── hooks/               # Shared React hooks (useUniqueId, useDeviceType…)
-│   ├── styles/              # Global layered SCSS
-│   └── tokens/              # base.json + schema
+│   ├── blocks/<name>/       # block.json, index.js, edit.js, render.php, style.scss
+│   ├── components/          # Shared Inspector controls and panels
+│   ├── hooks/               # useDevice, useUniqueId, useInstanceCss
+│   ├── css/generator.js     # JS twin of the PHP generator
+│   ├── utils/               # Attribute, token and wrapper helpers
+│   └── styles/              # global (front + canvas), editor-canvas, editor-ui
+├── tests/                   # fixtures/css, js (node:test), php (plain runner)
 ├── build/                   # Compiled output (git-ignored)
 └── docs/
+
+`schema/` and `tokens/` sit at the top level, not in `src/`, because PHP reads them at runtime and they ship in the release zip.
 ```
 
 ---
@@ -143,12 +156,14 @@ Tokens are the only source of raw values. **Blocks never hard-code a color, size
 
 Text styles bundle tokens into presets that the Inspector shows as a dropdown, such as **Display, H1–H6, Lead, Body, Small, Eyebrow, Button**. Each preset defines family, size, weight, line height, letter spacing, and text transform. Picking a preset then changing one value saves only that override.
 
+The compiler turns each preset into variables (`--mighty-press-text-h2-size`) and a class (`:root .mighty-press-text-h2`). Blocks add the class for their chosen preset, or their default (`h{level}` for headings, `body` for text, `button` for buttons), so presets need no per-block CSS. Instance typography (0,3,0) overrides the preset class (0,2,0) one property at a time.
+
 ### 4.4 Base and site overrides
 
 ```
 base.json            ← shared, in this repo, versioned
-  └─ site override   ← stored per site (wp_options), only the keys that differ
-       = resolved tokens → compiled CSS file in uploads/, cache-busted by hash
+  └─ site override   ← option `mighty_press_token_overrides`, only keys that differ
+       = resolved tokens → uploads/mighty-press/tokens-{hash}.css (inline fallback)
 ```
 
 - **Site-agnostic:** `base.json` holds neutral defaults, not any one site's branding. Every token can be overridden per site, and no site-specific value belongs in the code.
@@ -176,7 +191,7 @@ Every block uses these shared attribute shapes. They are what the PHP and JS CSS
 { "desktop": { "token": "space.8" }, "tablet": null, "mobile": { "token": "space.4" } }
 ```
 
-`null` means "inherit from the next larger breakpoint." Desktop is the base, and smaller breakpoints are `max-width` overrides.
+A missing or `null` device means "inherit from the next larger breakpoint." Desktop is the base, and smaller breakpoints are `max-width` overrides (tablet `1024px`, mobile `767px`). Any value may be responsive. The generator detects it by its keys (only `desktop`, `tablet`, `mobile`), and the editor always writes responsive fields in this form.
 
 ### 5.3 Box (padding, margin, radius)
 
@@ -184,7 +199,7 @@ Every block uses these shared attribute shapes. They are what the PHP and JS CSS
 { "top": …, "right": …, "bottom": …, "left": …, "linked": true }
 ```
 
-Each side is a token-or-custom value, wrapped in a responsive value.
+Each side is a token-or-custom value, and the whole box is wrapped in a responsive value. `linked` only matters to the editor.
 
 ### 5.4 Shared attribute groups
 
@@ -193,12 +208,27 @@ Every block that supports them reuses the same group names. No per-block renamin
 | Group | Contents |
 |---|---|
 | `typography` | `preset`, `family`, `size`, `weight`, `lineHeight`, `letterSpacing`, `transform` |
-| `colors` | `text`, `background`, `link`, `linkHover` |
-| `spacing` | `padding`, `margin`, `gap` |
-| `border` | `width`, `style`, `color`, `radius` |
-| `background` | `type` (color, gradient, image, video), `overlay`, `position`, `size` |
+| `colors` | `text`, `background`, `link`, plus block-specific keys (button: `border`, `textHover`, `backgroundHover`, `borderHover`) |
+| `spacing` | `padding`, `margin` (gaps are block-level: `columnGap`, `rowGap`, `gap`) |
+| `border` | `width`, `style`, `color`, `radius` (corners) |
+| `shadow` | token-or-custom (top-level attribute) |
+| `background` | `image` (`{ id, url }`), `position`, `size`, `repeat`, `overlayColor`, `overlayOpacity` (background color lives in `colors.background`) |
 | `visibility` | `hideOnDesktop`, `hideOnTablet`, `hideOnMobile` |
-| `advanced` | `anchor`, `className`, `customCss` (scoped to the block's selector) |
+| top-level | `uniqueId`, `anchor`, `customCss` (`selector` is replaced by the instance selector; needs `unfiltered_html`). `className` comes from core. |
+
+### 5.5 Style maps
+
+Each block has `schema/blocks/{name}.json`: `{ "base": "mighty-press-section", "rules": [ … ] }`. A rule maps one attribute path to CSS:
+
+| Key | Meaning |
+|---|---|
+| `attr` | Dotted attribute path, e.g. `spacing.padding` |
+| `property` | CSS property or custom property. Box types use `{side}`, e.g. `padding-{side}` |
+| `type` | `value` (default: token-or-custom), `box`, `corners`, `raw`, `image` |
+| `selector` | Appended to the instance selector, e.g. `" a"`, `"::before"` |
+| `enum` / `values` / `min` `max` `unit` | `raw` only: an allow-list, a lookup table, or a bounded number |
+
+Custom values are rejected if they contain `; { } < > \`, `/*`, `url(` or `expression(`. Unknown tokens, enum misses and out-of-range numbers produce no CSS.
 
 ---
 
@@ -224,25 +254,28 @@ Every block's sidebar uses the same three tabs, in this order:
 
 ### 6.3 Shared components (build once, use everywhere)
 
-`ResponsiveControl`, `TokenColorPicker`, `TokenSizeControl`, `BoxControl`, `TypographyControl`, `BackgroundControl`, `BorderControl`, `InspectorTabs`, `ResetButton`.
+In `src/components`: `InspectorTabs`, `ControlHeader` (label, changed dot, device switcher, reset), `Field` / `ResponsiveField`, `TokenColorPicker`, `TokenSizeControl`, `TokenSelectControl`, `BoxControl`, and the panels `TypographyPanel`, `ColorsPanel`, `SpacingPanel`, `BorderPanel`, `BackgroundPanel`, `VisibilityPanel`, `AdvancedPanel`, `AdvancedTab`. Blocks call `useMightyBlockProps()` (`src/blocks/shared.js`) for uniqueId, instance CSS and wrapper classes.
+
+Blocks hidden on the current preview device stay visible but faded in the editor (`.is-mighty-press-hidden`), so they can still be edited.
 
 ---
 
 ## 7. CSS standard
 
-### 7.1 Cascade layers
+### 7.1 Specificity ladder (no cascade layers)
 
-All plugin CSS goes into named layers so the order is explicit and theme CSS can still win where it should:
+v0.1 of this standard used `@layer`. That was dropped: unlayered CSS always beats layered CSS, and theme and global styles are unlayered, so even `h1 { … }` from a theme would beat every plugin rule. Order is set by specificity instead:
 
-```css
-@layer mighty-press.tokens, mighty-press.base, mighty-press.components, mighty-press.utilities, mighty-press.instance;
-```
+| Level | Selector shape | Specificity | Example |
+|---|---|---|---|
+| Theme / global styles | `:root :where(h1)`, `h1` | (0,1,0) or lower | Twenty Twenty-Five |
+| Component and preset CSS | `:root .mighty-press-x` | (0,2,0) | `src/blocks/*/style.scss` |
+| Instance CSS | `:root .mighty-press-x.mighty-press-block-{id}` | (0,3,0) | generated |
+| Visibility utilities | `.mighty-press-u-hide-*` with `!important` | n/a | `global.scss` |
 
-- `mighty-press.tokens`: `:root` custom properties only.
-- `mighty-press.base`: element defaults inside `.mighty-press-*` blocks only. **Never style bare `body`, `h1`, or `a` globally.**
-- `mighty-press.components`: one file per block.
-- `mighty-press.utilities`: small single-purpose classes (`.mighty-press-u-hide-mobile`).
-- `mighty-press.instance`: generated per-block CSS (Section 3.2).
+- Tokens are plain `:root { --mighty-press-* }` variables.
+- Component rules with extra conditions must not climb a level. Wrap the extra condition in `:where()`, e.g. `&:where(.has-overlay)::before` stays at (0,2,1), below instance `::before` (0,3,1).
+- **Never style bare `body`, `h1`, or `a` globally.** Element defaults only apply inside `.mighty-press-*` blocks.
 
 ### 7.2 Naming
 
@@ -253,9 +286,9 @@ All plugin CSS goes into named layers so the order is explicit and theme CSS can
 
 ### 7.3 Rules
 
-- Components read **block-local custom properties** that fall back to tokens: `gap: var(--mighty-press-section-gap, var(--mighty-press-space-6));`. Instance CSS only needs to set the variable.
+- Where a variant or state would compete with instance CSS, components read **block-local custom properties** and the instance sets the variable. Example: button variants set `--mighty-press-button-bg`, `:hover` reads `var(--mighty-press-button-bg-hover, var(--mighty-press-button-bg))`, and the instance only sets the variables.
 - Prefer logical properties (`margin-inline`, `padding-block`).
-- No `!important`, except inside `mighty-press.utilities` visibility classes.
+- No `!important`, except the visibility utilities.
 - Mobile CSS must not break with JavaScript turned off.
 - Front-end CSS loads only for blocks on the page (`block.json` `style` handles this).
 
@@ -297,7 +330,7 @@ All plugin CSS goes into named layers so the order is explicit and theme CSS can
 
 | Phase | Blocks |
 |---|---|
-| 1. Foundation | Section (container with inner width, background, padding), Row/Columns, Advanced Heading, Advanced Text, Button / Button Group, Spacer |
+| 1. Foundation (done in 0.1.0-alpha.1) | Section, Row + Column (grid with per-device layout presets: equal, stacked, two per row, 33/67, 25/50/25…), Advanced Heading, Advanced Text, Buttons + Button (fill / outline / text), Spacer |
 | 2. Content | Image, Icon, Icon List, Card, Testimonial |
 | 3. Interactive | Accordion, Tabs, Slider (if needed) |
 | 4. Site parts | Header/navigation helpers, Footer patterns, reusable patterns library |

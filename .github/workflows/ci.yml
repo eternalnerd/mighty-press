@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+    tags: ['v*']
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.1'
+          tools: composer
+
+      - run: npm ci
+      - run: composer install --no-interaction --no-progress
+
+      - name: Lint
+        run: |
+          npm run lint:js
+          npm run lint:css
+          npm run lint:php
+
+      - name: Test (PHP and JS generators must match)
+        run: npm test
+
+      - name: Build and package
+        run: |
+          npm run build
+          npm run zip
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mighty-press
+          path: mighty-press.zip
