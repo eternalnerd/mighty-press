@@ -2,9 +2,9 @@ import { __ } from '@wordpress/i18n';
 import { useInnerBlocksProps } from '@wordpress/block-editor';
 import { PanelBody, SelectControl } from '@wordpress/components';
 import map from '../../../schema/blocks/section.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
 import {
+	useMightyBlockProps,
+	bindAttributes,
 	InspectorTabs,
 	SizeField,
 	BackgroundPanel,
@@ -12,7 +12,7 @@ import {
 	BorderPanel,
 	AdvancedTab,
 	SelectField,
-} from '../../components';
+} from '@mighty-press/editor';
 
 const TAGS = [
 	'section',

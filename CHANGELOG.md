@@ -7,6 +7,24 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+## [0.1.0-alpha.2] - 2026-12-04
+
+### Added
+- Quick settings pop-up: selecting a block opens its Content / Style / Advanced settings in a floating panel next to it, so the sidebar isn't needed. Toolbar cog to open or close it, pin to turn auto-open off, "Open in sidebar" to switch. It steps aside while you type and when a sidebar is open. (2026-12-04)
+- Playwright editor and front-end tests (`npm run test:e2e`) against a running WordPress: shared library loads once, all blocks register, sidebar tabs, swatch → token attribute + live instance CSS, duplicate → new uniqueId, device switcher, saved post renders instance CSS on the front end, settings page. (2026-11-23)
+- `npm run deploy:dev`: builds, uploads and activates the plugin on a dev WordPress through wp-admin, then checks the editor serves the new build. (2026-12-04)
+
+### Fixed
+- Spacing under toggles and help text in block settings. (2026-12-04)
+
+### Changed
+- Shared Inspector components, hooks and helpers now load once as one editor script (`mighty-press-editor`, `window.mightyPress.editor`) instead of being bundled into every block. Block editor scripts went from ~25 KB to 2–6.5 KB each; editor JS for all eight blocks from ~200 KB to ~58 KB. (2026-11-23)
+- `window.mightyPress` token data is now merged into the object instead of replacing it. (2026-11-23)
+
+### Design standard
+- v0.6: added 6.4 Quick settings pop-up. (2026-12-04)
+- v0.5: blocks import shared editor code only from `@mighty-press/editor` (8.2); added `src/editor/` and `tests/e2e/` to the directory layout; `useMightyBlockProps()` moved to `src/editor/block-props.js`. (2026-11-23)
+
 ## [0.1.0-alpha.1] - 2026-11-22
 
 ### Added

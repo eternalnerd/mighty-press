@@ -157,3 +157,52 @@
 	font-size: 12px;
 	min-height: 120px;
 }
+
+// Quick settings pop-up next to the selected block (standard 6.4).
+.mighty-press-quick-settings .components-popover__content {
+	width: 320px;
+	overflow: hidden;
+}
+
+.mighty-press-quick-settings__panel {
+	display: flex;
+	flex-direction: column;
+	max-height: min(70vh, 640px);
+}
+
+.mighty-press-quick-settings__header {
+	display: flex;
+	align-items: center;
+	gap: 2px;
+	padding: 8px 8px 8px 16px;
+	border-bottom: 1px solid #e0e0e0;
+}
+
+.mighty-press-quick-settings__title {
+	flex: 1;
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.mighty-press-quick-settings__body {
+	flex: 1;
+	min-height: 0;
+	overflow-y: auto;
+
+	.mighty-press-inspector-tabs__pane {
+		padding: 0 0 8px;
+	}
+}
+
+// Core controls rendered without their bottom margin; space them like fields.
+.mighty-press-inspector-tabs__pane {
+
+	.components-toggle-control {
+		margin-top: 8px;
+		margin-bottom: 16px;
+	}
+
+	.components-base-control__help {
+		margin-bottom: 16px;
+	}
+}

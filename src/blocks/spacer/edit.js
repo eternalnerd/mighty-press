@@ -1,14 +1,14 @@
 import { __ } from '@wordpress/i18n';
 import { PanelBody } from '@wordpress/components';
 import map from '../../../schema/blocks/spacer.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
 import {
+	useMightyBlockProps,
+	bindAttributes,
 	InspectorTabs,
 	SizeField,
 	VisibilityPanel,
 	AdvancedPanel,
-} from '../../components';
+} from '@mighty-press/editor';
 
 export default function Edit( props ) {
 	const { attributes, setAttributes } = props;

@@ -12,14 +12,14 @@ A personal Gutenberg block plugin with tabbed, responsive block settings (Conten
 
 ## Status
 
-**0.1.0-alpha.1.** Foundation blocks, the token system and the settings page work and were tested on WordPress 7.1 with Twenty Twenty-Five. Not yet used on a real site.
+**0.1.0-alpha.2.** Foundation blocks, the token system, the settings page and the quick settings pop-up work and were tested on WordPress 7.1 with Twenty Twenty-Five. Not yet used on a real site.
 
 ## Install
 
 1. Download `mighty-press.zip` from the latest CI run or release (or build it, below).
 2. In WordPress: **Plugins → Add New → Upload Plugin**, then activate.
 3. Set this site's colors and fonts under **Settings → MightyPress**.
-4. In the editor, find the blocks under the **MightyPress** category.
+4. In the editor, find the blocks under the **MightyPress** category. Click a block to open its settings in a pop-up next to it (or use the sidebar).
 
 Requires WordPress 6.6+ and PHP 8.1+.
 
@@ -30,11 +30,17 @@ npm install
 composer install
 npm start        # watch build
 npm test         # PHP/JS generator parity + compiler tests
+npm run test:e2e # Playwright editor + front-end tests (needs a running site, below)
 npm run lint:js && npm run lint:css && npm run lint:php
 npm run zip      # installable mighty-press.zip
+npm run deploy:dev # build, zip, upload to a dev site, activate, verify
 ```
 
 Local WordPress: any install works. Symlink this folder into `wp-content/plugins/mighty-press`. The alpha was tested with WordPress + the SQLite Database Integration plugin served by `php -S`, kept in the git-ignored `.wp-dev/` folder.
+
+The e2e tests read `WP_BASE_URL` (default `http://127.0.0.1:8899`), `WP_USERNAME` / `WP_PASSWORD` (default `admin` and `.wp-dev/admin-password.txt`), and optionally `PLAYWRIGHT_CHROMIUM_PATH` to use an already-installed browser. They publish test posts on that site, so point them at a dev site only.
+
+`npm run deploy:dev` builds and zips the plugin, then uploads it through **Plugins → Add New → Upload** with Playwright (the REST API can't install plugin zips). If the plugin is already installed it replaces that copy, activates it if needed, and checks that the editor serves the new `build/editor.js`. It reads `WP_BASE_URL`, `WP_USERNAME` and `WP_PASSWORD` from the environment or from git-ignored `.wp-dev/remote.env` (`KEY=value` lines).
 
 ## How styling works (short version)
 

@@ -3,17 +3,17 @@ import { RichText } from '@wordpress/block-editor';
 import { createBlock } from '@wordpress/blocks';
 import { PanelBody } from '@wordpress/components';
 import map from '../../../schema/blocks/text.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
-import { textStyleClass } from '../../utils/wrapper';
 import {
+	useMightyBlockProps,
+	bindAttributes,
+	textStyleClass,
 	InspectorTabs,
 	SelectField,
 	TypographyPanel,
 	ColorsPanel,
 	AdvancedTab,
 	ALIGN_OPTIONS,
-} from '../../components';
+} from '@mighty-press/editor';
 
 export default function Edit( props ) {
 	const { attributes, setAttributes, insertBlocksAfter, onRemove } = props;

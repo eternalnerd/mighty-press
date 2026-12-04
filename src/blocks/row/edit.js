@@ -8,15 +8,15 @@ import { useSelect, useDispatch } from '@wordpress/data';
 import { useEffect } from '@wordpress/element';
 import { PanelBody, RangeControl } from '@wordpress/components';
 import map from '../../../schema/blocks/row.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
 import {
+	useMightyBlockProps,
+	bindAttributes,
 	InspectorTabs,
 	SizeField,
 	SelectField,
 	ColorsPanel,
 	AdvancedTab,
-} from '../../components';
+} from '@mighty-press/editor';
 
 const LAYOUTS = {
 	equal: __( 'Equal', 'mighty-press' ),

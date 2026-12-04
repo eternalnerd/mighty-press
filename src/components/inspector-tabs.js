@@ -2,6 +2,7 @@ import { __ } from '@wordpress/i18n';
 import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
 import { useState } from '@wordpress/element';
+import { QuickSettings } from './quick-settings';
 
 const TABS = [
 	{ name: 'content', title: __( 'Content', 'mighty-press' ) },
@@ -13,7 +14,8 @@ const TABS = [
 let lastTab = 'content';
 
 /**
- * Content / Style / Advanced tabs in the block sidebar (standard 6.1).
+ * Content / Style / Advanced tabs, in the block sidebar and the quick settings
+ * pop-up (standard 6.1, 6.4).
  *
  * @param {Object}  props
  * @param {Element} props.content  Content tab.
@@ -24,26 +26,30 @@ export function InspectorTabs( { content, style, advanced } ) {
 	const [ initial ] = useState( lastTab );
 	const panes = { content, style, advanced };
 	const tabs = TABS.filter( ( tab ) => panes[ tab.name ] );
+	const initialTabName = tabs.some( ( t ) => t.name === initial )
+		? initial
+		: tabs[ 0 ]?.name;
+	const renderTabs = () => (
+		<TabPanel
+			className="mighty-press-inspector-tabs"
+			tabs={ tabs }
+			initialTabName={ initialTabName }
+			onSelect={ ( name ) => {
+				lastTab = name;
+			} }
+		>
+			{ ( tab ) => (
+				<div className="mighty-press-inspector-tabs__pane">
+					{ panes[ tab.name ] }
+				</div>
+			) }
+		</TabPanel>
+	);
+	// The same settings in the sidebar and in the pop-up next to the block.
 	return (
-		<InspectorControls>
-			<TabPanel
-				className="mighty-press-inspector-tabs"
-				tabs={ tabs }
-				initialTabName={
-					tabs.some( ( t ) => t.name === initial )
-						? initial
-						: tabs[ 0 ]?.name
-				}
-				onSelect={ ( name ) => {
-					lastTab = name;
-				} }
-			>
-				{ ( tab ) => (
-					<div className="mighty-press-inspector-tabs__pane">
-						{ panes[ tab.name ] }
-					</div>
-				) }
-			</TabPanel>
-		</InspectorControls>
+		<>
+			<InspectorControls>{ renderTabs() }</InspectorControls>
+			<QuickSettings>{ renderTabs() }</QuickSettings>
+		</>
 	);
 }

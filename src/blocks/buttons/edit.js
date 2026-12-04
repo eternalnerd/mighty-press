@@ -2,14 +2,14 @@ import { __ } from '@wordpress/i18n';
 import { useInnerBlocksProps } from '@wordpress/block-editor';
 import { PanelBody } from '@wordpress/components';
 import map from '../../../schema/blocks/buttons.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
 import {
+	useMightyBlockProps,
+	bindAttributes,
 	InspectorTabs,
 	SelectField,
 	SizeField,
 	AdvancedTab,
-} from '../../components';
+} from '@mighty-press/editor';
 
 const ALLOWED = [ 'mighty-press/button' ];
 const TEMPLATE = [ [ 'mighty-press/button' ] ];

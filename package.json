@@ -1,21 +1,24 @@
 {
 	"name": "mighty-press",
-	"version": "0.1.0-alpha.1",
+	"version": "0.1.0-alpha.2",
 	"description": "Tabbed, responsive block settings on a design token CSS system.",
 	"private": true,
 	"license": "GPL-2.0-or-later",
 	"scripts": {
 		"build": "wp-scripts build --webpack-copy-php",
 		"start": "wp-scripts start --webpack-copy-php",
-		"lint:js": "wp-scripts lint-js src tests/js",
+		"lint:js": "wp-scripts lint-js src tests/js tests/e2e scripts",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
 		"lint:php": "vendor/bin/phpcs",
 		"test:js": "node --test \"tests/js/*.test.mjs\"",
 		"test:php": "php tests/php/run.php",
 		"test": "npm run test:js && npm run test:php",
-		"zip": "wp-scripts plugin-zip"
+		"zip": "wp-scripts plugin-zip",
+		"test:e2e": "playwright test --config tests/e2e/playwright.config.js",
+		"deploy:dev": "npm run build && npm run zip && node scripts/deploy-dev.cjs"
 	},
 	"devDependencies": {
+		"@wordpress/dependency-extraction-webpack-plugin": "^7.2.0",
 		"@wordpress/icons": "^21.0.0",
 		"@wordpress/scripts": "^37.2.0"
 	},

@@ -7,17 +7,17 @@ import {
 	ToggleControl,
 } from '@wordpress/components';
 import map from '../../../schema/blocks/button.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
-import { textStyleClass } from '../../utils/wrapper';
 import {
+	useMightyBlockProps,
+	bindAttributes,
+	textStyleClass,
 	InspectorTabs,
 	SelectField,
 	TypographyPanel,
 	ColorsPanel,
 	BorderPanel,
 	AdvancedTab,
-} from '../../components';
+} from '@mighty-press/editor';
 
 export const VARIANTS = [ 'fill', 'outline', 'text' ];
 

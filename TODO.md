@@ -53,6 +53,7 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] **P1** Reset button and "changed from default" dot (`ControlHeader`)
 - [x] **P2** `BackgroundPanel` (color, image, position/size/repeat, overlay)
 - [x] **P2** `BorderPanel` (width, style, color, radius, shadow)
+- [x] **P1** Pop-up settings editor: clicking a block opens its settings (Content / Style / Advanced) in a floating panel next to it, so the sidebar isn't needed
 - [ ] **P2** Gradients in `BackgroundPanel`
 - [ ] **P2** Link popover in the button toolbar (today the URL is in the sidebar)
 
@@ -73,8 +74,16 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] **P2** Spacer
 
 ### Found during alpha 1
-- [ ] **P2** Each block bundles the shared components (~20–28 KB each). Move components into one shared editor script that blocks depend on.
-- [ ] **P2** Automated editor tests (Playwright). Alpha 1 was checked with throwaway scripts: front end at 3 widths, editor load, swatch click, duplicate → new uniqueId, device switch, save, settings flows.
+- [ ] **P3** Quick settings: let the user drag the pop-up, and remember a preferred side
+- [ ] **P3** Quick settings: check in the site editor (only tested in the post editor)
+- [x] **P2** Each block bundles the shared components (~20–28 KB each). Move components into one shared editor script that blocks depend on.
+- [x] **P2** Automated editor tests (Playwright), `npm run test:e2e`
+- [ ] **P2** Run the e2e tests in CI. Either spin up WordPress in the job (`wp-env` or the WP + SQLite script), or point at the hosted dev site with its login as repository secrets (it has to receive the new build first).
+- [x] **P2** Hosted dev site (WP 7.1.5, Twenty Twenty-Five): MightyPress installed from the zip, e2e suite passes there (2026-12-03)
+- [x] **P3** One-command deploy to the dev site: `npm run deploy:dev` (2026-12-04)
+- [ ] **P3** Dev site: let the Authorization header through to PHP (`CGIPassAuthorization On`) so application-password REST calls work
+- [ ] **P3** E2E coverage still missing: front end at 3 widths (responsive CSS), settings save/export/import/reset flows, visibility per device
+- [ ] **P3** E2E runs publish test posts into the dev site; add cleanup (or a throwaway site per run)
 - [ ] **P2** Load web fonts (e.g. self-hosted Google Fonts) when a site overrides `font.*`
 - [ ] **P3** Register tokens as the editor's color palette so core blocks can use them too
 - [ ] **P3** Block transforms (core Heading/Paragraph/Buttons ↔ MightyPress)
@@ -106,3 +115,8 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] 2026-11-22: Settled decisions D-1 to D-5; standard updated to v0.2
 - [x] 2026-11-22: Made the standard site-agnostic (v0.3)
 - [x] 2026-11-22: **0.1.0-alpha.1**: Phase 0 and Phase 1 complete; standard v0.4
+- [x] 2026-11-23: Shared editor library (`mighty-press-editor`); blocks ~25 KB → 2–6.5 KB; Playwright e2e suite; standard v0.5
+- [x] 2026-12-03: Hosted dev site set up; plugin installed, e2e suite passes there
+- [x] 2026-12-04: `npm run deploy:dev`
+- [x] 2026-12-04: Quick settings pop-up (standard v0.6)
+- [x] 2026-12-04: **0.1.0-alpha.2**: shared editor library, e2e suite, deploy:dev, quick settings pop-up

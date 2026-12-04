@@ -3,8 +3,8 @@
 > The rulebook for this plugin. Every block, setting, and stylesheet follows it.
 > If code and this document disagree, fix one of them in the same change and log it in [CHANGELOG.md](../CHANGELOG.md).
 
-- **Status:** v0.4 (matches 0.1.0-alpha.1)
-- **Last updated:** 2026-11-22
+- **Status:** v0.6
+- **Last updated:** 2026-12-04
 - **Plugin name:** MightyPress. Code prefix `mighty-press` (see Section 2.1).
 
 ---
@@ -112,12 +112,13 @@ mighty-press/
 ├── tokens/base.json         # Neutral base design tokens
 ├── src/
 │   ├── blocks/<name>/       # block.json, index.js, edit.js, render.php, style.scss
+│   ├── editor/              # Shared editor library entry (build/editor.js, see 8.2)
 │   ├── components/          # Shared Inspector controls and panels
 │   ├── hooks/               # useDevice, useUniqueId, useInstanceCss
 │   ├── css/generator.js     # JS twin of the PHP generator
 │   ├── utils/               # Attribute, token and wrapper helpers
 │   └── styles/              # global (front + canvas), editor-canvas, editor-ui
-├── tests/                   # fixtures/css, js (node:test), php (plain runner)
+├── tests/                   # fixtures/css, js (node:test), php (plain runner), e2e (Playwright)
 ├── build/                   # Compiled output (git-ignored)
 └── docs/
 
@@ -254,9 +255,20 @@ Every block's sidebar uses the same three tabs, in this order:
 
 ### 6.3 Shared components (build once, use everywhere)
 
-In `src/components`: `InspectorTabs`, `ControlHeader` (label, changed dot, device switcher, reset), `Field` / `ResponsiveField`, `TokenColorPicker`, `TokenSizeControl`, `TokenSelectControl`, `BoxControl`, and the panels `TypographyPanel`, `ColorsPanel`, `SpacingPanel`, `BorderPanel`, `BackgroundPanel`, `VisibilityPanel`, `AdvancedPanel`, `AdvancedTab`. Blocks call `useMightyBlockProps()` (`src/blocks/shared.js`) for uniqueId, instance CSS and wrapper classes.
+In `src/components`: `InspectorTabs`, `ControlHeader` (label, changed dot, device switcher, reset), `Field` / `ResponsiveField`, `TokenColorPicker`, `TokenSizeControl`, `TokenSelectControl`, `BoxControl`, and the panels `TypographyPanel`, `ColorsPanel`, `SpacingPanel`, `BorderPanel`, `BackgroundPanel`, `VisibilityPanel`, `AdvancedPanel`, `AdvancedTab`. Blocks call `useMightyBlockProps()` (`src/editor/block-props.js`) for uniqueId, instance CSS and wrapper classes.
 
 Blocks hidden on the current preview device stay visible but faded in the editor (`.is-mighty-press-hidden`), so they can still be edited.
+
+### 6.4 Quick settings pop-up
+
+The same tabs are also shown in a floating panel next to the selected block, so a block can be styled without the sidebar. `InspectorTabs` renders both; blocks don't do anything extra.
+
+- **Opens** when a block is selected, if the user's "open automatically" preference is on (default; the pin button in the pop-up header, stored in `core/preferences` as `mighty-press` / `quickSettingsAutoOpen`) and no editor sidebar is open.
+- **Toolbar cog** ("Quick settings") opens or closes it at any time. If a sidebar is open, the cog closes the sidebar first.
+- **Sidebar and pop-up take turns.** Opening a sidebar closes the pop-up; the pop-up's "Open in sidebar" button switches to the sidebar.
+- **Hides while typing**, like the block toolbar, and comes back when the mouse moves. It doesn't take focus when it opens, so typing in the block keeps working.
+- Closes with its close button, Escape (when focus is inside it), or when the block is deselected. Clicking back into the block doesn't close it.
+- Placed to the right of the block (flips or shifts to stay on screen), at most `min(70vh, 640px)` tall with its own scroll.
 
 ---
 
@@ -306,6 +318,7 @@ v0.1 of this standard used `@layer`. That was dropped: unlayered CSS always beat
 
 - Function components and hooks only.
 - One block per folder. Shared logic goes in `src/components` or `src/hooks`, never copied between blocks.
+- Blocks import shared code only from `@mighty-press/editor` (re-exported by `src/editor/index.js`), never by relative path into `src/components`, `src/hooks` or `src/utils`. That library is built once as `build/editor.js`, registered as the `mighty-press-editor` script, and exposed as `window.mightyPress.editor`; webpack turns the import into that global and adds the handle to each block's dependencies. A relative import would bundle a second copy into the block. Style maps (`schema/blocks/*.json`) are still imported directly.
 - Every user-facing string goes through `__()` with the `mighty-press` text domain.
 
 ### 8.3 Compatibility

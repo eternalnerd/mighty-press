@@ -19,6 +19,8 @@ final class Assets {
 	 */
 	public static function register(): void {
 		// Fires on the front end and inside the editor iframe.
+		// Before Registry::register_blocks() (priority 10), whose editor scripts depend on it.
+		add_action( 'init', array( self::class, 'register_editor_library' ), 5 );
 		add_action( 'enqueue_block_assets', array( self::class, 'enqueue_shared' ) );
 		add_action( 'enqueue_block_editor_assets', array( self::class, 'enqueue_editor' ) );
 	}
@@ -50,6 +52,26 @@ final class Assets {
 	}
 
 	/**
+	 * Register the shared editor library (build/editor.js) as `mighty-press-editor`.
+	 * Block editor scripts list it as a dependency in their index.asset.php.
+	 */
+	public static function register_editor_library(): void {
+		$asset_file = MIGHTY_PRESS_DIR . 'build/editor.asset.php';
+		if ( ! is_readable( $asset_file ) ) {
+			return;
+		}
+		$asset = require $asset_file;
+		wp_register_script(
+			'mighty-press-editor',
+			MIGHTY_PRESS_URL . 'build/editor.js',
+			$asset['dependencies'],
+			$asset['version'],
+			array( 'in_footer' => false )
+		);
+		wp_set_script_translations( 'mighty-press-editor', 'mighty-press' );
+	}
+
+	/**
 	 * Expose resolved tokens to the block editor as `window.mightyPress`.
 	 */
 	public static function enqueue_editor(): void {
@@ -61,6 +83,7 @@ final class Assets {
 		if ( is_readable( $ui ) ) {
 			wp_enqueue_style( 'mighty-press-editor-ui', MIGHTY_PRESS_URL . 'build/editor-ui.css', array( 'wp-components' ), (string) filemtime( $ui ) );
 		}
-		wp_add_inline_script( 'wp-blocks', 'window.mightyPress = ' . wp_json_encode( $data, JSON_FORCE_OBJECT ) . ';', 'before' );
+		// Merge: build/editor.js may already have set window.mightyPress.editor.
+		wp_add_inline_script( 'wp-blocks', 'window.mightyPress = Object.assign( window.mightyPress || {}, ' . wp_json_encode( $data, JSON_FORCE_OBJECT ) . ' );', 'before' );
 	}
 }

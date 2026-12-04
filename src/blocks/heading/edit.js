@@ -11,17 +11,17 @@ import {
 	headingLevel6,
 } from '@wordpress/icons';
 import map from '../../../schema/blocks/heading.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
-import { textStyleClass } from '../../utils/wrapper';
 import {
+	useMightyBlockProps,
+	bindAttributes,
+	textStyleClass,
 	InspectorTabs,
 	SelectField,
 	TypographyPanel,
 	ColorsPanel,
 	AdvancedTab,
 	ALIGN_OPTIONS,
-} from '../../components';
+} from '@mighty-press/editor';
 
 const LEVEL_ICONS = [
 	headingLevel1,

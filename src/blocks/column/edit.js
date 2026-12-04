@@ -7,15 +7,15 @@ import {
 import { useSelect } from '@wordpress/data';
 import { PanelBody } from '@wordpress/components';
 import map from '../../../schema/blocks/column.json';
-import { useMightyBlockProps } from '../shared';
-import { bindAttributes } from '../../utils/attributes';
 import {
+	useMightyBlockProps,
+	bindAttributes,
 	InspectorTabs,
 	SelectField,
 	ColorsPanel,
 	BorderPanel,
 	AdvancedTab,
-} from '../../components';
+} from '@mighty-press/editor';
 
 export default function Edit( props ) {
 	const { attributes, setAttributes, clientId } = props;

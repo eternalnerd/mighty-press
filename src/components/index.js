@@ -1,4 +1,5 @@
 export { InspectorTabs } from './inspector-tabs';
+export { QuickSettings, useQuickSettingsAutoOpen } from './quick-settings';
 export { ControlHeader, DeviceSwitcher } from './control-header';
 export { Field, ResponsiveField } from './fields';
 export {
