@@ -75,6 +75,8 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 
 ### Found during alpha 1
 - [ ] **P3** Quick settings: let the user drag the pop-up, and remember a preferred side
+- [ ] **P2** Layout guides: optionally shade padding and grid gaps, and label boxes on hover
+- [ ] **P2** Quick settings pop-up on full-width blocks (Section) sits over the block's right edge; consider anchoring to the inner content box
 - [ ] **P3** Quick settings: check in the site editor (only tested in the post editor)
 - [x] **P2** Each block bundles the shared components (~20–28 KB each). Move components into one shared editor script that blocks depend on.
 - [x] **P2** Automated editor tests (Playwright), `npm run test:e2e`
@@ -120,3 +122,7 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] 2026-12-04: `npm run deploy:dev`
 - [x] 2026-12-04: Quick settings pop-up (standard v0.6)
 - [x] 2026-12-04: **0.1.0-alpha.2**: shared editor library, e2e suite, deploy:dev, quick settings pop-up
+- [x] 2026-12-04: Pop-up now opens with WordPress's default sidebar open (standard v0.7)
+- [x] 2026-12-04: Layout guides in the editor (standard v0.8)
+- [x] 2026-12-04: Width tokens follow the theme; sections default to the content width and line up with the post title (standard v0.9)
+- [x] 2026-12-04: **0.1.0-alpha.3**: pop-up opens with the default sidebar, layout guides, theme-aligned widths

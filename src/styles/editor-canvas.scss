@@ -4,3 +4,45 @@
 	opacity: 0.35;
 	outline: 1px dashed currentcolor;
 }
+
+// Layout guides (standard 6.5): faint outlines that show each layout box, so
+// alignment can be checked. Toggled per user from the Options menu; the class
+// is only added in the editor. These are editor chrome, not site design, so
+// they use fixed pastels instead of tokens, light enough to read on white and
+// on dark backgrounds. Outlines don't change layout.
+.has-mighty-press-guides {
+	--mighty-press-guide-section: #93c5fd;
+	--mighty-press-guide-inner: #7dd3fc;
+	--mighty-press-guide-row: #a78bfa;
+	--mighty-press-guide-column: #86efac;
+	--mighty-press-guide-content: #fed7aa;
+}
+
+// Layout boxes: dashed. Section edge, then its content width.
+:root .mighty-press-section.has-mighty-press-guides:not(.is-mighty-press-hidden) {
+	outline: 1px dashed var(--mighty-press-guide-section);
+	outline-offset: -1px;
+
+	> .mighty-press-section__inner {
+		outline: 1px dashed var(--mighty-press-guide-inner);
+		outline-offset: 0;
+	}
+}
+
+:root .mighty-press-row.has-mighty-press-guides:not(.is-mighty-press-hidden) {
+	outline: 1px dashed var(--mighty-press-guide-row);
+	outline-offset: 2px;
+}
+
+:root .mighty-press-column.has-mighty-press-guides:not(.is-mighty-press-hidden) {
+	outline: 1px dashed var(--mighty-press-guide-column);
+	outline-offset: -1px;
+}
+
+// Content blocks: dotted, so they read as lighter than layout boxes.
+:root .mighty-press-heading.has-mighty-press-guides:not(.is-mighty-press-hidden),
+:root .mighty-press-text.has-mighty-press-guides:not(.is-mighty-press-hidden),
+:root .mighty-press-buttons.has-mighty-press-guides:not(.is-mighty-press-hidden) {
+	outline: 1px dotted var(--mighty-press-guide-content);
+	outline-offset: 0;
+}

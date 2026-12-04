@@ -29,6 +29,6 @@
 	z-index: 1;
 	box-sizing: border-box;
 	width: 100%;
-	max-width: var(--mighty-press-section-inner-width, var(--mighty-press-width-wide));
+	max-width: var(--mighty-press-section-inner-width, var(--mighty-press-width-content));
 	margin-inline: auto;
 }

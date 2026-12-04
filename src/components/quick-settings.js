@@ -7,7 +7,7 @@ import {
 import { getBlockType } from '@wordpress/blocks';
 import { Button, Popover, ToolbarButton } from '@wordpress/components';
 import { select as selectStore, useDispatch, useSelect } from '@wordpress/data';
-import { useEffect, useState } from '@wordpress/element';
+import { useEffect, useRef, useState } from '@wordpress/element';
 import { store as preferencesStore } from '@wordpress/preferences';
 import { closeSmall, pin, cog, drawerRight } from '@wordpress/icons';
 
@@ -15,6 +15,66 @@ const PREF_SCOPE = 'mighty-press';
 const PREF_AUTO_OPEN = 'quickSettingsAutoOpen';
 // Interface scope of the editor sidebar (post and site editor, WP 6.6+).
 const SIDEBAR_SCOPE = 'core';
+
+/**
+ * Editor-wide state shared by every block's pop-up (one editor per page).
+ *
+ * - closedArea: sidebar the pop-up closed to make room, reopened when the
+ *   selection moves to a block without a pop-up (or to nothing).
+ * - preferSidebar: the user opened the sidebar while a block with a pop-up
+ *   was selected, so the pop-up stops opening by itself until the cog is
+ *   used or the sidebar is closed.
+ */
+const session = { closedArea: null, preferSidebar: false };
+
+const activeArea = () =>
+	selectStore( 'core/interface' )?.getActiveComplementaryArea?.(
+		SIDEBAR_SCOPE
+	) || null;
+
+const autoOpenPref = () =>
+	selectStore( preferencesStore ).get( PREF_SCOPE, PREF_AUTO_OPEN ) ?? true;
+
+/**
+ * Close the sidebar to make room for the pop-up, remembering which one it was.
+ *
+ * @param {Function} disable disableComplementaryArea action.
+ */
+function closeSidebarForPopup( disable ) {
+	const area = activeArea();
+	if ( ! area ) {
+		return;
+	}
+	session.closedArea = session.closedArea || area;
+	disable?.( SIDEBAR_SCOPE );
+}
+
+/**
+ * After the selection settles, give back the sidebar the pop-up closed, unless
+ * the newly selected block shows its own pop-up.
+ *
+ * @param {Function} enable enableComplementaryArea action.
+ */
+function restoreSidebarSoon( enable ) {
+	if ( ! session.closedArea ) {
+		return;
+	}
+	setTimeout( () => {
+		const block = selectStore( blockEditorStore ).getSelectedBlock();
+		const popupShown =
+			block?.name?.startsWith( 'mighty-press/' ) &&
+			autoOpenPref() &&
+			! session.preferSidebar;
+		if ( popupShown || ! session.closedArea ) {
+			return;
+		}
+		const area = session.closedArea;
+		session.closedArea = null;
+		if ( ! activeArea() ) {
+			enable?.( SIDEBAR_SCOPE, area );
+		}
+	}, 0 );
+}
 
 /**
  * The block's element: inside the editor canvas iframe, or this document when
@@ -94,29 +154,61 @@ export function QuickSettings( { children } ) {
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ anchor, setAnchor ] = useState( null );
 
-	// Selecting the block opens the panel, if the user wants that and isn't
-	// using the sidebar; leaving the block closes it.
+	// Selecting the block opens the panel (closing the sidebar to make room),
+	// unless the user turned auto-open off or chose the sidebar; leaving the
+	// block closes it and gives the sidebar back.
 	useEffect( () => {
-		setIsOpen( isSelected && autoOpen && ! sidebarOpen );
+		if ( ! isSelected ) {
+			setIsOpen( false );
+			restoreSidebarSoon( enableComplementaryArea );
+			return;
+		}
+		if ( ! autoOpen || session.preferSidebar ) {
+			setIsOpen( false );
+			return;
+		}
+		closeSidebarForPopup( disableComplementaryArea );
+		setIsOpen( true );
 		// Only react to selection changes, not to the preference being toggled.
 		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ isSelected ] );
 
-	// Opening the sidebar takes over from the pop-up.
+	// A removed block can't report its deselection: check on unmount too.
+	useEffect(
+		() => () => restoreSidebarSoon( enableComplementaryArea ),
+		// eslint-disable-next-line react-hooks/exhaustive-deps
+		[]
+	);
+
+	// The user opening a sidebar takes over from the pop-up; closing it hands
+	// back to the pop-up. Only transitions count, not the state on mount.
+	const wasSidebarOpen = useRef( sidebarOpen );
 	useEffect( () => {
+		if ( sidebarOpen === wasSidebarOpen.current ) {
+			return;
+		}
+		wasSidebarOpen.current = sidebarOpen;
 		if ( sidebarOpen ) {
 			setIsOpen( false );
+			session.closedArea = null;
+			if ( isSelected ) {
+				session.preferSidebar = true;
+			}
+		} else {
+			session.preferSidebar = false;
 		}
+		// eslint-disable-next-line react-hooks/exhaustive-deps
 	}, [ sidebarOpen ] );
 
 	const openPopup = () => {
-		if ( sidebarOpen ) {
-			disableComplementaryArea?.( SIDEBAR_SCOPE );
-		}
+		session.preferSidebar = false;
+		closeSidebarForPopup( disableComplementaryArea );
 		setIsOpen( true );
 	};
 	const openSidebar = () => {
 		setIsOpen( false );
+		session.closedArea = null;
+		session.preferSidebar = true;
 		enableComplementaryArea?.( SIDEBAR_SCOPE, blockSidebarId() );
 	};
 

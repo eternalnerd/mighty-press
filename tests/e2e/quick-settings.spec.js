@@ -34,6 +34,13 @@ const selectBlock = ( page, clientId ) =>
 		clientId
 	);
 
+const activeSidebar = ( page ) =>
+	page.evaluate( () =>
+		window.wp.data
+			.select( 'core/interface' )
+			.getActiveComplementaryArea( 'core' )
+	);
+
 test.describe( 'quick settings pop-up', () => {
 	let errors;
 
@@ -133,6 +140,35 @@ test.describe( 'quick settings pop-up', () => {
 		await expect( popup( page ) ).toHaveCount( 0 );
 	} );
 
+	test( 'takes over from the default sidebar and gives it back', async ( {
+		page,
+	} ) => {
+		// WordPress opens the settings sidebar by default.
+		await setSidebar( page, true );
+		const heading = await insertBlock( page, 'mighty-press/heading', {
+			content: 'Mine',
+		} );
+		await expect( popup( page ) ).toBeVisible();
+		await expect.poll( () => activeSidebar( page ) ).toBeNull();
+
+		// A block without a pop-up gets the sidebar back.
+		await insertBlock( page, 'core/paragraph', { content: 'Core' } );
+		await expect
+			.poll( () => activeSidebar( page ) )
+			.toBe( 'edit-post/block' );
+		await expect( popup( page ) ).toHaveCount( 0 );
+
+		await selectBlock( page, heading );
+		await expect( popup( page ) ).toBeVisible();
+		await expect.poll( () => activeSidebar( page ) ).toBeNull();
+
+		// So does clicking away from all blocks.
+		await selectBlock( page, null );
+		await expect
+			.poll( () => activeSidebar( page ) )
+			.toBe( 'edit-post/block' );
+	} );
+
 	test( 'the sidebar and the pop-up take turns', async ( { page } ) => {
 		await insertBlock( page, 'mighty-press/heading', { content: 'Hi' } );
 		await expect( popup( page ) ).toBeVisible();
@@ -157,13 +193,16 @@ test.describe( 'quick settings pop-up', () => {
 		// The cog switches back: sidebar closes, pop-up opens.
 		await page.getByRole( 'button', { name: 'Quick settings' } ).click();
 		await expect( popup( page ) ).toBeVisible();
-		expect(
-			await page.evaluate( () =>
-				window.wp.data
-					.select( 'core/interface' )
-					.getActiveComplementaryArea( 'core' )
-			)
-		).toBeNull();
+		expect( await activeSidebar( page ) ).toBeNull();
+
+		// Closing the sidebar hands back to the pop-up for the next block.
+		await popup( page )
+			.getByRole( 'button', { name: 'Open in sidebar' } )
+			.click();
+		await setSidebar( page, false );
+		await selectBlock( page, null );
+		await selectBlock( page, other );
+		await expect( popup( page ) ).toBeVisible();
 	} );
 
 	test( 'auto-open can be turned off', async ( { page } ) => {

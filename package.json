@@ -1,6 +1,6 @@
 {
 	"name": "mighty-press",
-	"version": "0.1.0-alpha.2",
+	"version": "0.1.0-alpha.3",
 	"description": "Tabbed, responsive block settings on a design token CSS system.",
 	"private": true,
 	"license": "GPL-2.0-or-later",

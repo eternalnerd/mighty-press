@@ -111,8 +111,8 @@
 		"lg": "0 12px 32px rgba(0, 0, 0, 0.12)"
 	},
 	"width": {
-		"content": "720px",
-		"wide": "1200px",
+		"content": "var(--wp--style--global--content-size, 720px)",
+		"wide": "var(--wp--style--global--wide-size, 1200px)",
 		"full": "100%"
 	},
 	"textStyles": {

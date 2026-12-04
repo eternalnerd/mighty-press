@@ -1,6 +1,7 @@
 /**
  * Read the resolved design tokens the server exposes as `window.mightyPress`.
  */
+import { __, sprintf } from '@wordpress/i18n';
 
 export const getTokens = () => window.mightyPress?.tokens || {};
 
@@ -12,7 +13,15 @@ function getAt( tree, path ) {
 		.reduce( ( node, key ) => ( node ? node[ key ] : undefined ), tree );
 }
 
+// Token values that follow the theme, e.g. its content width.
+const THEME_VALUE = /^var\(--wp--[\w-]+,\s*(.+)\)$/;
+
 function display( value ) {
+	const theme = typeof value === 'string' && value.match( THEME_VALUE );
+	if ( theme ) {
+		/* translators: %s: fallback value used when the theme sets none. */
+		return sprintf( __( 'theme (or %s)', 'mighty-press' ), theme[ 1 ] );
+	}
 	if ( value && typeof value === 'object' && 'min' in value ) {
 		return value.min === value.max
 			? `${ value.min }rem`

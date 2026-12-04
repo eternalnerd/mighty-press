@@ -10,3 +10,4 @@ export {
 export { BoxControl } from './box-control';
 export * from './panels';
 export { ALIGN_OPTIONS } from './options';
+export { useLayoutGuides, LayoutGuidesMenuItem } from './layout-guides';

@@ -7,6 +7,23 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+## [0.1.0-alpha.3] - 2026-12-04
+
+### Added
+- Layout guides: faint pastel outlines in the editor show each Section (edge and content width), Row and Column as dashed lines, and each Heading, Text and Buttons block as dotted lines, so you can check alignment. On by default; turn them off or on with **Layout guides** in the editor's Options (⋮) menu. Editor only. (2026-12-04)
+
+### Breaking
+- `width.content` and `width.wide` tokens now follow the theme's content and wide sizes (Twenty Twenty-Five: 645px / 1340px) instead of fixed 720px / 1200px, which remain as fallbacks. Sites that overrode them keep their values. (2026-12-04)
+- Section content now defaults to the content width instead of the wide width, so it lines up with the post title. Existing sections without a content width set get narrower; pick **Wide** in Content width to restore them. (2026-12-04)
+
+### Fixed
+- Quick settings pop-up didn't open by itself when WordPress's settings sidebar was open, which it is by default. Now selecting a MightyPress block closes the sidebar and shows the pop-up, and the sidebar comes back when you select another kind of block or click away. Opening the sidebar yourself still turns the pop-up off until you use the cog or close the sidebar. (2026-12-04)
+
+### Design standard
+- v0.9: 4.2 widths follow the theme; Section content defaults to `width.content`. (2026-12-04)
+- v0.8: added 6.5 Layout guides. (2026-12-04)
+- v0.7: 6.4 pop-up takes over from the default sidebar and gives it back. (2026-12-04)
+
 ## [0.1.0-alpha.2] - 2026-12-04
 
 ### Added

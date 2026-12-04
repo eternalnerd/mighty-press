@@ -3,7 +3,7 @@
 > The rulebook for this plugin. Every block, setting, and stylesheet follows it.
 > If code and this document disagree, fix one of them in the same change and log it in [CHANGELOG.md](../CHANGELOG.md).
 
-- **Status:** v0.6
+- **Status:** v0.9
 - **Last updated:** 2026-12-04
 - **Plugin name:** MightyPress. Code prefix `mighty-press` (see Section 2.1).
 
@@ -152,6 +152,7 @@ Tokens are the only source of raw values. **Blocks never hard-code a color, size
 - **Spacing:** `0, 1, 2, 3, 4, 5, 6, 8, 10, 12, 16, 20, 24`, based on `0.25rem` (so `space.4 = 1rem`).
 - **Type scale:** `xs, sm, base, lg, xl, 2xl, 3xl, 4xl, 5xl`, fluid with `clamp()` between the mobile and desktop sizes.
 - **Breakpoints:** mobile `< 768px`, tablet `768–1024px`, desktop `> 1024px`. Matches the Gutenberg device preview.
+- **Widths:** `width.content` and `width.wide` follow the theme's layout sizes (`var(--wp--style--global--content-size, 720px)`, `var(--wp--style--global--wide-size, 1200px)`), so blocks line up with the theme's post title and other content on any block theme. The fallbacks apply when a theme sets none. Sites can still override them with fixed values. Section content defaults to `width.content`.
 
 ### 4.3 Named text styles
 
@@ -263,12 +264,23 @@ Blocks hidden on the current preview device stay visible but faded in the editor
 
 The same tabs are also shown in a floating panel next to the selected block, so a block can be styled without the sidebar. `InspectorTabs` renders both; blocks don't do anything extra.
 
-- **Opens** when a block is selected, if the user's "open automatically" preference is on (default; the pin button in the pop-up header, stored in `core/preferences` as `mighty-press` / `quickSettingsAutoOpen`) and no editor sidebar is open.
-- **Toolbar cog** ("Quick settings") opens or closes it at any time. If a sidebar is open, the cog closes the sidebar first.
-- **Sidebar and pop-up take turns.** Opening a sidebar closes the pop-up; the pop-up's "Open in sidebar" button switches to the sidebar.
+- **Opens** when a block is selected, if the user's "open automatically" preference is on (default; the pin button in the pop-up header, stored in `core/preferences` as `mighty-press` / `quickSettingsAutoOpen`).
+- **Takes over from the sidebar.** WordPress shows its settings sidebar by default, so when the pop-up opens it closes the sidebar, and gives the same sidebar back when the selection moves to a block without a pop-up or to nothing.
+- **The user's sidebar choice sticks.** Opening the sidebar while a block with a pop-up is selected ("Open in sidebar", or WordPress's own button) closes the pop-up, and pop-ups stop opening by themselves until the user clicks the cog or closes the sidebar.
+- **Toolbar cog** ("Quick settings") opens or closes it at any time, closing the sidebar first if it's open.
 - **Hides while typing**, like the block toolbar, and comes back when the mouse moves. It doesn't take focus when it opens, so typing in the block keeps working.
 - Closes with its close button, Escape (when focus is inside it), or when the block is deselected. Clicking back into the block doesn't close it.
 - Placed to the right of the block (flips or shifts to stay on screen), at most `min(70vh, 640px)` tall with its own scroll.
+
+### 6.5 Layout guides
+
+Faint outlines in the editor canvas show each layout box, so spacing and alignment can be checked by eye. They never reach the front end.
+
+- `useMightyBlockProps()` adds `has-mighty-press-guides` to every block wrapper while the user's preference is on (`core/preferences`, `mighty-press` / `layoutGuides`, default on). `render.php` never outputs it.
+- Turned on and off with **Layout guides** in the editor's Options (⋮) menu.
+- Styles live in `src/styles/editor-canvas.scss`. Layout boxes are dashed: Section edge (blue), Section content width (light blue), Row (violet), Column (green). Content blocks (Heading, Text, Buttons) are dotted (peach).
+- Guides use `outline`, so they never change layout. They're editor chrome, not site design, so they use fixed pastel `--mighty-press-guide-*` colors instead of tokens. They're skipped on blocks faded for the current preview device.
+- A new block type adds its own guide rule to the same file: dashed for layout boxes, dotted for content.
 
 ---
 

@@ -12,7 +12,7 @@ A personal Gutenberg block plugin with tabbed, responsive block settings (Conten
 
 ## Status
 
-**0.1.0-alpha.2.** Foundation blocks, the token system, the settings page and the quick settings pop-up work and were tested on WordPress 7.1 with Twenty Twenty-Five. Not yet used on a real site.
+**0.1.0-alpha.3.** Foundation blocks, the token system, the settings page, the quick settings pop-up and layout guides work and were tested on WordPress 7.1 with Twenty Twenty-Five. Not yet used on a real site.
 
 ## Install
 
