@@ -17,5 +17,5 @@
 		},
 		"verticalAlign": "center"
 	},
-	"expected": ":root .mighty-press-section.mighty-press-block-abcd1234{background-image:url(\"https://example.com/a.jpg\");background-size:cover;justify-content:center;}:root .mighty-press-section.mighty-press-block-abcd1234::before{background-color:var(--mighty-press-color-black);opacity:0.5;}"
+	"expected": ":root .mighty-press-section.mighty-press-block-abcd1234{--mighty-press-section-image:url(\"https://example.com/a.jpg\");--mighty-press-section-image-size:cover;justify-content:center;}:root .mighty-press-section.mighty-press-block-abcd1234::before{background-color:var(--mighty-press-color-black);opacity:0.5;}"
 }

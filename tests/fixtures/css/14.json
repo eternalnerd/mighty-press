@@ -1,0 +1,21 @@
+{
+	"name": "background texture vars and fixed image (fixed is a class, scale out of range is dropped)",
+	"map": "section",
+	"id": "tex00001",
+	"attributes": {
+		"background": {
+			"texture": "grain",
+			"textureColor": {
+				"token": "color.white"
+			},
+			"textureOpacity": 0.2,
+			"textureScale": 999,
+			"fixed": true,
+			"image": {
+				"url": "https://example.com/b.jpg",
+				"id": 9
+			}
+		}
+	},
+	"expected": ":root .mighty-press-section.mighty-press-block-tex00001{--mighty-press-section-image:url(\"https://example.com/b.jpg\");--mighty-press-section-texture-color:var(--mighty-press-color-white);--mighty-press-section-texture-opacity:0.2;}"
+}

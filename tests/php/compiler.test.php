@@ -34,4 +34,4 @@ $check( 'merge: overrides win, unsafe dropped', array( 'color' => array( 'primar
 
 $base = json_decode( file_get_contents( $root . '/tokens/base.json' ), true );
 $full = Compiler::to_css( $base );
-$check( 'base.json compiles with all text styles', 12, substr_count( $full, ':root .mighty-press-text-' ) );
+$check( 'base.json compiles with all text styles', count( $base['textStyles'] ), substr_count( $full, ':root .mighty-press-text-' ) );

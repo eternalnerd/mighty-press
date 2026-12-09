@@ -14,7 +14,7 @@ $mighty_press_tag     = Render::tag( $attributes['tagName'] ?? '', array( 'secti
 $mighty_press_wrapper = Render::wrapper(
 	'section',
 	$attributes,
-	array( 'class' => empty( $attributes['background']['overlayColor'] ) ? '' : 'has-overlay' )
+	array( 'class' => Render::background_classes( $attributes ) )
 );
 
 printf(

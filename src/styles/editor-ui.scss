@@ -77,13 +77,20 @@
 		box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.2), 0 0 0 2px #fff, 0 0 0 4px var(--wp-admin-theme-color, #3858e9);
 	}
 
-	&--custom {
+	&.mighty-press-swatch--custom {
 		background: conic-gradient(#f00, #ff0, #0f0, #0ff, #00f, #f0f, #f00);
 
-		&.is-pressed {
+		&.is-pressed,
+		&.is-pressed:hover {
 			background: var(--swatch);
 		}
 	}
+}
+
+// Custom gradient editor in its dropdown (standard 6.7).
+.mighty-press-gradient-picker__popover .components-popover__content {
+	width: 280px;
+	padding: 16px;
 }
 
 .mighty-press-size-control {
@@ -159,9 +166,28 @@
 }
 
 // Quick settings pop-up next to the selected block (standard 6.4).
-.mighty-press-quick-settings .components-popover__content {
-	width: 320px;
-	overflow: hidden;
+// Accent frame (editor chrome, not site design, so a fixed color instead of a
+// token) sets it apart from WordPress's own sidebar.
+.mighty-press-quick-settings {
+	--mighty-press-ui-accent: #5b4bdb;
+	--mighty-press-ui-accent-soft: #e8e5fb;
+
+	.components-popover__content {
+		width: 320px;
+		overflow: hidden;
+		border: 2px solid var(--mighty-press-ui-accent);
+		border-radius: 10px;
+		outline: 0;
+		box-shadow: 0 10px 28px rgba(31, 27, 61, 0.2);
+	}
+
+	.components-tab-panel__tabs-item.is-active {
+		color: var(--mighty-press-ui-accent);
+
+		&::after {
+			background: var(--mighty-press-ui-accent);
+		}
+	}
 }
 
 .mighty-press-quick-settings__panel {
@@ -175,13 +201,24 @@
 	align-items: center;
 	gap: 2px;
 	padding: 8px 8px 8px 16px;
-	border-bottom: 1px solid #e0e0e0;
+	border-bottom: 1px solid var(--mighty-press-ui-accent-soft);
 }
 
 .mighty-press-quick-settings__title {
 	flex: 1;
 	font-size: 13px;
 	font-weight: 600;
+
+	&::before {
+		content: "";
+		display: inline-block;
+		width: 8px;
+		height: 8px;
+		margin-right: 8px;
+		border-radius: 50%;
+		background: var(--mighty-press-ui-accent);
+		vertical-align: 1px;
+	}
 }
 
 .mighty-press-quick-settings__body {
@@ -204,5 +241,45 @@
 
 	.components-base-control__help {
 		margin-bottom: 16px;
+	}
+}
+
+// Selection toolbar for highlighted text (standard 6.6).
+.mighty-press-text-toolbar .components-popover__content {
+	width: 264px;
+	padding: 8px;
+}
+
+.mighty-press-text-toolbar__row {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 8px;
+	padding-bottom: 8px;
+	margin-bottom: 8px;
+	border-bottom: 1px solid #e0e0e0;
+
+	.mighty-press-text-toolbar__toggles {
+		display: flex;
+		gap: 2px;
+	}
+}
+
+.mighty-press-text-toolbar__colors,
+.mighty-press-text-toolbar__sizes {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 8px;
+}
+
+.mighty-press-text-toolbar__sizes {
+	align-items: stretch;
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #e0e0e0;
+
+	> .components-button {
+		align-self: flex-start;
 	}
 }

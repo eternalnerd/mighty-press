@@ -12,6 +12,7 @@ import {
 	BorderPanel,
 	AdvancedTab,
 	SelectField,
+	backgroundClasses,
 } from '@mighty-press/editor';
 
 const TAGS = [
@@ -32,7 +33,7 @@ export default function Edit( props ) {
 		: 'section';
 
 	const blockProps = useMightyBlockProps( map, props, {
-		className: [ attributes.background?.overlayColor && 'has-overlay' ],
+		className: backgroundClasses( attributes ),
 	} );
 	const innerBlocksProps = useInnerBlocksProps(
 		{ className: 'mighty-press-section__inner' },

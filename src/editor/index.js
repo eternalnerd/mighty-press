@@ -7,6 +7,7 @@
  */
 import { registerPlugin } from '@wordpress/plugins';
 import { LayoutGuidesMenuItem } from '../components';
+import './text-toolbar';
 
 export * from '../components';
 export * from '../hooks';
@@ -17,5 +18,7 @@ export { useMightyBlockProps } from './block-props';
 
 // Editor-wide UI that isn't tied to one block.
 registerPlugin( 'mighty-press-layout-guides', {
+	// No plugin icon: menu items would show it in place of the check mark.
+	icon: null,
 	render: LayoutGuidesMenuItem,
 } );

@@ -19,6 +19,13 @@
 		"white": "#ffffff",
 		"black": "#000000"
 	},
+	"gradient": {
+		"brand": "linear-gradient(135deg, var(--mighty-press-color-primary), var(--mighty-press-color-secondary))",
+		"warm": "linear-gradient(135deg, var(--mighty-press-color-accent), var(--mighty-press-color-primary))",
+		"dusk": "linear-gradient(180deg, var(--mighty-press-color-secondary), var(--mighty-press-color-heading))",
+		"glow": "radial-gradient(circle at 25% 20%, var(--mighty-press-color-accent), transparent 60%)",
+		"shade": "linear-gradient(180deg, transparent 30%, rgb(0 0 0 / 0.65))"
+	},
 	"font": {
 		"heading": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
 		"body": "system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif",
@@ -61,6 +68,22 @@
 			"5xl": {
 				"min": 2.5,
 				"max": 3.75
+			},
+			"6xl": {
+				"min": 3,
+				"max": 4.5
+			},
+			"7xl": {
+				"min": 3.5,
+				"max": 6
+			},
+			"8xl": {
+				"min": 4,
+				"max": 8
+			},
+			"9xl": {
+				"min": 4.5,
+				"max": 10
 			}
 		}
 	},
@@ -122,6 +145,22 @@
 			"size": "size.text.5xl",
 			"weight": "weight.bold",
 			"lineHeight": "leading.tight",
+			"letterSpacing": "tracking.tight"
+		},
+		"display-lg": {
+			"label": "Display large",
+			"family": "font.heading",
+			"size": "size.text.7xl",
+			"weight": "weight.bold",
+			"lineHeight": "leading.none",
+			"letterSpacing": "tracking.tight"
+		},
+		"display-xl": {
+			"label": "Display extra large",
+			"family": "font.heading",
+			"size": "size.text.9xl",
+			"weight": "weight.bold",
+			"lineHeight": "leading.none",
 			"letterSpacing": "tracking.tight"
 		},
 		"h1": {

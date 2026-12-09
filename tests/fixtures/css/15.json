@@ -1,0 +1,22 @@
+{
+	"name": "gradient (token and custom, responsive) layered over an image",
+	"map": "section",
+	"id": "grad0001",
+	"attributes": {
+		"background": {
+			"gradient": {
+				"tablet": {
+					"token": "gradient.brand"
+				},
+				"desktop": {
+					"custom": "linear-gradient(135deg,rgb(6,147,227) 0%,rgba(155,81,224,0.5) 100%)"
+				}
+			},
+			"image": {
+				"url": "/wp-content/uploads/x.jpg"
+			},
+			"size": "contain"
+		}
+	},
+	"expected": ":root .mighty-press-section.mighty-press-block-grad0001{--mighty-press-section-gradient:linear-gradient(135deg,rgb(6,147,227) 0%,rgba(155,81,224,0.5) 100%);--mighty-press-section-image:url(\"/wp-content/uploads/x.jpg\");--mighty-press-section-image-size:contain;}@media (max-width:1024px){:root .mighty-press-section.mighty-press-block-grad0001{--mighty-press-section-gradient:var(--mighty-press-gradient-brand);}}"
+}

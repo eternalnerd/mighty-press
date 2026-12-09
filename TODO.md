@@ -75,6 +75,10 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 
 ### Found during alpha 1
 - [ ] **P3** Quick settings: let the user drag the pop-up, and remember a preferred side
+- [ ] **P2** Text toolbar: highlight (background) color and link for selected words
+- [ ] **P2** Section texture: upload your own tiling texture image (today: the five built-in patterns, or a background image set to Repeat)
+- [ ] **P2** Gradient overlay and texture for Columns too (only Section has the Background panel today)
+- [ ] **P3** Fixed background: optional gentle parallax instead of fully fixed, and a fallback that works on iOS
 - [ ] **P2** Layout guides: optionally shade padding and grid gaps, and label boxes on hover
 - [ ] **P2** Quick settings pop-up on full-width blocks (Section) sits over the block's right edge; consider anchoring to the inner content box
 - [ ] **P3** Quick settings: check in the site editor (only tested in the post editor)
@@ -125,4 +129,10 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] 2026-12-04: Pop-up now opens with WordPress's default sidebar open (standard v0.7)
 - [x] 2026-12-04: Layout guides in the editor (standard v0.8)
 - [x] 2026-12-04: Width tokens follow the theme; sections default to the content width and line up with the post title (standard v0.9)
+- [x] 2026-12-09: **0.1.0-alpha.4**: section gradients, textures and fixed backgrounds, extra-large text, text selection toolbar, pop-up look, WordPress 7.2 support, design guide; tags publish a GitHub Release with the zip
 - [x] 2026-12-04: **0.1.0-alpha.3**: pop-up opens with the default sidebar, layout guides, theme-aligned widths
+- [x] 2026-12-04: Text selection toolbar: bold / italic / underline / strike / token or custom color on selected words (standard v0.10)
+- [x] 2026-12-05: Quick settings pop-up has its own look (accent frame, option C); standard v0.11
+- [x] 2026-12-09: Section gradients (palette tokens + custom editor, layered over the image), textures (dots, grid, lines, crosshatch, grain), fixed background image, type sizes 6xl–9xl, Display large / extra large, size picker in the text toolbar (standard v0.12)
+- [x] 2026-12-09: Machine-readable design guide for theme migrations (`docs/design-guide.json`, `npm run guide`, drift test) (standard v0.14)
+- [x] 2026-12-09: WordPress 7.2 support: Layout guides menu item (View › Panels, single check mark), e2e tests work on 7.1 and 7.2; local test site now runs 7.2 (standard v0.13)

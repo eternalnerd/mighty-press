@@ -26,9 +26,13 @@
 			"selector": " a"
 		},
 		{
+			"attr": "background.gradient",
+			"property": "--mighty-press-section-gradient"
+		},
+		{
 			"attr": "background.image",
 			"type": "image",
-			"property": "background-image"
+			"property": "--mighty-press-section-image"
 		},
 		{
 			"attr": "background.position",
@@ -40,7 +44,7 @@
 				"center left",
 				"center right"
 			],
-			"property": "background-position"
+			"property": "--mighty-press-section-image-position"
 		},
 		{
 			"attr": "background.size",
@@ -50,7 +54,7 @@
 				"contain",
 				"auto"
 			],
-			"property": "background-size"
+			"property": "--mighty-press-section-image-size"
 		},
 		{
 			"attr": "background.repeat",
@@ -61,7 +65,7 @@
 				"repeat-x",
 				"repeat-y"
 			],
-			"property": "background-repeat"
+			"property": "--mighty-press-section-image-repeat"
 		},
 		{
 			"attr": "background.overlayColor",
@@ -75,6 +79,25 @@
 			"max": 1,
 			"property": "opacity",
 			"selector": "::before"
+		},
+		{
+			"attr": "background.textureColor",
+			"property": "--mighty-press-section-texture-color"
+		},
+		{
+			"attr": "background.textureOpacity",
+			"type": "raw",
+			"min": 0,
+			"max": 1,
+			"property": "--mighty-press-section-texture-opacity"
+		},
+		{
+			"attr": "background.textureScale",
+			"type": "raw",
+			"min": 4,
+			"max": 400,
+			"unit": "px",
+			"property": "--mighty-press-section-texture-size"
 		},
 		{
 			"attr": "minHeight",

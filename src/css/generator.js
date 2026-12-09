@@ -106,7 +106,7 @@ export function sanitizeValue( value ) {
 		return null;
 	}
 	value = value.trim();
-	if ( value === '' || value.length > 200 ) {
+	if ( value === '' || value.length > 400 ) {
 		return null;
 	}
 	if ( /[;{}<>\\]|\/\*|url\s*\(|expression\s*\(/i.test( value ) ) {

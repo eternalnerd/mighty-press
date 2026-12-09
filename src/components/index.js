@@ -4,6 +4,7 @@ export { ControlHeader, DeviceSwitcher } from './control-header';
 export { Field, ResponsiveField } from './fields';
 export {
 	TokenColorPicker,
+	TokenGradientPicker,
 	TokenSizeControl,
 	TokenSelectControl,
 } from './token-controls';

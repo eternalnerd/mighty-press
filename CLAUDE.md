@@ -26,3 +26,4 @@ WordPress block plugin: tabbed, responsive Inspector settings (Content / Style /
 - `npm test`: JS + PHP generator parity and compiler tests
 - `npm run lint:js`, `npm run lint:css`, `npm run lint:php`
 - `npm run zip`: installable `mighty-press.zip`
+- `npm run guide`: regenerate `docs/design-guide.json` after any token, block, attribute or style map change (`npm test` fails if stale); new blocks, attributes, token categories and colors need descriptions in `scripts/design-guide.cjs`

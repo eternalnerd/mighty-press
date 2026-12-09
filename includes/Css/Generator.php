@@ -143,7 +143,7 @@ final class Generator {
 			return null;
 		}
 		$value = trim( $value );
-		if ( '' === $value || strlen( $value ) > 200 ) {
+		if ( '' === $value || strlen( $value ) > 400 ) {
 			return null;
 		}
 		if ( preg_match( '/[;{}<>\\\\]|\/\*|url\s*\(|expression\s*\(/i', $value ) ) {

@@ -1,3 +1,6 @@
+// Diagonal stripe stops for the lines and crosshatch textures.
+$mighty-press-stripe: #000 0 4%, transparent 4% 46%, #000 46% 54%, transparent 54% 96%, #000 96%;
+
 // Section. Selectors use `:root .x` (0,2,0) so they beat theme element
 // styles; instance CSS (0,3,0) beats these. See design standard 7.1.
 :root .mighty-press-section {
@@ -8,9 +11,21 @@
 	margin-block: 0;
 	padding-block: var(--mighty-press-space-16);
 	padding-inline: var(--mighty-press-space-6);
-	background-position: center center;
-	background-size: cover;
-	background-repeat: no-repeat;
+
+	// Background layers (standard 6.7): gradient over image. Instance CSS sets
+	// these variables; declaring them here stops nested sections inheriting.
+	--mighty-press-section-gradient: none;
+	--mighty-press-section-image: none;
+	--mighty-press-section-image-position: center center;
+	--mighty-press-section-image-size: cover;
+	--mighty-press-section-image-repeat: no-repeat;
+	--mighty-press-section-texture-color: currentcolor;
+	--mighty-press-section-texture-opacity: 0.15;
+	--mighty-press-section-texture-size: 24px;
+	background-image: var(--mighty-press-section-gradient), var(--mighty-press-section-image);
+	background-position: center center, var(--mighty-press-section-image-position);
+	background-size: 100% 100%, var(--mighty-press-section-image-size);
+	background-repeat: no-repeat, var(--mighty-press-section-image-repeat);
 
 	// :where() keeps this at (0,2,1) so instance ::before rules (0,3,1) win.
 	&:where(.has-overlay)::before {
@@ -21,6 +36,57 @@
 		background-color: var(--mighty-press-color-black);
 		opacity: 0.5;
 		pointer-events: none;
+	}
+
+	// Texture (standard 6.7): a mask over a layer filled with the texture
+	// color (default: the text color), painted above the overlay. The masks
+	// only use alpha, so #000 in them is not a design color.
+	&:where(.has-texture)::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background-color: var(--mighty-press-section-texture-color);
+		opacity: var(--mighty-press-section-texture-opacity);
+		mask-image: var(--mighty-press-texture);
+		mask-size: var(--mighty-press-section-texture-size) var(--mighty-press-section-texture-size);
+		mask-repeat: repeat;
+		pointer-events: none;
+	}
+
+	&:where(.has-texture-dots) {
+		--mighty-press-texture: radial-gradient(circle, #000 0 12%, transparent 14%);
+	}
+
+	&:where(.has-texture-grid) {
+		--mighty-press-texture:
+			linear-gradient(#000 0 4%, transparent 4%),
+			linear-gradient(90deg, #000 0 4%, transparent 4%);
+	}
+
+	&:where(.has-texture-lines) {
+		--mighty-press-texture: linear-gradient(45deg, #{$mighty-press-stripe});
+	}
+
+	&:where(.has-texture-crosshatch) {
+		--mighty-press-texture:
+			linear-gradient(45deg, #{$mighty-press-stripe}),
+			linear-gradient(-45deg, #{$mighty-press-stripe});
+	}
+
+	&:where(.has-texture-grain) {
+		--mighty-press-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+
+	// Fixed image: stays put while the page scrolls past; the gradient scrolls
+	// with the section. iOS Safari can't do this (it scales the image to the
+	// whole page), so the image scrolls there.
+	&:where(.has-fixed-background) {
+		background-attachment: scroll, fixed;
+
+		@supports (-webkit-touch-callout: none) {
+			background-attachment: scroll;
+		}
 	}
 }
 

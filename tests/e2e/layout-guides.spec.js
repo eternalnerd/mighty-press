@@ -73,23 +73,48 @@ test.describe( 'layout guides', () => {
 
 	test( 'the Options menu turns them off and on', async ( { page } ) => {
 		const section = editorFrame( page ).locator( '.mighty-press-section' );
-		const toggle = async () => {
+		// WordPress 7.2+ lists plugin items under View › Panels; earlier
+		// versions list them at the top of the Options menu.
+		const openItem = async () => {
 			await page
 				.getByRole( 'button', { name: 'Options', exact: true } )
 				.click();
-			await page
-				.getByRole( 'menuitemcheckbox', { name: /Layout guides/ } )
-				.click();
-			await page.keyboard.press( 'Escape' );
+			const panels = page.getByRole( 'menuitem', {
+				name: 'Panels',
+				exact: true,
+			} );
+			if ( await panels.count() ) {
+				await panels.hover();
+			}
+			const item = page.getByRole( 'menuitemcheckbox', {
+				name: /Layout guides/,
+			} );
+			await expect( item ).toBeVisible();
+			return item;
+		};
+		// Clicking Options again closes the menu and any open submenu.
+		const closeMenus = async () => {
+			const options = page.getByRole( 'button', {
+				name: 'Options',
+				exact: true,
+			} );
+			if (
+				( await options.getAttribute( 'aria-expanded' ) ) === 'true'
+			) {
+				await options.click();
+			}
+			await expect( options ).toHaveAttribute( 'aria-expanded', 'false' );
+		};
+		const toggle = async () => {
+			await ( await openItem() ).click();
+			await closeMenus();
 		};
 
-		await page
-			.getByRole( 'button', { name: 'Options', exact: true } )
-			.click();
-		await expect(
-			page.getByRole( 'menuitemcheckbox', { name: /Layout guides/ } )
-		).toHaveAttribute( 'aria-checked', 'true' );
-		await page.keyboard.press( 'Escape' );
+		const item = await openItem();
+		await expect( item ).toHaveAttribute( 'aria-checked', 'true' );
+		// One check mark: ours or the menu's own, never both.
+		expect( await item.locator( 'svg' ).count() ).toBeLessThanOrEqual( 1 );
+		await closeMenus();
 
 		await toggle();
 		await expect( section ).not.toHaveClass( /has-mighty-press-guides/ );

@@ -7,6 +7,29 @@ export const getTokens = () => window.mightyPress?.tokens || {};
 
 export const canCustomCss = () => !! window.mightyPress?.canCustomCss;
 
+/**
+ * Whether the running WordPress is at least this version (e.g. "7.2"),
+ * compared by numeric major.minor.patch parts.
+ *
+ * @param {string} min Minimum version.
+ * @return {boolean} At least `min`.
+ */
+export function wpAtLeast( min ) {
+	const parts = ( v ) =>
+		String( v || '0' )
+			.split( /[.-]/ )
+			.slice( 0, 3 )
+			.map( ( n ) => parseInt( n, 10 ) || 0 );
+	const have = parts( window.mightyPress?.wpVersion );
+	const want = parts( min );
+	for ( let i = 0; i < 3; i++ ) {
+		if ( ( have[ i ] || 0 ) !== ( want[ i ] || 0 ) ) {
+			return ( have[ i ] || 0 ) > ( want[ i ] || 0 );
+		}
+	}
+	return true;
+}
+
 function getAt( tree, path ) {
 	return path
 		.split( '.' )

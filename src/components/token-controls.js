@@ -4,6 +4,7 @@ import {
 	Button,
 	ColorPicker,
 	Dropdown,
+	GradientPicker,
 	RangeControl,
 	SelectControl,
 	TextControl,
@@ -11,6 +12,7 @@ import {
 	// eslint-disable-next-line @wordpress/no-unsafe-wp-apis
 	__experimentalUnitControl as UnitControl,
 } from '@wordpress/components';
+import { useSettings } from '@wordpress/block-editor';
 import { tokenOptions, tokenColor } from '../utils/tokens';
 
 const CUSTOM = '__custom';
@@ -62,6 +64,74 @@ export function TokenColorPicker( { value, onChange, inherited } ) {
 						}
 						enableAlpha
 						onChange={ ( hex ) => onChange( { custom: hex } ) }
+					/>
+				) }
+			/>
+		</div>
+	);
+}
+
+/**
+ * A gradient token's value with palette variables swapped for their colors,
+ * so the swatch renders wherever the token stylesheet isn't loaded.
+ *
+ * @param {string} raw Token value.
+ * @return {string} CSS gradient.
+ */
+const swatchGradient = ( raw ) =>
+	String( raw ).replace(
+		/var\(--mighty-press-color-([a-z0-9-]+)\)/g,
+		( match, key ) => tokenColor( `color.${ key }` ) || match
+	);
+
+/**
+ * Gradient tokens first, then a custom gradient built with WordPress's
+ * gradient editor, which also offers the theme's gradients (standard 6.7).
+ *
+ * @param {Object}   props
+ * @param {Object}   props.value    { token } | { custom }.
+ * @param {Function} props.onChange Change handler.
+ */
+export function TokenGradientPicker( { value, onChange } ) {
+	const options = tokenOptions( 'gradient' );
+	const [ themeGradients = [] ] = useSettings( 'color.gradients.theme' );
+	const custom = value?.custom;
+	return (
+		<div className="mighty-press-color-picker mighty-press-gradient-picker">
+			{ options.map( ( option ) => (
+				<Button
+					key={ option.token }
+					className="mighty-press-swatch"
+					label={ option.key }
+					showTooltip
+					isPressed={ value?.token === option.token }
+					style={ { '--swatch': swatchGradient( option.raw ) } }
+					onClick={ () => onChange( { token: option.token } ) }
+				/>
+			) ) }
+			<Dropdown
+				popoverProps={ { placement: 'left-start' } }
+				contentClassName="mighty-press-gradient-picker__popover"
+				renderToggle={ ( { isOpen, onToggle } ) => (
+					<Button
+						className="mighty-press-swatch mighty-press-swatch--custom"
+						label={ __( 'Custom gradient', 'mighty-press' ) }
+						showTooltip
+						isPressed={ !! custom }
+						aria-expanded={ isOpen }
+						style={ custom ? { '--swatch': custom } : undefined }
+						onClick={ onToggle }
+					/>
+				) }
+				renderContent={ () => (
+					<GradientPicker
+						__experimentalIsRenderedInSidebar
+						value={ custom ?? null }
+						gradients={ themeGradients }
+						clearable={ false }
+						onChange={ ( next ) =>
+							onChange( next ? { custom: next } : undefined )
+						}
 					/>
 				) }
 			/>

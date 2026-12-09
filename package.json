@@ -1,6 +1,6 @@
 {
 	"name": "mighty-press",
-	"version": "0.1.0-alpha.3",
+	"version": "0.1.0-alpha.4",
 	"description": "Tabbed, responsive block settings on a design token CSS system.",
 	"private": true,
 	"license": "GPL-2.0-or-later",
@@ -13,6 +13,7 @@
 		"test:js": "node --test \"tests/js/*.test.mjs\"",
 		"test:php": "php tests/php/run.php",
 		"test": "npm run test:js && npm run test:php",
+		"guide": "node scripts/design-guide.cjs",
 		"zip": "wp-scripts plugin-zip",
 		"test:e2e": "playwright test --config tests/e2e/playwright.config.js",
 		"deploy:dev": "npm run build && npm run zip && node scripts/deploy-dev.cjs"
@@ -28,6 +29,7 @@
 		"build",
 		"schema",
 		"tokens",
+		"docs/design-guide.json",
 		"README.md",
 		"CHANGELOG.md"
 	]

@@ -3,6 +3,7 @@ import { useDispatch, useSelect } from '@wordpress/data';
 import { PluginMoreMenuItem } from '@wordpress/editor';
 import { check } from '@wordpress/icons';
 import { store as preferencesStore } from '@wordpress/preferences';
+import { wpAtLeast } from '../utils/tokens';
 
 const PREF_SCOPE = 'mighty-press';
 const PREF_GUIDES = 'layoutGuides';
@@ -24,13 +25,16 @@ export function useLayoutGuides() {
 }
 
 /**
- * "Layout guides" on/off item in the editor's Options (⋮) menu.
+ * "Layout guides" on/off item in the editor's Options (⋮) menu. WordPress
+ * 7.2+ lists plugin items under View › Panels and draws its own check mark;
+ * earlier versions list them at the top level and need the check icon.
  */
 export function LayoutGuidesMenuItem() {
 	const [ guides, setGuides ] = useLayoutGuides();
+	const drawsOwnCheck = wpAtLeast( '7.2' );
 	return (
 		<PluginMoreMenuItem
-			icon={ guides ? check : undefined }
+			icon={ guides && ! drawsOwnCheck ? check : undefined }
 			isSelected={ guides }
 			role="menuitemcheckbox"
 			info={ __(

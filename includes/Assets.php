@@ -78,6 +78,8 @@ final class Assets {
 		$data = array(
 			'tokens'       => Store::resolved(),
 			'canCustomCss' => current_user_can( 'unfiltered_html' ),
+			// Lets editor UI adapt to WordPress's own UI changes (e.g. 7.2's menus).
+			'wpVersion'    => get_bloginfo( 'version' ),
 		);
 		$ui   = MIGHTY_PRESS_DIR . 'build/editor-ui.css';
 		if ( is_readable( $ui ) ) {

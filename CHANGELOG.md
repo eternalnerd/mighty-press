@@ -7,6 +7,36 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+## [0.1.0-alpha.4] - 2026-12-09
+
+### Added
+- GitHub Releases: pushing a version tag (`v*`) builds the plugin and publishes a release with `mighty-press.zip` attached and that version's CHANGELOG notes. Versions with a suffix (`-alpha.4`) are marked as pre-releases. (2026-12-09)
+- Design guide for theme migrations: `docs/design-guide.json` describes every token (value, CSS variable and role), text style, block, attribute (shape, allowed values, CSS it writes) and the block markup format, with JSON Schemas to validate a token override file and each block's attributes, plus a step-by-step procedure for rebuilding an existing theme's design on MightyPress. Give it to another project or agent. It ships inside the plugin zip too. Regenerate with `npm run guide`; `npm test` fails if it's out of date. (2026-12-09)
+- Section gradients: pick a gradient built from your palette (brand, warm, dusk, glow, shade) or make your own with WordPress's gradient editor (as many color stops as you like, any angle, linear or radial). A gradient sits over the background image, so a shade or tint over a photo works too. (2026-12-09)
+- Section textures: dots, grid, diagonal lines, crosshatch or grain over the section's background, with their own color, opacity and scale. Sections are already full bleed, so a color plus a texture runs edge to edge. (2026-12-09)
+- Fixed section background image: turn on **Fixed while scrolling** and the page scrolls past the image. On iPhone and iPad the image scrolls normally, because Safari there can't do this. (2026-12-09)
+- Extra-large text: type sizes `6xl` to `9xl` (up to 160px on desktop), text styles **Display large** and **Display extra large**, and a size picker in the text selection toolbar so a few words can be made huge without resizing the whole heading. (2026-12-09)
+- Text selection toolbar: highlight words in a heading or text block to make just those bold, italic, underlined or struck through, or to color them with a theme color or a custom color. **Clear** removes it all. (2026-12-04)
+
+### Changed
+- Custom values in the CSS generator may now be up to 400 characters (was 200), so long multi-stop gradients fit. (2026-12-09)
+- The quick settings pop-up now has its own look, a violet frame, a dot before the title and a violet active tab, so it's easy to tell apart from WordPress's sidebar. (2026-12-05)
+
+### Breaking
+- New tokens `size.text.6xl`–`9xl` and text styles `display-lg`, `display-xl`. New tokens `gradient.brand`, `warm`, `dusk`, `glow`, `shade`. New `background` attributes `gradient`, `texture`, `textureColor`, `textureOpacity`, `textureScale`, `fixed`. All additions; no migration needed. (2026-12-09)
+- Section instance CSS now sets the background image, position, size and repeat as variables (`--mighty-press-section-image` and friends) instead of `background-image` and so on, so a gradient can layer over the image. Saved blocks look the same. Custom CSS that overrode `background-size` or `background-position` on a section with both an image and a gradient should now set the variables instead. (2026-12-09)
+
+### Fixed
+- WordPress 7.2: **Layout guides** showed two check marks and wasn't where the docs said. 7.2 moves every plugin's Options menu item under **View › Panels**; the item now shows one check mark there, and still works the same on earlier versions. (2026-12-09)
+- The "Custom color" swatch showed as plain white instead of a rainbow. (2026-12-04)
+
+### Design standard
+- v0.10: added 6.6 Text selection toolbar. (2026-12-04)
+- v0.11: 6.4 describes the pop-up's accent frame look. (2026-12-05)
+- v0.12: 4.2 type scale up to `9xl`; 4.3 Display large and extra large; 5.x `background` texture and fixed attributes; 6.6 size picker; added 6.7 Section background gradients, textures and fixed image; gradient token category and defaults. (2026-12-09)
+- v0.13: 6.5 says where Layout guides lives on WordPress 7.2+ and how its check mark adapts. (2026-12-09)
+- v0.14: added 3.4 Design guide (`docs/design-guide.json`, generated, kept in sync by `npm test`); 3.3 lists it. (2026-12-09)
+
 ## [0.1.0-alpha.3] - 2026-12-04
 
 ### Added

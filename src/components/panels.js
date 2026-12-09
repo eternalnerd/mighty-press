@@ -18,6 +18,7 @@ import { textStyleOptions, canCustomCss } from '../utils/tokens';
 import { Field, ResponsiveField } from './fields';
 import {
 	TokenColorPicker,
+	TokenGradientPicker,
 	TokenSizeControl,
 	TokenSelectControl,
 } from './token-controls';
@@ -29,6 +30,14 @@ const TRANSFORMS = [
 	{ value: 'uppercase', label: __( 'Uppercase', 'mighty-press' ) },
 	{ value: 'lowercase', label: __( 'Lowercase', 'mighty-press' ) },
 	{ value: 'capitalize', label: __( 'Capitalize', 'mighty-press' ) },
+];
+
+const TEXTURES = [
+	{ value: 'dots', label: __( 'Dots', 'mighty-press' ) },
+	{ value: 'grid', label: __( 'Grid', 'mighty-press' ) },
+	{ value: 'lines', label: __( 'Diagonal lines', 'mighty-press' ) },
+	{ value: 'crosshatch', label: __( 'Crosshatch', 'mighty-press' ) },
+	{ value: 'grain', label: __( 'Grain', 'mighty-press' ) },
 ];
 
 const selectProps = {
@@ -136,6 +145,36 @@ export function SelectField( {
 				/>
 			) }
 		</Wrapper>
+	);
+}
+
+export function RangeField( {
+	label,
+	path,
+	attrs,
+	min,
+	max,
+	step = 1,
+	fallback,
+} ) {
+	return (
+		<Field
+			label={ label }
+			value={ attrs.get( path ) }
+			onChange={ ( v ) => attrs.set( path, v ) }
+		>
+			{ ( value, onChange ) => (
+				<RangeControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					min={ min }
+					max={ max }
+					step={ step }
+					value={ value ?? fallback }
+					onChange={ ( next ) => onChange( next ?? undefined ) }
+				/>
+			) }
+		</Field>
 	);
 }
 
@@ -386,6 +425,7 @@ export function BorderPanel( {
 export function BackgroundPanel( { attributes, setAttributes } ) {
 	const attrs = bindAttributes( attributes, setAttributes );
 	const image = attrs.get( 'background.image' );
+	const texture = attrs.get( 'background.texture' );
 	return (
 		<PanelBody
 			title={ __( 'Background', 'mighty-press' ) }
@@ -396,6 +436,18 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 				path="colors.background"
 				attrs={ attrs }
 			/>
+			<Field
+				label={ __( 'Gradient', 'mighty-press' ) }
+				value={ attrs.get( 'background.gradient' ) }
+				onChange={ ( v ) => attrs.set( 'background.gradient', v ) }
+			>
+				{ ( value, onChange ) => (
+					<TokenGradientPicker
+						value={ value }
+						onChange={ onChange }
+					/>
+				) }
+			</Field>
 			<Field
 				label={ __( 'Background image', 'mighty-press' ) }
 				value={ image }
@@ -501,6 +553,19 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 							},
 						] }
 					/>
+					<ToggleControl
+						__nextHasNoMarginBottom
+						className="mighty-press-field"
+						label={ __( 'Fixed while scrolling', 'mighty-press' ) }
+						help={ __(
+							'The image stays put and the page scrolls past it. Scrolls normally on iPhone and iPad, which can’t do this.',
+							'mighty-press'
+						) }
+						checked={ !! attrs.get( 'background.fixed' ) }
+						onChange={ ( on ) =>
+							attrs.set( 'background.fixed', on || undefined )
+						}
+					/>
 				</>
 			) }
 			<ColorField
@@ -509,25 +574,47 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 				attrs={ attrs }
 			/>
 			{ attrs.get( 'background.overlayColor' ) && (
-				<Field
+				<RangeField
 					label={ __( 'Overlay opacity', 'mighty-press' ) }
-					value={ attrs.get( 'background.overlayOpacity' ) }
-					onChange={ ( v ) =>
-						attrs.set( 'background.overlayOpacity', v )
-					}
-				>
-					{ ( value, onChange ) => (
-						<RangeControl
-							__next40pxDefaultSize
-							__nextHasNoMarginBottom
-							min={ 0 }
-							max={ 1 }
-							step={ 0.05 }
-							value={ value ?? 0.5 }
-							onChange={ onChange }
-						/>
-					) }
-				</Field>
+					path="background.overlayOpacity"
+					attrs={ attrs }
+					min={ 0 }
+					max={ 1 }
+					step={ 0.05 }
+					fallback={ 0.5 }
+				/>
+			) }
+			<SelectField
+				label={ __( 'Texture', 'mighty-press' ) }
+				path="background.texture"
+				attrs={ attrs }
+				options={ TEXTURES }
+			/>
+			{ texture && (
+				<>
+					<ColorField
+						label={ __( 'Texture color', 'mighty-press' ) }
+						path="background.textureColor"
+						attrs={ attrs }
+					/>
+					<RangeField
+						label={ __( 'Texture opacity', 'mighty-press' ) }
+						path="background.textureOpacity"
+						attrs={ attrs }
+						min={ 0 }
+						max={ 1 }
+						step={ 0.05 }
+						fallback={ 0.15 }
+					/>
+					<RangeField
+						label={ __( 'Texture scale (px)', 'mighty-press' ) }
+						path="background.textureScale"
+						attrs={ attrs }
+						min={ 4 }
+						max={ 200 }
+						fallback={ 24 }
+					/>
+				</>
 			) }
 		</PanelBody>
 	);

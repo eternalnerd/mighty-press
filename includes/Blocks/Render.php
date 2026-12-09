@@ -53,6 +53,35 @@ final class Render {
 	}
 
 	/**
+	 * Built-in background textures (standard 6.7). Keep in sync with
+	 * BACKGROUND_TEXTURES in src/utils/wrapper.js.
+	 */
+	public const BACKGROUND_TEXTURES = array( 'dots', 'grid', 'lines', 'crosshatch', 'grain' );
+
+	/**
+	 * State classes for the `background` attribute group: overlay, texture
+	 * and fixed image. Mirrors backgroundClasses() in src/utils/wrapper.js.
+	 *
+	 * @param array $attributes Block attributes.
+	 */
+	public static function background_classes( array $attributes ): string {
+		$background = is_array( $attributes['background'] ?? null ) ? $attributes['background'] : array();
+		$classes    = array();
+		if ( ! empty( $background['overlayColor'] ) ) {
+			$classes[] = 'has-overlay';
+		}
+		$texture = $background['texture'] ?? '';
+		if ( in_array( $texture, self::BACKGROUND_TEXTURES, true ) ) {
+			$classes[] = 'has-texture';
+			$classes[] = 'has-texture-' . $texture;
+		}
+		if ( ! empty( $background['fixed'] ) && ! empty( $background['image']['url'] ) ) {
+			$classes[] = 'has-fixed-background';
+		}
+		return implode( ' ', $classes );
+	}
+
+	/**
 	 * Class for a text style preset, e.g. "mighty-press-text-h2".
 	 *
 	 * @param mixed  $preset   Chosen preset.
