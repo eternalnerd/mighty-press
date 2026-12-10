@@ -7,6 +7,9 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+### Design standard
+- v0.15: 9 is now the full roadmap (Phases 2–6: theming foundation, extension API and dynamic content, content blocks, Site Editor, effects); site-specific features go in companion plugins. (2026-12-10)
+
 ## [0.1.0-alpha.4] - 2026-12-09
 
 ### Added

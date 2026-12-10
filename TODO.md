@@ -16,6 +16,7 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 | D-3 | Theme | Twenty Twenty-Five | 2026-11-22 |
 | D-4 | Where shared `base.json` lives | Bundled in the plugin; rolled out by plugin update | 2026-11-22 |
 | D-5 | Code hosting | Private GitHub repo; sites self-update from its releases | 2026-11-22 |
+| D-6 | Where do site-specific features go (e.g. a radio station's schedule, now playing, stream player)? | Not in this plugin. They live in companion plugins built on the public extension API (Phase 3). MightyPress gets only the general features those need. | 2026-12-10 |
 
 ---
 
@@ -40,7 +41,7 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] **P1** Token CSS on the front end and in the editor iframe
 - [x] **P2** Settings page for site overrides, with live preview
 - [x] **P2** Export/import site overrides as JSON; reset to base
-- [ ] **P2** JSON schema for `base.json` and the override JSON (editor autocomplete, validation messages)
+- [~] **P2** JSON schema for `base.json` and the override JSON (editor autocomplete, validation messages). The override schema exists in `docs/design-guide.json` (`definitions.tokenOverrides`); still to do: a standalone schema file and validation messages on the settings page
 - [ ] **P3** Contrast check on save (WCAG AA)
 
 ### Shared editor components
@@ -54,8 +55,7 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] **P2** `BackgroundPanel` (color, image, position/size/repeat, overlay)
 - [x] **P2** `BorderPanel` (width, style, color, radius, shadow)
 - [x] **P1** Pop-up settings editor: clicking a block opens its settings (Content / Style / Advanced) in a floating panel next to it, so the sidebar isn't needed
-- [ ] **P2** Gradients in `BackgroundPanel`
-- [ ] **P2** Link popover in the button toolbar (today the URL is in the sidebar)
+- [x] **P2** Gradients in `BackgroundPanel` (Section, 2026-12-09)
 
 ### CSS engine
 - [x] **P1** `uniqueId` hook (assign on insert, regenerate on duplicate)
@@ -76,12 +76,8 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 ### Found during alpha 1
 - [ ] **P3** Quick settings: let the user drag the pop-up, and remember a preferred side
 - [ ] **P2** Text toolbar: highlight (background) color and link for selected words
-- [ ] **P2** Section texture: upload your own tiling texture image (today: the five built-in patterns, or a background image set to Repeat)
-- [ ] **P2** Gradient overlay and texture for Columns too (only Section has the Background panel today)
-- [ ] **P3** Fixed background: optional gentle parallax instead of fully fixed, and a fallback that works on iOS
 - [ ] **P2** Layout guides: optionally shade padding and grid gaps, and label boxes on hover
 - [ ] **P2** Quick settings pop-up on full-width blocks (Section) sits over the block's right edge; consider anchoring to the inner content box
-- [ ] **P3** Quick settings: check in the site editor (only tested in the post editor)
 - [x] **P2** Each block bundles the shared components (~20–28 KB each). Move components into one shared editor script that blocks depend on.
 - [x] **P2** Automated editor tests (Playwright), `npm run test:e2e`
 - [ ] **P2** Run the e2e tests in CI. Either spin up WordPress in the job (`wp-env` or the WP + SQLite script), or point at the hosted dev site with its login as repository secrets (it has to receive the new build first).
@@ -90,25 +86,73 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [ ] **P3** Dev site: let the Authorization header through to PHP (`CGIPassAuthorization On`) so application-password REST calls work
 - [ ] **P3** E2E coverage still missing: front end at 3 widths (responsive CSS), settings save/export/import/reset flows, visibility per device
 - [ ] **P3** E2E runs publish test posts into the dev site; add cleanup (or a throwaway site per run)
-- [ ] **P2** Load web fonts (e.g. self-hosted Google Fonts) when a site overrides `font.*`
-- [ ] **P3** Register tokens as the editor's color palette so core blocks can use them too
 - [ ] **P3** Block transforms (core Heading/Paragraph/Buttons ↔ MightyPress)
 
-## Phase 2: Content blocks
-- [ ] **P2** Image
-- [ ] **P2** Icon (bundle a free icon set, SVG inline)
-- [ ] **P2** Icon List
+## Roadmap from here
+
+Driven by the first full-site migration (a theme with three style variants, dark mode, dynamic content and site-specific data). Everything here is general-purpose (D-2); site-specific features go in companion plugins (D-6). Each phase can ship on its own, and a site keeps its old theme until each part is replaced. Phases are in build order.
+
+## Phase 2: Theming foundation
+
+Goal: a theme's whole look can be expressed in MightyPress tokens.
+
+- [ ] **P1** Style presets: save several complete token sets (colors, fonts, text styles, radii…) on one site and switch between them (replaces a theme's style-variant picker)
+- [ ] **P1** Dark mode tokens: an optional dark value per token, compiled under one dark-mode selector, plus a tiny inline `<head>` script that applies the saved or system choice before first paint (no flash)
+- [ ] **P1** Section color schemes: a section can switch to an inverse (or named) scheme so everything inside it swaps colors. Same mechanism as dark mode: a class that re-declares the color variables
+- [ ] **P1** Theme defaults layer: token order becomes plugin base → theme → site override, so a theme ships its look without an import step on every site (decide how a theme provides it: a file it registers, or a filter)
+- [ ] **P1** Font loading: upload or self-host web fonts and generate the `@font-face` rules when `font.*` names them
+- [ ] **P1** Sync tokens into the site's global styles (theme.json palette, gradients, font sizes, fonts, spacing; links, focus rings, page background and text), so core blocks inside sections match
+- [ ] **P2** Derived colors: tints, shades and transparency from a base token ("accent at 16%"). Token values already accept `color-mix(in srgb, var(--mighty-press-color-accent) 16%, transparent)`; what's missing is a control in the color picker and on the settings page
+- [ ] **P2** Saved block styles: reusable named styles per block ("Card", "Ghost button") that update everywhere when changed; instance settings still override them (replaces `is-style-*` variations)
+- [ ] **P3** Contrast check on save (WCAG AA), covering dark values and schemes
+
+## Phase 3: Extension API and dynamic content
+
+Goal: other plugins can add blocks and data sources that work like MightyPress's own.
+
+- [ ] **P1** Public extension API: other plugins register blocks that use MightyPress's style maps, both CSS generators, shared Inspector panels and tabs, tokens and block category. Document it in the standard and keep it stable (semver)
+- [ ] **P1** Block bindings: Heading, Text, Button and Image take values from post meta, site options or custom sources through WordPress's Block Bindings API (check which WordPress version allows bindings on non-core blocks; dynamic blocks can also resolve them in `render.php`)
+- [ ] **P1** Query loop: filter by post type, meta, date and "featured", sort by a meta field, limit; each item laid out with MightyPress blocks
+- [ ] **P1** Custom HTML attributes (`data-*`, `aria-*`) in the Advanced tab, allow-listed and escaped, so scripts can hook into blocks
+- [ ] **P2** Conditional visibility: show only if an option is on, within a date range, or for a given style preset
+- [ ] **P2** Custom binding sources and query filters that add-ons can register
+- [ ] **P2** Button: icon, link popover in the block toolbar (today the URL is in the sidebar), small size
+
+## Phase 4: Content blocks
+
+- [ ] **P1** Image: aspect ratio, radius, caption, glow / drop-shadow filter
 - [ ] **P2** Card
+- [ ] **P2** Icon and Icon List (bundle a free icon set, SVG inline)
+- [ ] **P2** Slider / carousel: slides as nested blocks, autoplay, arrows and dots, pause on hover, respects reduced motion
+- [ ] **P2** Tabs
+- [ ] **P2** Accordion
+- [ ] **P2** Progress / goal meter (value, max, label)
+- [ ] **P3** Marquee / ticker (respects reduced motion)
+- [ ] **P3** Live / pulse indicator (dot, equalizer bars)
 - [ ] **P3** Testimonial
 
-## Phase 3: Interactive blocks
-- [ ] **P2** Accordion
-- [ ] **P2** Tabs
-- [ ] **P3** Slider
+## Phase 5: Site Editor and site parts
 
-## Phase 4: Site parts & rollout
+Goal: header, footer and templates are built and edited in the Site Editor (the theme itself must become a block theme; that's theme work).
+
+- [ ] **P1** Tested Site Editor support: template parts, instance CSS inside templates, quick settings pop-up there (only tested in the post editor so far)
+- [ ] **P2** Section sticky / overlay options: sticky position, backdrop blur, transparent over the next section (hero)
+- [ ] **P2** Brand block: logo, site title and tagline, optional glow
+- [ ] **P2** Navigation: styling for the core Navigation block, or a MightyPress nav block with a mobile drawer
+- [ ] **P2** Dark mode toggle block (needs Phase 2 dark mode)
 - [ ] **P2** Pattern library (hero, feature grid, CTA band, FAQ)
-- [ ] **P3** Header and footer helpers
+
+## Phase 6: Effects
+
+- [ ] **P2** Background panel (gradient, image, overlay, texture) on Row and Column too (only Section has it today)
+- [ ] **P2** Upload your own tiling texture or SVG background (today: the five built-in patterns, or a background image set to Repeat)
+- [ ] **P3** Section shape dividers (top and bottom)
+- [ ] **P3** Background effect layers: radial glows, animated light beams, particles. CSS-only animation, off under `prefers-reduced-motion`, plus a site-wide switch to turn animation off
+- [ ] **P3** Hover effects (lift, glow, scale) and entrance animations, same motion rules
+- [ ] **P3** Fixed background: optional gentle parallax instead of fully fixed, and a fallback that works on iOS
+
+## Phase 7: Rollout
+
 - [ ] **P1** Install on a first real site, collect issues
 - [ ] **P1** Install on further sites using only token overrides (no code changes)
 - [ ] **P2** Self-hosted update checker (from the private GitHub releases)
@@ -135,4 +179,5 @@ Legend: `[ ]` to do · `[~]` in progress · `[x]` done · **P1** must have · **
 - [x] 2026-12-05: Quick settings pop-up has its own look (accent frame, option C); standard v0.11
 - [x] 2026-12-09: Section gradients (palette tokens + custom editor, layered over the image), textures (dots, grid, lines, crosshatch, grain), fixed background image, type sizes 6xl–9xl, Display large / extra large, size picker in the text toolbar (standard v0.12)
 - [x] 2026-12-09: Machine-readable design guide for theme migrations (`docs/design-guide.json`, `npm run guide`, drift test) (standard v0.14)
+- [x] 2026-12-10: Roadmap rebuilt from the first full-site migration's needs: Phases 2–7, decision D-6 (site-specific features go in companion plugins) (standard v0.15)
 - [x] 2026-12-09: WordPress 7.2 support: Layout guides menu item (View › Panels, single check mark), e2e tests work on 7.1 and 7.2; local test site now runs 7.2 (standard v0.13)

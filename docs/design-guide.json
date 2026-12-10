@@ -5,7 +5,7 @@
 		"purpose": "Everything an agent or developer needs to rebuild an existing WordPress theme design on MightyPress: map the theme to design tokens (one JSON override file), then rebuild page content as MightyPress block markup.",
 		"plugin": "mighty-press",
 		"pluginVersion": "0.1.0-alpha.4",
-		"designStandard": "v0.14",
+		"designStandard": "v0.15",
 		"humanReference": "docs/DESIGN-STANDARD.md (authoritative when this file and it disagree)",
 		"conventions": "Dotted paths (\"colors.text\") are attribute or token paths. {instance} is the instance selector `:root .{baseClass}.mighty-press-block-{uniqueId}`. JSON Schemas are draft-07; $ref targets are in /definitions."
 	},
@@ -4228,7 +4228,7 @@
 	"unsupported": [
 		{
 			"feature": "Images, galleries, video, embeds",
-			"workaround": "core blocks inside a section or column (Phase 2 adds an Image block)"
+			"workaround": "core blocks inside a section or column (an Image block is planned, roadmap Phase 4)"
 		},
 		{
 			"feature": "Icons, icon lists, cards, testimonials",

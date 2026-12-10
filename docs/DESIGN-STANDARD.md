@@ -3,8 +3,8 @@
 > The rulebook for this plugin. Every block, setting, and stylesheet follows it.
 > If code and this document disagree, fix one of them in the same change and log it in [CHANGELOG.md](../CHANGELOG.md).
 
-- **Status:** v0.14
-- **Last updated:** 2026-12-09
+- **Status:** v0.15
+- **Last updated:** 2026-12-10
 - **Plugin name:** MightyPress. Code prefix `mighty-press` (see Section 2.1).
 
 ---
@@ -385,14 +385,18 @@ v0.1 of this standard used `@layer`. That was dropped: unlayered CSS always beat
 
 ---
 
-## 9. Block roadmap
+## 9. Roadmap
 
-| Phase | Blocks |
+| Phase | Scope |
 |---|---|
 | 1. Foundation (done in 0.1.0-alpha.1) | Section, Row + Column (grid with per-device layout presets: equal, stacked, two per row, 33/67, 25/50/25…), Advanced Heading, Advanced Text, Buttons + Button (fill / outline / text), Spacer |
-| 2. Content | Image, Icon, Icon List, Card, Testimonial |
-| 3. Interactive | Accordion, Tabs, Slider (if needed) |
-| 4. Site parts | Header/navigation helpers, Footer patterns, reusable patterns library |
+| 2. Theming foundation | Style presets, dark mode tokens, section color schemes, theme defaults layer (base → theme → site), font loading, global styles sync, derived colors, saved block styles |
+| 3. Extension API and dynamic content | Public API for add-on blocks, block bindings, query loop, custom HTML attributes, conditional visibility |
+| 4. Content | Image, Card, Icon, Icon List, Slider, Tabs, Accordion, Progress, Marquee, Live indicator, Testimonial |
+| 5. Site Editor and site parts | Template parts, sticky / overlay sections, Brand, Navigation, Dark mode toggle, patterns |
+| 6. Effects | Backgrounds on Row and Column, uploaded textures, shape dividers, animated background layers, hover and entrance effects |
+
+Site-specific features (a station's schedule, a store's product feed) never go in this plugin. They belong in companion plugins built on the Phase 3 extension API.
 
 Track the detailed to-dos in [TODO.md](../TODO.md).
 

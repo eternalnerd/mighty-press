@@ -1075,7 +1075,7 @@ function build() {
 			{
 				feature: 'Images, galleries, video, embeds',
 				workaround:
-					'core blocks inside a section or column (Phase 2 adds an Image block)',
+					'core blocks inside a section or column (an Image block is planned, roadmap Phase 4)',
 			},
 			{
 				feature: 'Icons, icon lists, cards, testimonials',
