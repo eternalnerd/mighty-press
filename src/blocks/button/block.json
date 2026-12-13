@@ -7,9 +7,7 @@
 	"category": "mighty-press",
 	"description": "A button link.",
 	"textdomain": "mighty-press",
-	"parent": [
-		"mighty-press/buttons"
-	],
+	"parent": [ "mighty-press/buttons" ],
 	"attributes": {
 		"uniqueId": {
 			"type": "string"
@@ -20,7 +18,16 @@
 		"customCss": {
 			"type": "string"
 		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
 		"visibility": {
+			"type": "object"
+		},
+		"motion": {
 			"type": "object"
 		},
 		"spacing": {
@@ -45,6 +52,20 @@
 		"variant": {
 			"type": "string",
 			"default": "fill"
+		},
+		"size": {
+			"type": "string",
+			"default": "medium"
+		},
+		"icon": {
+			"type": "string"
+		},
+		"iconPosition": {
+			"type": "string",
+			"default": "end"
+		},
+		"iconLabel": {
+			"type": "string"
 		},
 		"width": {
 			"type": "object"

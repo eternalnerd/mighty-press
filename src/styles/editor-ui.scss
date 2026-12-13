@@ -202,6 +202,13 @@
 	gap: 2px;
 	padding: 8px 8px 8px 16px;
 	border-bottom: 1px solid var(--mighty-press-ui-accent-soft);
+	cursor: move;
+	touch-action: none;
+	user-select: none;
+
+	.components-button {
+		cursor: pointer;
+	}
 }
 
 .mighty-press-quick-settings__title {
@@ -273,6 +280,30 @@
 	gap: 8px;
 }
 
+.mighty-press-text-toolbar__colors + .mighty-press-text-toolbar__colors,
+.mighty-press-text-toolbar__link {
+	margin-top: 8px;
+	padding-top: 8px;
+	border-top: 1px solid #e0e0e0;
+}
+
+.mighty-press-text-toolbar__label {
+	font-size: 11px;
+	font-weight: 500;
+	text-transform: uppercase;
+}
+
+.mighty-press-text-toolbar__link {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 4px;
+
+	> .components-base-control:first-child {
+		flex: 1 1 160px;
+	}
+}
+
 .mighty-press-text-toolbar__sizes {
 	align-items: stretch;
 	margin-top: 8px;
@@ -281,5 +312,106 @@
 
 	> .components-button {
 		align-self: flex-start;
+	}
+}
+
+// Opacity slider under a picked color token (derived colors, standard 5.1).
+.mighty-press-color-opacity {
+	margin-top: 8px;
+}
+
+// Block style panel (standard 6.8).
+.mighty-press-block-style-panel {
+
+	.mighty-press-block-style-panel__note {
+		margin: 8px 0 0;
+		color: #757575;
+	}
+
+	.mighty-press-block-style-panel__new,
+	.mighty-press-block-style-panel__actions {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 8px;
+		margin-top: 12px;
+	}
+}
+
+// Custom HTML attributes (standard 6.10).
+.mighty-press-html-attributes {
+	margin: 16px 0;
+
+	legend {
+		margin-bottom: 8px;
+		font-size: 11px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+
+	.mighty-press-html-attributes__row {
+		display: grid;
+		grid-template-columns: 1fr 1fr auto;
+		gap: 4px;
+		align-items: start;
+		margin-bottom: 8px;
+	}
+}
+
+// Query Loop filters (standard 6.11).
+.mighty-press-query-filters {
+
+	.mighty-press-query-filters__heading {
+		margin: 0 0 8px;
+		font-size: 11px;
+		font-weight: 500;
+		text-transform: uppercase;
+	}
+
+	.mighty-press-query-filters__condition {
+		display: flex;
+		flex-direction: column;
+		gap: 8px;
+		margin-bottom: 12px;
+		padding: 8px;
+		border: 1px solid #e0e0e0;
+		border-radius: 2px;
+	}
+
+	.mighty-press-query-filters__field {
+		margin-top: 16px;
+	}
+}
+
+// "Show only when" conditions in the Visibility panel (standard 6.12).
+.mighty-press-conditions {
+	display: grid;
+	gap: 12px;
+	margin-top: 16px;
+	padding: 0;
+	border: 0;
+
+	legend {
+		margin-bottom: 8px;
+		font-weight: 600;
+	}
+
+	.mighty-press-conditions__presets p {
+		margin: 0 0 4px;
+	}
+}
+
+// Icon picker (standard 6.13).
+.mighty-press-icon-picker__grid {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(36px, 1fr));
+	gap: 4px;
+	max-height: 220px;
+	margin-top: 8px;
+	overflow-y: auto;
+
+	.components-button {
+		justify-content: center;
+		font-size: 20px;
 	}
 }

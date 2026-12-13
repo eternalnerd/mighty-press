@@ -228,4 +228,88 @@ test.describe( 'quick settings pop-up', () => {
 		await page.getByRole( 'button', { name: 'Quick settings' } ).click();
 		await expect( popup( page ) ).toBeVisible();
 	} );
+
+	test( 'anchors to the content box, switches sides and can be dragged', async ( {
+		page,
+	} ) => {
+		const box = ( locator ) => locator.boundingBox();
+		const frameOffset = async () =>
+			box( page.locator( 'iframe[name="editor-canvas"]' ) );
+		const id = await insertBlock( page, 'mighty-press/section', {
+			width: 'full',
+		} );
+		await page.evaluate(
+			( parent ) =>
+				window.wp.data.dispatch( 'core/block-editor' ).insertBlocks(
+					window.wp.blocks.createBlock( 'mighty-press/heading', {
+						content: 'Full width',
+					} ),
+					0,
+					parent
+				),
+			id
+		);
+		await selectBlock( page, id );
+		const panel = popup( page ).locator( '.components-popover__content' );
+		await expect( panel ).toBeVisible();
+
+		// Fully on screen, next to the inner content (shift may nudge it a
+		// few pixels to fit), not past the band's edge.
+		const viewport = page.viewportSize();
+		const placed = await box( panel );
+		expect( placed.x + placed.width ).toBeLessThanOrEqual( viewport.width );
+		const frame = await frameOffset();
+		const inner = await box(
+			editorFrame( page )
+				.locator( '.mighty-press-section__inner' )
+				.first()
+		);
+		expect( placed.x ).toBeGreaterThanOrEqual(
+			frame.x + inner.x + inner.width - 8
+		);
+
+		// Left side, remembered per user.
+		await popup( page )
+			.getByRole( 'button', { name: 'Show on the left of blocks' } )
+			.click();
+		await expect
+			.poll( async () => ( await box( panel ) ).x )
+			.toBeLessThan( frame.x + inner.x );
+		expect(
+			await page.evaluate( () =>
+				window.wp.data
+					.select( 'core/preferences' )
+					.get( 'mighty-press', 'quickSettingsSide' )
+			)
+		).toBe( 'left' );
+
+		// Drag by the header; double-click puts it back.
+		const before = await box( panel );
+		const header = popup( page ).locator(
+			'.mighty-press-quick-settings__title'
+		);
+		const start = await box( header );
+		await page.mouse.move( start.x + 5, start.y + 5 );
+		await page.mouse.down();
+		await page.mouse.move( start.x + 65, start.y + 45, { steps: 5 } );
+		await page.mouse.up();
+		const moved = await box( panel );
+		expect( Math.round( moved.x - before.x ) ).toBe( 60 );
+		expect( Math.round( moved.y - before.y ) ).toBe( 40 );
+		await header.dblclick();
+		await expect
+			.poll( async () => Math.round( ( await box( panel ) ).x ) )
+			.toBe( Math.round( before.x ) );
+
+		await popup( page )
+			.getByRole( 'button', { name: 'Show on the right of blocks' } )
+			.click();
+		expect(
+			await page.evaluate( () =>
+				window.wp.data
+					.select( 'core/preferences' )
+					.get( 'mighty-press', 'quickSettingsSide' )
+			)
+		).toBe( 'right' );
+	} );
 } );

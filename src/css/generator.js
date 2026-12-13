@@ -90,7 +90,14 @@ export function resolve( value ) {
 		if ( ! /^[a-z0-9]+(?:[.-][a-z0-9]+)*$/.test( value.token ) ) {
 			return null;
 		}
-		return 'var(--mighty-press-' + value.token.replaceAll( '.', '-' ) + ')';
+		const variable =
+			'var(--mighty-press-' + value.token.replaceAll( '.', '-' ) + ')';
+		const { alpha } = value;
+		// Derived color (standard 5.1): the token at alpha% opacity.
+		if ( Number.isInteger( alpha ) && alpha >= 0 && alpha < 100 ) {
+			return `color-mix(in srgb, ${ variable } ${ alpha }%, transparent)`;
+		}
+		return variable;
 	}
 	if ( value.custom !== undefined && value.custom !== null ) {
 		return sanitizeValue( value.custom );

@@ -7,11 +7,7 @@
 	"category": "mighty-press",
 	"description": "Columns in a responsive grid.",
 	"textdomain": "mighty-press",
-	"keywords": [
-		"columns",
-		"grid",
-		"layout"
-	],
+	"keywords": [ "columns", "grid", "layout" ],
 	"attributes": {
 		"uniqueId": {
 			"type": "string"
@@ -22,7 +18,16 @@
 		"customCss": {
 			"type": "string"
 		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
 		"visibility": {
+			"type": "object"
+		},
+		"motion": {
 			"type": "object"
 		},
 		"spacing": {
@@ -50,15 +55,15 @@
 		},
 		"colors": {
 			"type": "object"
+		},
+		"background": {
+			"type": "object"
 		}
 	},
 	"supports": {
 		"html": false,
 		"className": true,
-		"align": [
-			"wide",
-			"full"
-		]
+		"align": [ "wide", "full" ]
 	},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",

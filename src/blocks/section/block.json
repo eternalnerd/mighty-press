@@ -7,12 +7,7 @@
 	"category": "mighty-press",
 	"description": "Full-width container with an inner content width, background, and spacing.",
 	"textdomain": "mighty-press",
-	"keywords": [
-		"container",
-		"row",
-		"wrapper",
-		"hero"
-	],
+	"keywords": [ "container", "row", "wrapper", "hero" ],
 	"attributes": {
 		"uniqueId": {
 			"type": "string"
@@ -23,7 +18,16 @@
 		"customCss": {
 			"type": "string"
 		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
 		"visibility": {
+			"type": "object"
+		},
+		"motion": {
 			"type": "object"
 		},
 		"spacing": {
@@ -46,10 +50,32 @@
 		"verticalAlign": {
 			"type": "string"
 		},
+		"sticky": {
+			"type": "object"
+		},
+		"stickyOffset": {
+			"type": "object"
+		},
+		"overlay": {
+			"type": "boolean",
+			"default": false
+		},
+		"backdropBlur": {
+			"type": "number"
+		},
+		"scheme": {
+			"type": "string"
+		},
 		"colors": {
 			"type": "object"
 		},
 		"background": {
+			"type": "object"
+		},
+		"dividers": {
+			"type": "object"
+		},
+		"effect": {
 			"type": "object"
 		},
 		"border": {
@@ -62,12 +88,10 @@
 	"supports": {
 		"html": false,
 		"className": true,
-		"align": [
-			"wide",
-			"full"
-		]
+		"align": [ "wide", "full" ]
 	},
 	"editorScript": "file:./index.js",
 	"style": "file:./style-index.css",
-	"render": "file:./render.php"
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
 }

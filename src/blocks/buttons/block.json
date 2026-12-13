@@ -7,10 +7,7 @@
 	"category": "mighty-press",
 	"description": "A group of buttons.",
 	"textdomain": "mighty-press",
-	"keywords": [
-		"cta",
-		"link"
-	],
+	"keywords": [ "cta", "link" ],
 	"attributes": {
 		"uniqueId": {
 			"type": "string"
@@ -21,7 +18,16 @@
 		"customCss": {
 			"type": "string"
 		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
 		"visibility": {
+			"type": "object"
+		},
+		"motion": {
 			"type": "object"
 		},
 		"spacing": {

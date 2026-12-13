@@ -93,6 +93,7 @@ export default function Edit( props ) {
 			/>
 			<RichText
 				{ ...blockProps }
+				identifier="content"
 				tagName={ `h${ level }` }
 				value={ attributes.content }
 				onChange={ ( content ) => setAttributes( { content } ) }

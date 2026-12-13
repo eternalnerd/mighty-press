@@ -1,0 +1,7 @@
+/* Component CSS at (0,2,0) so instance CSS (0,3,0) wins (MightyPress standard 7.1). */
+:root .acme-notice {
+	padding: var(--mighty-press-space-4);
+	border-radius: var(--mighty-press-radius-md);
+	background-color: var(--mighty-press-color-surface);
+	color: var(--mighty-press-color-text);
+}

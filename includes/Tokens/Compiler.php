@@ -19,6 +19,23 @@ final class Compiler {
 	public const FLUID_MIN_VW = 360;
 	public const FLUID_MAX_VW = 1280;
 
+	/**
+	 * Top-level keys that are not token categories (no variables of their own).
+	 */
+	public const RESERVED = array( 'textStyles', 'schemes' );
+
+	/**
+	 * Token categories every color scheme re-declares. Gradients are built
+	 * from color variables, so they must be re-declared where colors change.
+	 */
+	public const SCHEME_CATEGORIES = array( 'color', 'gradient' );
+
+	/** Page color mode settings (standard 4.5). */
+	public const DARK_MODES = array( 'off', 'system', 'light', 'dark' );
+
+	/** Attribute on <html> holding the page's current scheme. */
+	public const SCHEME_ATTR = 'data-mighty-press-scheme';
+
 	/** Text style property => CSS property, in output order. */
 	public const TEXT_STYLE_PROPS = array(
 		'family'        => 'font-family',
@@ -68,9 +85,11 @@ final class Compiler {
 	/**
 	 * Compile the full stylesheet.
 	 *
-	 * @param array $tokens Resolved token tree.
+	 * @param array  $tokens    Resolved token tree.
+	 * @param string $dark_mode One of DARK_MODES: how the page uses `schemes.dark`.
+	 * @param array  $fonts     Font faces (see font_faces()).
 	 */
-	public static function to_css( array $tokens ): string {
+	public static function to_css( array $tokens, string $dark_mode = 'system', array $fonts = array() ): string {
 		$vars = self::variables( $tokens );
 
 		$styles = is_array( $tokens['textStyles'] ?? null ) ? $tokens['textStyles'] : array();
@@ -103,7 +122,136 @@ final class Compiler {
 			$root .= $name . ':' . $value . ';';
 		}
 
-		return ':root{' . $root . '}' . $rules;
+		return self::font_faces( $fonts ) . ':root{' . $root . '}' . $rules . self::schemes_css( $tokens, $dark_mode );
+	}
+
+	/**
+	 * Color schemes (standard 4.5). `schemes.{key}` is a partial token tree
+	 * (usually `color` and `gradient`) applied over the normal tokens:
+	 *
+	 * - `.mighty-press-scheme-{key}` and `.mighty-press-scheme-light` re-declare
+	 *   the color and gradient variables on an element, so its contents follow.
+	 * - `schemes.dark` is also the page's dark mode, chosen by the
+	 *   `data-mighty-press-scheme` attribute on <html> (set before first paint
+	 *   by the head script), and `.mighty-press-scheme-inverse` is whichever of
+	 *   light and dark the page isn't.
+	 *
+	 * @param array  $tokens    Resolved token tree.
+	 * @param string $dark_mode One of DARK_MODES.
+	 */
+	public static function schemes_css( array $tokens, string $dark_mode = 'system' ): string {
+		$schemes = is_array( $tokens['schemes'] ?? null ) ? $tokens['schemes'] : array();
+		if ( ! $schemes ) {
+			return '';
+		}
+		$dark_mode = in_array( $dark_mode, self::DARK_MODES, true ) ? $dark_mode : 'system';
+		$light     = self::scheme_block( $tokens, array(), 'light' );
+		$css       = ':root .mighty-press-scheme-light{' . $light . '}';
+		$dark      = '';
+
+		foreach ( $schemes as $key => $scheme ) {
+			$key = (string) $key;
+			if ( ! self::valid_key( $key ) || 'light' === $key || 'inverse' === $key || ! is_array( $scheme ) ) {
+				continue;
+			}
+			$mode  = $scheme['color-scheme'] ?? ( 'dark' === $key ? 'dark' : '' );
+			$block = self::scheme_block( $tokens, $scheme, in_array( $mode, array( 'light', 'dark' ), true ) ? $mode : '' );
+			$css  .= ':root .mighty-press-scheme-' . $key . '{' . $block . '}';
+			if ( 'dark' === $key ) {
+				$dark = $block;
+			}
+		}
+
+		if ( '' === $dark ) {
+			return $css;
+		}
+
+		$attr    = '[' . self::SCHEME_ATTR . '=dark]';
+		$no_attr = ':not([' . self::SCHEME_ATTR . '])';
+		if ( 'off' === $dark_mode ) {
+			// The page is always light; inverse sections are dark.
+			return $css . ':root .mighty-press-scheme-inverse{' . $dark . '}';
+		}
+		$css .= ':root' . $attr . '{' . $dark . '}';
+		if ( 'system' === $dark_mode ) {
+			// Without JavaScript, follow the system setting.
+			$css .= '@media (prefers-color-scheme:dark){:root' . $no_attr . '{' . $dark . '}}';
+		} elseif ( 'dark' === $dark_mode ) {
+			$css .= ':root' . $no_attr . '{' . $dark . '}';
+		}
+		return $css
+			. ':root:not(' . $attr . ') .mighty-press-scheme-inverse{' . $dark . '}'
+			. ':root' . $attr . ' .mighty-press-scheme-inverse{' . $light . '}';
+	}
+
+	/**
+	 * Declarations for one scheme: the scheme categories (and any other
+	 * category the scheme overrides) with the scheme merged over the tokens.
+	 *
+	 * @param array  $tokens Resolved token tree.
+	 * @param array  $scheme Partial token tree.
+	 * @param string $mode   `light`, `dark` or '' (no color-scheme property).
+	 */
+	private static function scheme_block( array $tokens, array $scheme, string $mode ): string {
+		$categories = self::SCHEME_CATEGORIES;
+		foreach ( array_keys( $scheme ) as $category ) {
+			if ( is_array( $scheme[ $category ] ) && ! in_array( (string) $category, self::RESERVED, true ) ) {
+				$categories[] = (string) $category;
+			}
+		}
+		$merged = self::merge( $tokens, $scheme );
+		$subset = array();
+		foreach ( array_unique( $categories ) as $category ) {
+			if ( isset( $merged[ $category ] ) && is_array( $merged[ $category ] ) ) {
+				$subset[ $category ] = $merged[ $category ];
+			}
+		}
+		$out = '';
+		foreach ( self::variables( $subset ) as $name => $value ) {
+			$out .= $name . ':' . $value . ';';
+		}
+		return $out . ( '' !== $mode ? 'color-scheme:' . $mode . ';' : '' );
+	}
+
+	/**
+	 * `@font-face` rules. Each face: family, src (absolute or root-relative
+	 * URL of a woff2/woff/ttf/otf file), weight (`400` or a `100 900` range),
+	 * style (normal/italic), optional unicodeRange (`U+0000-00FF, U+0131`).
+	 * Invalid faces are skipped.
+	 *
+	 * @param array $fonts Font faces.
+	 */
+	public static function font_faces( array $fonts ): string {
+		$formats = array(
+			'woff2' => 'woff2',
+			'woff'  => 'woff',
+			'ttf'   => 'truetype',
+			'otf'   => 'opentype',
+		);
+		$css     = '';
+		foreach ( $fonts as $face ) {
+			if ( ! is_array( $face ) ) {
+				continue;
+			}
+			$family = trim( (string) ( $face['family'] ?? '' ) );
+			$src    = trim( (string) ( $face['src'] ?? '' ) );
+			$weight = trim( (string) ( $face['weight'] ?? '400' ) );
+			$style  = (string) ( $face['style'] ?? 'normal' );
+			$range  = trim( (string) ( $face['unicodeRange'] ?? '' ) );
+			$ext    = strtolower( (string) pathinfo( (string) parse_url( $src, PHP_URL_PATH ), PATHINFO_EXTENSION ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions.parse_url_parse_url -- Pure PHP, no WordPress.
+			if (
+				! preg_match( '/^[A-Za-z0-9][A-Za-z0-9 _-]{0,63}$/', $family )
+				|| ! preg_match( '#^(https?://|/)[^\s"\'()<>\\\\;{}]+$#', $src )
+				|| ! preg_match( '/^[1-9]00(?: [1-9]00)?$/', $weight )
+				|| ! in_array( $style, array( 'normal', 'italic' ), true )
+				|| ! isset( $formats[ $ext ] )
+				|| ( '' !== $range && ! preg_match( '/^U\+[0-9A-Fa-f?]{1,6}(?:-[0-9A-Fa-f]{1,6})?(?:, ?U\+[0-9A-Fa-f?]{1,6}(?:-[0-9A-Fa-f]{1,6})?){0,200}$/', $range ) )
+			) {
+				continue;
+			}
+			$css .= '@font-face{font-family:"' . $family . '";src:url("' . $src . '") format("' . $formats[ $ext ] . '");font-weight:' . $weight . ';font-style:' . $style . ';font-display:swap;' . ( '' === $range ? '' : 'unicode-range:' . $range . ';' ) . '}';
+		}
+		return $css;
 	}
 
 	/**
@@ -116,7 +264,7 @@ final class Compiler {
 		$vars = array();
 		foreach ( $tokens as $category => $values ) {
 			$category = (string) $category;
-			if ( 'textStyles' === $category || ! self::valid_key( $category ) || ! is_array( $values ) ) {
+			if ( in_array( $category, self::RESERVED, true ) || ! self::valid_key( $category ) || ! is_array( $values ) ) {
 				continue;
 			}
 			self::flatten( $values, '--mighty-press-' . $category, $vars );

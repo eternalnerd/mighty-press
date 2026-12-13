@@ -1,0 +1,116 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-accordion",
+	"rules": [
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "gap",
+			"property": "gap"
+		},
+		{
+			"attr": "colors.title",
+			"property": "color",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "colors.titleBackground",
+			"property": "background-color",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "colors.icon",
+			"property": "--mighty-press-accordion-icon"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color",
+			"selector": " .mighty-press-accordion-item__content"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color",
+			"selector": " .mighty-press-accordion-item"
+		},
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width",
+			"selector": " .mighty-press-accordion-item"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style",
+			"selector": " .mighty-press-accordion-item"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color",
+			"selector": " .mighty-press-accordion-item"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius",
+			"selector": " .mighty-press-accordion-item"
+		},
+		{
+			"attr": "shadow",
+			"property": "box-shadow",
+			"selector": " .mighty-press-accordion-item"
+		},
+		{
+			"attr": "typography.family",
+			"property": "font-family",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "typography.size",
+			"property": "font-size",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "typography.weight",
+			"property": "font-weight",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "typography.lineHeight",
+			"property": "line-height",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "typography.letterSpacing",
+			"property": "letter-spacing",
+			"selector": " .mighty-press-accordion-item__title"
+		},
+		{
+			"attr": "typography.transform",
+			"type": "raw",
+			"enum": [
+				"none",
+				"uppercase",
+				"lowercase",
+				"capitalize"
+			],
+			"property": "text-transform",
+			"selector": " .mighty-press-accordion-item__title"
+		}
+	]
+}

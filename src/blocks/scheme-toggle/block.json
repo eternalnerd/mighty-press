@@ -1,0 +1,61 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/scheme-toggle",
+	"version": "0.1.0",
+	"title": "Dark Mode Toggle",
+	"category": "mighty-press",
+	"description": "A button that switches the site between light and dark colors. Shown only when the site has a dark mode.",
+	"textdomain": "mighty-press",
+	"keywords": [ "dark mode", "light", "theme", "switch" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"showLabel": {
+			"type": "boolean",
+			"default": false
+		},
+		"size": {
+			"type": "number"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

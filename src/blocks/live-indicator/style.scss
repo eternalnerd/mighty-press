@@ -1,0 +1,88 @@
+// Live indicator (standard 6.14): a pulsing dot or equalizer bars. Still under
+// reduced motion.
+@keyframes mighty-press-live-pulse {
+
+	0% {
+		box-shadow: 0 0 0 0 color-mix(in srgb, var(--mighty-press-live-color) 60%, transparent);
+	}
+
+	100% {
+		box-shadow: 0 0 0 calc(var(--mighty-press-live-size) * 1.2) transparent;
+	}
+}
+
+@keyframes mighty-press-live-bars {
+
+	0%,
+	100% {
+		transform: scaleY(0.35);
+	}
+
+	50% {
+		transform: scaleY(1);
+	}
+}
+
+:root .mighty-press-live-indicator {
+	--mighty-press-live-size: 10px;
+	--mighty-press-live-color: var(--mighty-press-color-danger);
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5em;
+	box-sizing: border-box;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+}
+
+:root .mighty-press-live-indicator__signal {
+	display: inline-flex;
+	align-items: flex-end;
+	gap: calc(var(--mighty-press-live-size) * 0.2);
+	height: calc(var(--mighty-press-live-size) * 1.4);
+
+	> span {
+		display: block;
+		background: var(--mighty-press-live-color);
+	}
+}
+
+:root .mighty-press-live-indicator:where(.is-indicator-dot) .mighty-press-live-indicator__signal {
+	align-items: center;
+
+	> span {
+		width: var(--mighty-press-live-size);
+		height: var(--mighty-press-live-size);
+		border-radius: var(--mighty-press-radius-full);
+	}
+}
+
+:root .mighty-press-live-indicator:where(.is-indicator-bars) .mighty-press-live-indicator__signal > span {
+	width: calc(var(--mighty-press-live-size) * 0.3);
+	height: 100%;
+	border-radius: 1px;
+	transform-origin: bottom;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	:root .mighty-press-live-indicator:where(.is-animated.is-indicator-dot) .mighty-press-live-indicator__signal > span {
+		animation: mighty-press-live-pulse 1.6s ease-out infinite;
+	}
+
+	:root .mighty-press-live-indicator:where(.is-animated.is-indicator-bars) .mighty-press-live-indicator__signal > span {
+		animation: mighty-press-live-bars 1s ease-in-out infinite;
+
+		&:nth-child(2) {
+			animation-delay: -0.3s;
+		}
+
+		&:nth-child(3) {
+			animation-delay: -0.6s;
+		}
+
+		&:nth-child(4) {
+			animation-delay: -0.15s;
+		}
+	}
+}

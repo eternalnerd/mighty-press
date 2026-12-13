@@ -1,0 +1,93 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-image",
+	"rules": [
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "width",
+			"property": "width"
+		},
+		{
+			"attr": "aspectRatio",
+			"type": "raw",
+			"enum": [
+				"auto",
+				"1/1",
+				"4/3",
+				"3/2",
+				"16/9",
+				"21/9",
+				"3/4",
+				"2/3",
+				"9/16"
+			],
+			"property": "aspect-ratio",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "objectFit",
+			"type": "raw",
+			"enum": [
+				"cover",
+				"contain"
+			],
+			"property": "object-fit",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "shadow",
+			"property": "box-shadow",
+			"selector": " .mighty-press-image__img"
+		},
+		{
+			"attr": "glow.color",
+			"property": "--mighty-press-image-glow"
+		},
+		{
+			"attr": "glow.size",
+			"type": "raw",
+			"min": 0,
+			"max": 120,
+			"unit": "px",
+			"property": "--mighty-press-image-glow-size"
+		},
+		{
+			"attr": "colors.caption",
+			"property": "color",
+			"selector": " .mighty-press-image__caption"
+		}
+	]
+}

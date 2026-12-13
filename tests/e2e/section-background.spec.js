@@ -50,7 +50,9 @@ test.describe( 'section background', () => {
 		const popup = page.locator( '.mighty-press-quick-settings' );
 		await expect( popup ).toBeVisible();
 		await popup.getByRole( 'tab', { name: 'Style' } ).click();
-		await popup.getByRole( 'button', { name: 'Background' } ).click();
+		await popup
+			.getByRole( 'button', { name: 'Background', exact: true } )
+			.click();
 		await popup
 			.getByRole( 'combobox', { name: 'Texture', exact: true } )
 			.selectOption( 'dots' );
@@ -146,7 +148,9 @@ test.describe( 'section background', () => {
 		const popup = page.locator( '.mighty-press-quick-settings' );
 		await expect( popup ).toBeVisible();
 		await popup.getByRole( 'tab', { name: 'Style' } ).click();
-		await popup.getByRole( 'button', { name: 'Background' } ).click();
+		await popup
+			.getByRole( 'button', { name: 'Background', exact: true } )
+			.click();
 		await popup
 			.getByRole( 'button', { name: 'brand', exact: true } )
 			.click();

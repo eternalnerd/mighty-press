@@ -123,4 +123,52 @@ test.describe( 'layout guides', () => {
 		await toggle();
 		await expect( section ).toHaveClass( /has-mighty-press-guides/ );
 	} );
+
+	test( 'hovering a box shades its padding and gaps and labels it', async ( {
+		page,
+	} ) => {
+		const frame = editorFrame( page );
+		const overlay = frame.locator( '#mighty-press-guide-overlay' );
+		// The gap between columns is covered by the editor's in-between
+		// inserter, so hover the row element itself.
+		await frame
+			.locator( '.mighty-press-row' )
+			.dispatchEvent( 'mouseover', { bubbles: true } );
+		await expect( overlay ).toHaveCount( 1 );
+		await expect(
+			overlay.locator( '.mighty-press-guide-overlay__label' )
+		).toHaveText( /^Row \d+ × \d+$/ );
+		await expect(
+			overlay.locator( '.mighty-press-guide-overlay__gap' )
+		).toHaveCount( 1 );
+		// The gap sits between the two columns.
+		const [ gap, first, second ] = await Promise.all( [
+			overlay.locator( '.mighty-press-guide-overlay__gap' ).boundingBox(),
+			frame.locator( '.mighty-press-column' ).nth( 0 ).boundingBox(),
+			frame.locator( '.mighty-press-column' ).nth( 1 ).boundingBox(),
+		] );
+		expect( Math.round( gap.x ) ).toBe(
+			Math.round( first.x + first.width )
+		);
+		expect( Math.round( gap.x + gap.width ) ).toBe(
+			Math.round( second.x )
+		);
+
+		// The section's padding bands.
+		await frame
+			.locator( '.mighty-press-section' )
+			.hover( { position: { x: 3, y: 3 } } );
+		await expect(
+			overlay.locator( '.mighty-press-guide-overlay__label' )
+		).toHaveText( /^Section / );
+		expect(
+			await overlay
+				.locator( '.mighty-press-guide-overlay__padding' )
+				.count()
+		).toBeGreaterThan( 0 );
+
+		// Off with the guides.
+		await setGuides( page, false );
+		await expect( overlay ).toHaveCount( 0 );
+	} );
 } );

@@ -1,0 +1,31 @@
+{
+	"$comment": "Custom HTML attributes (standard 6.10), shared by tests/js and tests/php.",
+	"input": [
+		{ "name": "data-track", "value": "hero-cta" },
+		{ "name": " ARIA-Label ", "value": "Listen live" },
+		{ "name": "role", "value": "region" },
+		{ "name": "onclick", "value": "alert(1)" },
+		{ "name": "style", "value": "color:red" },
+		{ "name": "data-", "value": "x" },
+		{ "name": "href", "value": "javascript:alert(1)" },
+		{ "name": "tabindex", "value": "5" },
+		{ "name": "tabindex", "value": "-1" },
+		{ "name": "dir", "value": "sideways" },
+		{ "name": "lang", "value": "de" },
+		{ "name": "data-count", "value": 3 },
+		{ "name": "data-obj", "value": { "a": 1 } },
+		{ "name": "title", "value": "Say \"hi\" <b>" },
+		"junk",
+		{ "value": "no name" }
+	],
+	"expected": {
+		"data-track": "hero-cta",
+		"aria-label": "Listen live",
+		"role": "region",
+		"tabindex": "-1",
+		"lang": "de",
+		"data-count": "3",
+		"data-obj": "",
+		"title": "Say \"hi\" <b>"
+	}
+}

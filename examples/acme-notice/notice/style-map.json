@@ -1,0 +1,48 @@
+{
+	"base": "acme-notice",
+	"rules": [
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius"
+		}
+	]
+}

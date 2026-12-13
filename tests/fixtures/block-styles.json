@@ -1,0 +1,79 @@
+{
+	"$comment": "Block style merge cases, shared by tests/js and tests/php (standard 6.8).",
+	"merge": [
+		{
+			"name": "own values win; groups merge key by key",
+			"style": {
+				"colors": {
+					"background": { "token": "color.surface" },
+					"text": { "token": "color.text" }
+				},
+				"shadow": { "token": "shadow.md" }
+			},
+			"own": {
+				"colors": { "text": { "custom": "#123456" } },
+				"uniqueId": "abcd1234"
+			},
+			"expected": {
+				"colors": {
+					"background": { "token": "color.surface" },
+					"text": { "custom": "#123456" }
+				},
+				"shadow": { "token": "shadow.md" },
+				"uniqueId": "abcd1234"
+			}
+		},
+		{
+			"name": "a token-or-custom value is never mixed",
+			"style": {
+				"colors": {
+					"background": { "token": "color.surface", "alpha": 40 }
+				}
+			},
+			"own": { "colors": { "background": { "custom": "#000" } } },
+			"expected": { "colors": { "background": { "custom": "#000" } } }
+		},
+		{
+			"name": "responsive values merge per device; boxes per side",
+			"style": {
+				"spacing": {
+					"padding": {
+						"desktop": {
+							"top": { "token": "space.8" },
+							"left": { "token": "space.6" }
+						},
+						"mobile": { "top": { "token": "space.4" } }
+					}
+				}
+			},
+			"own": {
+				"spacing": {
+					"padding": { "desktop": { "top": { "token": "space.12" } } }
+				}
+			},
+			"expected": {
+				"spacing": {
+					"padding": {
+						"desktop": {
+							"top": { "token": "space.12" },
+							"left": { "token": "space.6" }
+						},
+						"mobile": { "top": { "token": "space.4" } }
+					}
+				}
+			}
+		},
+		{
+			"name": "scalars and lists replace",
+			"style": {
+				"verticalAlign": "center",
+				"background": { "texture": "dots", "fixed": true }
+			},
+			"own": { "verticalAlign": "top", "background": { "fixed": false } },
+			"expected": {
+				"verticalAlign": "top",
+				"background": { "texture": "dots", "fixed": false }
+			}
+		}
+	]
+}

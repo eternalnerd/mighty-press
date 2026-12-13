@@ -7,15 +7,18 @@
 	"scripts": {
 		"build": "wp-scripts build --webpack-copy-php",
 		"start": "wp-scripts start --webpack-copy-php",
-		"lint:js": "wp-scripts lint-js src tests/js tests/e2e scripts",
+		"lint:js": "wp-scripts lint-js src tests/js tests/e2e scripts examples",
 		"lint:css": "wp-scripts lint-style \"src/**/*.scss\"",
 		"lint:php": "vendor/bin/phpcs",
 		"test:js": "node --test \"tests/js/*.test.mjs\"",
 		"test:php": "php tests/php/run.php",
 		"test": "npm run test:js && npm run test:php",
 		"guide": "node scripts/design-guide.cjs",
+		"icons": "node scripts/icons.cjs",
 		"zip": "wp-scripts plugin-zip",
 		"test:e2e": "playwright test --config tests/e2e/playwright.config.js",
+		"dev-site": "bash scripts/dev-site.sh",
+		"build:examples": "cd examples/acme-notice && wp-scripts build --webpack-copy-php",
 		"deploy:dev": "npm run build && npm run zip && node scripts/deploy-dev.cjs"
 	},
 	"devDependencies": {
@@ -27,6 +30,7 @@
 		"mighty-press.php",
 		"includes",
 		"build",
+		"patterns",
 		"schema",
 		"tokens",
 		"docs/design-guide.json",

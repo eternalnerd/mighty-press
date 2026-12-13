@@ -1,0 +1,53 @@
+// Brand (standard 6.14).
+:root .mighty-press-brand {
+	--mighty-press-brand-logo-width: 48px;
+	--mighty-press-brand-glow-size: 16px;
+	display: flex;
+	align-items: center;
+	gap: var(--mighty-press-space-3);
+	box-sizing: border-box;
+}
+
+:root .mighty-press-brand__link {
+	display: inherit;
+	flex-direction: inherit;
+	align-items: inherit;
+	gap: inherit;
+	color: inherit;
+	text-decoration: none;
+}
+
+:root .mighty-press-brand:where(.is-layout-column),
+:root .mighty-press-brand:where(.is-layout-column) .mighty-press-brand__link {
+	flex-direction: column;
+	text-align: center;
+}
+
+:root .mighty-press-brand__logo {
+	display: block;
+	width: var(--mighty-press-brand-logo-width);
+	max-width: 100%;
+	height: auto;
+}
+
+:root .mighty-press-brand:where(.has-glow) .mighty-press-brand__logo {
+	filter: drop-shadow(0 0 var(--mighty-press-brand-glow-size) var(--mighty-press-brand-glow-color));
+}
+
+:root .mighty-press-brand__text {
+	display: flex;
+	flex-direction: column;
+}
+
+:root .mighty-press-brand__title {
+	color: var(--mighty-press-color-heading);
+	font-family: var(--mighty-press-font-heading);
+	font-size: var(--mighty-press-size-text-xl);
+	font-weight: 700;
+	line-height: 1.2;
+}
+
+:root .mighty-press-brand__tagline {
+	color: var(--mighty-press-color-text-muted);
+	font-size: var(--mighty-press-size-text-sm);
+}

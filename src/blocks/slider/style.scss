@@ -1,0 +1,118 @@
+// Slider (standard 6.14): a scroll-snap row. Controls appear once view.js runs.
+:root .mighty-press-slider {
+	--mighty-press-slider-per-view: 1;
+	--mighty-press-slider-gap: var(--mighty-press-space-4);
+	--mighty-press-slider-controls: var(--mighty-press-color-heading);
+	--mighty-press-slider-controls-bg: var(--mighty-press-color-background);
+	position: relative;
+	box-sizing: border-box;
+	min-width: 0;
+}
+
+:root .mighty-press-slider__track {
+	display: grid;
+	grid-auto-columns: calc((100% - (var(--mighty-press-slider-per-view) - 1) * var(--mighty-press-slider-gap)) / var(--mighty-press-slider-per-view));
+	grid-auto-flow: column;
+	gap: var(--mighty-press-slider-gap);
+	overflow-x: auto;
+	overscroll-behavior-x: contain;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+
+	&::-webkit-scrollbar {
+		display: none;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mighty-press-color-primary);
+		outline-offset: 2px;
+	}
+
+	> * {
+		scroll-snap-align: start;
+		min-width: 0;
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	:root .mighty-press-slider__track {
+		scroll-behavior: smooth;
+	}
+}
+
+:root .mighty-press-slider__controls {
+	display: none;
+	align-items: center;
+	justify-content: center;
+	gap: var(--mighty-press-space-3);
+	margin-block-start: var(--mighty-press-space-4);
+}
+
+:root .mighty-press-slider:where(.is-ready, .is-editor) .mighty-press-slider__controls {
+	display: flex;
+}
+
+:root .mighty-press-slider__arrow,
+:root .mighty-press-slider__pause {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 2.5rem;
+	height: 2.5rem;
+	padding: 0;
+	border: 1px solid var(--mighty-press-color-border);
+	border-radius: var(--mighty-press-radius-full);
+	background: var(--mighty-press-slider-controls-bg);
+	color: var(--mighty-press-slider-controls);
+	font-size: 1.25rem;
+	cursor: pointer;
+
+	&:disabled {
+		opacity: 0.4;
+		cursor: default;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mighty-press-color-primary);
+		outline-offset: 2px;
+	}
+}
+
+:root .mighty-press-slider__prev {
+	order: -2;
+}
+
+:root .mighty-press-slider__next {
+	order: 2;
+}
+
+:root .mighty-press-slider__pause {
+	order: 3;
+}
+
+:root .mighty-press-slider__dots {
+	display: flex;
+	order: 0;
+	gap: var(--mighty-press-space-2);
+}
+
+:root .mighty-press-slider__dot {
+	width: 0.625rem;
+	height: 0.625rem;
+	padding: 0;
+	border: 0;
+	border-radius: var(--mighty-press-radius-full);
+	background: var(--mighty-press-slider-controls);
+	opacity: 0.3;
+	cursor: pointer;
+
+	&[aria-current="true"] {
+		opacity: 1;
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mighty-press-color-primary);
+		outline-offset: 2px;
+	}
+}

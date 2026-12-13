@@ -1,0 +1,48 @@
+// Progress (standard 6.14). The bar width is the value (inline, computed by
+// the server); colors and height are block-local variables.
+:root .mighty-press-progress {
+	--mighty-press-progress-height: 12px;
+	--mighty-press-progress-bar: var(--mighty-press-color-primary);
+	--mighty-press-progress-track: var(--mighty-press-color-surface-alt);
+	box-sizing: border-box;
+}
+
+:root .mighty-press-progress__header {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--mighty-press-space-3);
+	margin-block-end: var(--mighty-press-space-2);
+	font-weight: 600;
+}
+
+:root .mighty-press-progress__track {
+	height: var(--mighty-press-progress-height);
+	border-radius: var(--mighty-press-radius-full);
+	background-color: var(--mighty-press-progress-track);
+	overflow: hidden;
+}
+
+:root .mighty-press-progress__bar {
+	height: 100%;
+	border-radius: inherit;
+	background-color: var(--mighty-press-progress-bar);
+}
+
+@keyframes mighty-press-progress-grow {
+
+	from {
+		transform: scaleX(0);
+	}
+}
+
+:root .mighty-press-progress:where(.is-animated) .mighty-press-progress__bar {
+	transform-origin: left center;
+	animation: mighty-press-progress-grow 1s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:root .mighty-press-progress:where(.is-animated) .mighty-press-progress__bar {
+		animation: none;
+	}
+}

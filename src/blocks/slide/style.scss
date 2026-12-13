@@ -1,0 +1,8 @@
+:root .mighty-press-slide {
+	display: flex;
+	flex-direction: column;
+	box-sizing: border-box;
+	min-width: 0;
+	border-radius: var(--mighty-press-radius-lg);
+	overflow: hidden;
+}

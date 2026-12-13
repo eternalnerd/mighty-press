@@ -1,0 +1,35 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-slider",
+	"rules": [
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "perView",
+			"type": "raw",
+			"min": 1,
+			"max": 6,
+			"property": "--mighty-press-slider-per-view"
+		},
+		{
+			"attr": "gap",
+			"property": "--mighty-press-slider-gap"
+		},
+		{
+			"attr": "colors.controls",
+			"property": "--mighty-press-slider-controls"
+		},
+		{
+			"attr": "colors.controlsBackground",
+			"property": "--mighty-press-slider-controls-bg"
+		}
+	]
+}

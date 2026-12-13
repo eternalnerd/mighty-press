@@ -1,0 +1,88 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/testimonial",
+	"version": "0.1.0",
+	"title": "Testimonial",
+	"category": "mighty-press",
+	"description": "A quote with the person's name, role, photo and an optional star rating.",
+	"textdomain": "mighty-press",
+	"keywords": [ "quote", "review", "rating" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"quote": {
+			"type": "string",
+			"default": ""
+		},
+		"name": {
+			"type": "string",
+			"default": ""
+		},
+		"role": {
+			"type": "string",
+			"default": ""
+		},
+		"imageId": {
+			"type": "number"
+		},
+		"imageUrl": {
+			"type": "string",
+			"default": ""
+		},
+		"rating": {
+			"type": "number",
+			"default": 0
+		},
+		"layout": {
+			"type": "string",
+			"default": "stacked"
+		},
+		"textAlign": {
+			"type": "object"
+		},
+		"scheme": {
+			"type": "string"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"shadow": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

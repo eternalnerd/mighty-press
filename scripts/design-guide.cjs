@@ -27,6 +27,18 @@ const MEDIA = {
 	mobile: '@media (max-width:767px)',
 };
 const TEXTURES = [ 'dots', 'grid', 'lines', 'crosshatch', 'grain' ];
+// Render::HOVER_EFFECTS, Render::ENTRANCES, Render::EFFECT_LAYERS
+const HOVER_EFFECTS = [ 'lift', 'grow', 'glow', 'dim' ];
+const ENTRANCES = [
+	'fade',
+	'fade-up',
+	'fade-down',
+	'fade-left',
+	'fade-right',
+	'zoom',
+];
+const EFFECT_LAYERS = [ 'glow', 'aurora', 'beams', 'particles' ];
+const DIVIDERS = Object.keys( require( '../schema/dividers.json' ).shapes );
 const SECTION_TAGS = [
 	'section',
 	'div',
@@ -37,6 +49,28 @@ const SECTION_TAGS = [
 	'article',
 ];
 const BUTTON_VARIANTS = [ 'fill', 'outline', 'text' ];
+const DARK_MODES = [ 'off', 'system', 'light', 'dark' ]; // Tokens\Compiler::DARK_MODES
+// MIGHTY_PRESS_API_VERSION (includes/api.php) and Registry::COMMON_ATTRIBUTES.
+const API_VERSION = '1.2.0';
+const COMMON_ATTRIBUTES = [
+	'uniqueId',
+	'anchor',
+	'customCss',
+	'blockStyle',
+	'htmlAttributes',
+	'visibility',
+	'spacing',
+	'motion',
+];
+// Blocks\Query_Loop::POST_FIELDS
+const POST_FIELDS = [ 'title', 'excerpt', 'date', 'link', 'author', 'image' ];
+// Blocks\Bindings::ATTRIBUTES
+const BINDABLE = {
+	'mighty-press/heading': [ 'content' ],
+	'mighty-press/text': [ 'content' ],
+	'mighty-press/button': [ 'text', 'url' ],
+	'mighty-press/image': [ 'url', 'alt', 'caption', 'href' ],
+};
 
 /* Hand-written knowledge ------------------------------------------------- */
 
@@ -122,6 +156,10 @@ const ATTRS = {
 	uniqueId:
 		'Stable instance id, ^[a-z0-9-]{4,32}$, unique within the post. Without it the block gets no instance CSS on the front end (the editor assigns one when the post is opened and saved). Generate 8 random lowercase hex characters.',
 	anchor: 'HTML id (sanitized with sanitize_title).',
+	htmlAttributes:
+		'Extra HTML attributes on the block wrapper, as [{ "name": "data-track", "value": "hero" }]. Allowed names: data-*, aria-*, role, title, lang, dir (ltr|rtl|auto), tabindex (-1|0); anything else is dropped. Values are escaped; at most 500 characters. Never replaces class or id. Use for scripts and accessibility, not styling.',
+	blockStyle:
+		"Key of a saved block style for this block (theme file blockStyles or saved on the site). The style's attributes are merged under the block's own before render, so changing the style restyles every block using it; the block's own values win.",
 	customCss:
 		'Raw CSS; the word "selector" is replaced by the instance selector. Only kept when the saving user has unfiltered_html; prefer real attributes.',
 	content:
@@ -134,6 +172,7 @@ const ATTRS = {
 	variant:
 		'fill: primary background, white text. outline: primary border and text, fills on hover. text: link-style, no padding-inline.',
 	tagName: 'Wrapper element.',
+	scheme: "Color scheme: inverse (the opposite of the page: dark on a light page, light on a dark one), light, dark, or a key of the schemes tokens. The block and everything inside it use that scheme's colors and gradients, with the scheme background and text color as defaults.",
 	align: 'Block alignment. Sections default to full (edge to edge); content stays at innerWidth.',
 	'section:innerWidth': 'Max width of the section content (tokens: width.*).',
 	minHeight: 'Minimum height, e.g. {"custom":"80vh"} for a hero.',
@@ -185,13 +224,194 @@ const ATTRS = {
 	'background.overlayColor':
 		'Color overlay over image and gradient (::before). Default opacity 0.5.',
 	'background.overlayOpacity': 'Overlay opacity 0-1.',
-	'background.texture': 'Pattern drawn over the overlay (::after).',
+	'background.texture':
+		'Pattern drawn over the overlay (::after); "custom" uses background.textureImage.',
 	'background.textureColor': 'Texture color (default: the text color).',
 	'background.textureOpacity': 'Texture opacity 0-1 (default 0.15).',
 	'background.textureScale': 'Texture tile size in px (default 24).',
+	'motion.hover':
+		'Hover (and keyboard focus inside) effect: lift (up 4px with shadow.lg), grow (scale 1.03), glow (primary-colored glow) or dim. Off when the site turns animations off; no movement under reduced motion.',
+	'motion.entrance':
+		'Animation when the block first scrolls into view: fade, fade-up, fade-down, fade-left (comes from the right), fade-right (from the left) or zoom. Needs JavaScript (never hidden without it); skipped under reduced motion or when the site turns animations off.',
+	'motion.delay':
+		'Entrance delay in ms (0–3000), to stagger blocks side by side.',
+	'background.parallax':
+		'The image drifts as the block scrolls through the view (scroll-driven CSS; still in browsers without it and under reduced motion). Ignored when background.fixed is on.',
+	'background.textureImage':
+		'Your own texture image { id, url } for background.texture "custom": its alpha is painted in the texture color and repeated at texture scale.',
+	'dividers.top.shape':
+		'Top shape divider: one of schema/dividers.json shapes, drawn turned over.',
+	'dividers.bottom.shape':
+		'Bottom shape divider: one of schema/dividers.json shapes.',
+	'dividers.top.flip': 'Mirror the top divider sideways.',
+	'dividers.bottom.flip': 'Mirror the bottom divider sideways.',
+	'dividers.top.color':
+		'Top divider color (default color.background: match the section above).',
+	'dividers.bottom.color':
+		'Bottom divider color (default color.background: match the section below).',
+	'dividers.top.height': 'Top divider height (default 60px), per device.',
+	'dividers.bottom.height':
+		'Bottom divider height (default 60px), per device.',
+	'effect.layer':
+		'Decorative background effect: glow, aurora, beams or particles.',
+	'effect.color': 'First effect color (default color.primary).',
+	'effect.color2': 'Second effect color (default color.accent).',
+	'effect.opacity': 'Effect strength, 0–1 (default 0.6).',
+	'effect.animate':
+		'Move slowly and endlessly (off under reduced motion or when the site turns animations off).',
+	'effect.speed': 'Seconds per animation cycle, 5–120 (default 24).',
 	'visibility.hideOnDesktop': 'Hide above 1024px.',
 	'visibility.hideOnTablet': 'Hide from 768px to 1024px.',
 	'visibility.hideOnMobile': 'Hide below 768px.',
+	'visibility.conditions':
+		'Render the block only when every set condition holds (checked on the server; nothing is sent otherwise): { "from": "YYYY-MM-DD[THH:MM]", "until": "YYYY-MM-DD[THH:MM]" (site time zone; a whole day counts all of it), "presets": [ style preset keys ], "user": "in" | "out", "option": "switch-key" or "!switch-key" (switches add-ons register with mighty_press_visibility_options) }. Full-page caches keep what they cached.',
+	'card:url':
+		'Link for the whole card (an overlay link; links and buttons inside stay clickable).',
+	'card:linkLabel':
+		'Accessible name of the card link, e.g. "Read: Summer festival".',
+	'card:orientation':
+		'vertical (stacked, default) or horizontal (side by side; the first child takes 40%), per device.',
+	'card:gap': 'Space between the blocks in the card.',
+	'card:verticalAlign':
+		'Cross-axis alignment of the children: top, center, bottom or stretch.',
+	'image:id':
+		'Attachment id; the front end prints wp_get_attachment_image() (srcset, lazy loading) in sizeSlug.',
+	'image:url': 'Image URL (from the media library or external; bindable).',
+	'image:alt': 'Alternative text; empty for decorative images.',
+	'image:caption': 'Caption (inline HTML: strong, em, a).',
+	'image:href': 'Link URL for the image.',
+	'image:sizeSlug':
+		'Registered image size to print (thumbnail, medium, large, full…).',
+	'image:aspectRatio':
+		'auto (original) or a ratio such as 16/9, per device; the image is cropped by object-fit.',
+	'image:objectFit':
+		'cover (fill and crop, default) or contain (fit inside).',
+	'image:width':
+		'Width of the figure, e.g. {"custom":"320px"} or a width token; max-width stays 100%.',
+	'image:align': 'left, center, right, wide or full.',
+	'image:glow.color':
+		'Glow color (a drop-shadow that follows the image outline, transparent PNGs included). Setting it turns the glow on.',
+	'image:glow.size': 'Glow blur radius in px (0–120, default 24).',
+	'colors.caption': 'Caption text color.',
+	'icon:icon': 'Icon key (see icons).',
+	'icon:label':
+		'Accessible name; empty = decorative. Required when the icon links.',
+	'icon:url': 'Link URL.',
+	'icon:size': 'Icon size in px (8–320, default 48).',
+	'icon:shape':
+		'none, circle, rounded or square background shape behind the icon.',
+	'icon:justify': 'left, center or right, per device.',
+	'colors.icon': 'Icon color.',
+	'colors.iconHover': 'Icon color on hover (linked icons).',
+	'icon-list:icon':
+		'Icon key for every item (see icons); items can override it.',
+	'icon-list:layout':
+		'vertical (one per line, default) or inline (in a wrapping row), per device.',
+	'icon-list:gap': 'Space between items.',
+	'icon-list:iconSize':
+		'small, medium (default) or large, relative to the text.',
+	'icon-list-item:text': 'Item text (inline HTML).',
+	'icon-list-item:icon':
+		"Icon key for this item only; empty uses the list's icon.",
+	'tabs:orientation':
+		'horizontal (tabs above, default) or vertical (tabs beside the panels), per device.',
+	'tabs:justify': 'Tab alignment: left, center, right or stretch.',
+	'tabs:gap': 'Space between the tab list and the panels.',
+	'colors.tab': 'Tab text color.',
+	'colors.tabActive': 'Active tab text color.',
+	'colors.indicator': 'Active tab underline (or side line) color.',
+	'tab:title': 'Tab title (inline HTML: strong, em).',
+	'accordion:single':
+		'true: opening one item closes the others (details name attribute).',
+	'accordion:faqSchema':
+		'true: print FAQPage structured data from the titles and contents.',
+	'accordion:iconStyle': 'chevron (default), plus (turns into ×) or none.',
+	'accordion:gap': 'Space between items.',
+	'colors.title': 'Item title color.',
+	'colors.titleBackground': 'Item title background.',
+	'accordion-item:title': 'Item title or question (inline HTML: strong, em).',
+	'accordion-item:open': 'Open when the page loads.',
+	'progress:label': 'Label above the bar (also its accessible name).',
+	'progress:value': 'Current value (0 or more; the bar stops at max).',
+	'progress:max': 'Goal or maximum (default 100).',
+	'progress:format':
+		'percent (default), value ("prefix value suffix / prefix max suffix") or none.',
+	'progress:prefix': 'Text before numbers in value format, e.g. "$".',
+	'progress:suffix': 'Text after numbers in value format, e.g. " listeners".',
+	'progress:height': 'Bar height in px (2–64, default 12).',
+	'progress:animate':
+		'Grow the bar on load (off under prefers-reduced-motion).',
+	'colors.bar': 'Bar color.',
+	'colors.track': 'Track (empty part) color.',
+	'testimonial:quote': 'The quote (inline HTML).',
+	'testimonial:name': 'Name of the person.',
+	'testimonial:role': 'Role, company or place.',
+	'testimonial:imageId': 'Photo attachment id (printed as thumbnail).',
+	'testimonial:imageUrl': 'Photo URL (used without an id, or as fallback).',
+	'testimonial:rating': 'Stars 1–5; 0 hides them.',
+	'testimonial:layout':
+		'stacked (default) or side (photo and name beside the quote from 768px).',
+	'testimonial:textAlign':
+		'left, center or right, per device (also aligns stars and author).',
+	'colors.name': 'Name color.',
+	'colors.rating': 'Star color.',
+	'slider:label':
+		'Accessible name of the carousel region (default "Slides").',
+	'slider:perView': 'Slides visible at once, 1–6, per device.',
+	'slider:gap': 'Space between slides.',
+	'slider:arrows': 'Show previous/next buttons.',
+	'slider:dots': 'Show one dot per slide.',
+	'slider:autoplay': 'Seconds per slide; 0 (default) is off.',
+	'slider:loop': 'After the last slide go back to the first.',
+	'colors.controls': 'Arrow icon and dot color.',
+	'colors.controlsBackground': 'Arrow button background.',
+	'slide:verticalAlign': 'Content alignment: top, center or bottom.',
+	'slide:minHeight': 'Minimum slide height.',
+	'marquee:items': 'Text items (plain text, one per entry).',
+	'marquee:separator': 'dot (default), star, line or none.',
+	'marquee:speed': 'Seconds per loop, 5–300 (default 30); higher is slower.',
+	'marquee:direction': 'left (default) or right.',
+	'marquee:pauseOnHover': 'Stop while the pointer is over it.',
+	'marquee:gap': 'Space between items.',
+	'colors.separator': 'Separator color.',
+	'live-indicator:label': 'Badge text, e.g. Live or On air.',
+	'live-indicator:indicator': 'dot (default) or bars.',
+	'live-indicator:animate':
+		'Pulse or move the bars (still under reduced motion).',
+	'live-indicator:size': 'Indicator size in px, 4–64.',
+	'section:sticky':
+		'Stick to the top while scrolling, per device: on or off.',
+	'section:stickyOffset':
+		'Distance from the top when stuck (added to the admin bar).',
+	'section:overlay':
+		'Take no space; the next section starts underneath (transparent header over a hero). With sticky: fixed.',
+	'section:backdropBlur':
+		'Blur what scrolls underneath a sticky or overlay section, 1–40 px.',
+	'colors.stuckText':
+		'Text color once the page has scrolled and the section is stuck.',
+	'colors.stuckBackground':
+		'Background once the page has scrolled and the section is stuck.',
+	'brand:glow.color':
+		'Logo glow (drop-shadow) color; set to turn the glow on.',
+	'brand:glow.size': 'Logo glow blur radius in px (0–80, default 16).',
+	'brand:showLogo': 'Show the site logo (Site Editor / Customizer logo).',
+	'brand:showTitle': 'Show the site title.',
+	'brand:showTagline': 'Show the tagline.',
+	'brand:linkHome': 'Link everything to the home page (rel=home).',
+	'brand:layout': 'row (logo beside text, default) or column (logo above).',
+	'brand:logoWidth': 'Logo width (default 48px).',
+	'brand:gap': 'Space between logo and text.',
+	'colors.tagline': 'Tagline color.',
+	'scheme-toggle:label': 'Accessible label (default "Dark mode").',
+	'scheme-toggle:showLabel':
+		'Show the label next to the icon (otherwise screen readers only).',
+	'scheme-toggle:size': 'Icon size in px, 12–64.',
+	'scheme-toggle:colors.textHover': 'Icon color on hover.',
+	'button:size': 'small, medium (default) or large: padding and font size.',
+	'button:icon': 'Key of a bundled icon (see icons), shown inline as SVG.',
+	'button:iconPosition': 'start (before the text) or end (after, default).',
+	'button:iconLabel':
+		'Accessible name for an icon-only button (no text). Ignored when the button has text.',
 };
 
 // Token category the editor offers for a value attribute.
@@ -293,6 +513,176 @@ const BLOCK_INFO = {
 			'border-radius': 'radius.md',
 			'text style': 'button',
 		},
+	},
+	accordion: {
+		purpose:
+			'Questions or sections that open and close (native <details>, no script). Optional one-open-at-a-time and FAQ structured data.',
+		children: 'Only mighty-press/accordion-item.',
+		markup: '<div class="mighty-press-accordion is-icon-{chevron|plus|none} …">…items…</div>[<script type="application/ld+json">FAQPage</script>]',
+		componentDefaults: {
+			gap: 'space.2',
+			'item border': '1px color.border, radius.md',
+			'title padding': 'space.4 space.5',
+		},
+	},
+	'accordion-item': {
+		purpose: 'One accordion item: a title and any blocks as the content.',
+		children: 'Any blocks (the answer or section content).',
+		markup: '<details class="mighty-press-accordion-item …" [name] [open]><summary class="mighty-press-accordion-item__title"><span class="mighty-press-accordion-item__label">title</span><svg/></summary><div class="mighty-press-accordion-item__content">…children…</div></details>',
+		componentDefaults: {},
+	},
+	tabs: {
+		purpose:
+			'Content in tabs, one panel at a time (WAI-ARIA tabs with arrow keys; without JavaScript all panels show under their titles). Tabs above or beside the panels.',
+		children: 'Only mighty-press/tab.',
+		markup: '<div class="mighty-press-tabs …" data-mighty-press-tabs><div class="mighty-press-tabs__list" role="tablist"><button role="tab" …>title</button>…</div><div class="mighty-press-tabs__panels">…tabs…</div></div>',
+		componentDefaults: {
+			gap: 'space.4',
+			'tab text':
+				'color.text-muted; active color.heading with a color.primary line',
+		},
+	},
+	tab: {
+		purpose: 'One tab: its title (attribute) and any blocks as the panel.',
+		children: 'Any blocks.',
+		markup: '<div class="mighty-press-tab …" role="tabpanel" id aria-labelledby><p class="mighty-press-tab__title">title (no-JS only)</p>…children…</div>',
+		componentDefaults: {},
+	},
+	progress: {
+		purpose:
+			'Progress bar or goal meter: value of a maximum, with a label and the percentage or "value / goal".',
+		children: null,
+		markup: '<div class="mighty-press-progress …"><div class="mighty-press-progress__header"><span class="mighty-press-progress__label"/><span class="mighty-press-progress__value"/></div><div class="mighty-press-progress__track" role="progressbar" aria-valuenow …><div class="mighty-press-progress__bar" style="width:N%"></div></div></div>',
+		componentDefaults: {
+			height: '12px',
+			bar: 'color.primary',
+			track: 'color.surface-alt',
+			radius: 'radius.full',
+		},
+	},
+	testimonial: {
+		purpose:
+			"A quote with the person's name, role, round photo and an optional 1–5 star rating.",
+		children: null,
+		markup: '<figure class="mighty-press-testimonial is-layout-{stacked|side} …">[rating]<blockquote class="mighty-press-testimonial__quote"><p>quote</p></blockquote><figcaption class="mighty-press-testimonial__author"><img class="mighty-press-testimonial__avatar"/><span class="mighty-press-testimonial__meta"><cite class="mighty-press-testimonial__name"/><span class="mighty-press-testimonial__role"/></span></figcaption></figure>',
+		componentDefaults: {
+			padding: 'space.8',
+			background: 'color.surface',
+			radius: 'radius.lg',
+			stars: 'color.accent',
+		},
+	},
+	slider: {
+		purpose:
+			'Slides in a sideways scroll-snap row (swipe/scroll without JavaScript), with arrows, dots, loop and optional autoplay that pauses on hover/focus, has a pause button and never runs under reduced motion.',
+		children: 'Only mighty-press/slide.',
+		markup: '<div class="mighty-press-slider …" role="region" aria-roledescription="carousel" data-mighty-press-slider data-autoplay data-loop><div class="mighty-press-slider__track" tabindex="0">…slides…</div><div class="mighty-press-slider__controls">prev, dots, next, pause</div></div>',
+		componentDefaults: {
+			'per view': '1',
+			gap: 'space.4',
+			controls: 'color.heading on color.background',
+		},
+	},
+	slide: {
+		purpose: 'One slide of a Slider; any blocks.',
+		children: 'Any blocks.',
+		markup: '<div class="mighty-press-slide …" role="group" aria-roledescription="slide">…children…</div>',
+		componentDefaults: { radius: 'radius.lg' },
+	},
+	marquee: {
+		purpose:
+			'A ticker: text items scrolling continuously, with a separator; pauses on hover; stands still and wraps under reduced motion.',
+		children: null,
+		markup: '<div class="mighty-press-marquee is-direction-{left|right} is-separator-{dot|star|line|none} …"><div class="mighty-press-marquee__track"><ul class="mighty-press-marquee__group"><li class="mighty-press-marquee__item"/>…</ul><ul … aria-hidden="true">copy</ul></div></div>',
+		componentDefaults: {
+			duration: '30s per loop',
+			gap: 'space.6',
+			separator: 'color.primary',
+		},
+	},
+	'live-indicator': {
+		purpose:
+			'A "Live" / "On air" badge with a pulsing dot or equalizer bars.',
+		children: null,
+		markup: '<div class="mighty-press-live-indicator is-indicator-{dot|bars} [is-animated] …"><span class="mighty-press-live-indicator__signal" aria-hidden="true"><span/>…</span><span class="mighty-press-live-indicator__label">label</span></div>',
+		componentDefaults: {
+			size: '10px',
+			indicator: 'color.danger',
+			label: 'bold, uppercase',
+		},
+	},
+	brand: {
+		purpose:
+			'The site logo, title and tagline from the site settings, linked to the home page. For headers and footers.',
+		children: null,
+		markup: '<div class="mighty-press-brand is-layout-{row|column} [has-glow] …"><a class="mighty-press-brand__link" href="/" rel="home"><img class="mighty-press-brand__logo"/><span class="mighty-press-brand__text"><span class="mighty-press-brand__title"/><span class="mighty-press-brand__tagline"/></span></a></div>',
+		componentDefaults: {
+			'logo width': '48px',
+			gap: 'space.3',
+			title: 'font.heading, size.text-xl, 700, color.heading',
+			tagline: 'size.text-sm, color.text-muted',
+		},
+	},
+	'scheme-toggle': {
+		purpose:
+			'A button that switches light and dark colors (window.mightyPressScheme). Prints nothing when the site has no dark mode.',
+		children: null,
+		markup: '<button type="button" class="mighty-press-scheme-toggle …" aria-pressed="true|false" data-mighty-press-scheme-toggle><svg sun/><svg moon/><span class="mighty-press-scheme-toggle__label [is-visually-hidden]">label</span></button>',
+		componentDefaults: { size: '1.25rem', radius: 'radius.full' },
+	},
+	card: {
+		purpose:
+			'A box of blocks (default: image, heading, text) with background, border, radius and shadow; stacked or side by side; optionally one link over the whole card.',
+		children:
+			'Any blocks. In side-by-side cards the first child (usually the image) takes 40% of the width.',
+		markup: '<div class="mighty-press-card [has-link] …">…children…[<a class="mighty-press-card__link" href aria-label></a>]</div>',
+		componentDefaults: {
+			padding: 'space.6',
+			gap: 'space.4',
+			'border-radius': 'radius.lg',
+			background: 'color.surface',
+		},
+	},
+	image: {
+		purpose:
+			'Image with aspect ratio, fit, width, border, radius, shadow, glow (drop-shadow that follows the image shape), caption and link.',
+		children: null,
+		markup: '<figure class="mighty-press-image [align…] [has-glow] …">[<a class="mighty-press-image__link">]<img class="mighty-press-image__img" …>[</a>]<figcaption class="mighty-press-image__caption">…</figcaption></figure>',
+		componentDefaults: {
+			'object-fit': 'cover',
+			caption: 'color.text-muted, size.text.sm, centered',
+			glow: 'color.primary at 24px when only a size is set',
+		},
+	},
+	icon: {
+		purpose:
+			'One icon from the bundled set (see icons), with an optional circle or square shape and a link.',
+		children: null,
+		markup: '<div class="mighty-press-icon-block is-shape-{shape} …"><span|a class="mighty-press-icon-block__inner"><svg class="mighty-press-icon" …></svg></span|a></div>',
+		componentDefaults: {
+			size: '48px',
+			color: 'color.primary',
+			'shape background': 'color.surface',
+			'shape padding': '0.5em',
+		},
+	},
+	'icon-list': {
+		purpose:
+			'List with an icon before each item (feature lists, checklists).',
+		children: 'Only mighty-press/icon-list-item.',
+		markup: '<ul class="mighty-press-icon-list …">…items…</ul>',
+		componentDefaults: {
+			icon: 'check',
+			'icon color': 'color.primary',
+			gap: 'space.2 (rows) space.6 (inline)',
+		},
+	},
+	'icon-list-item': {
+		purpose:
+			'One Icon List item. Uses the list icon unless it sets its own.',
+		children: null,
+		markup: '<li class="mighty-press-icon-list-item …"><svg class="mighty-press-icon" …></svg><span class="mighty-press-icon-list-item__text">text</span></li>',
+		componentDefaults: {},
 	},
 	spacer: {
 		purpose: 'Empty vertical space.',
@@ -481,7 +871,7 @@ function extraLeaves( name, attributes ) {
 	if ( attributes.background ) {
 		extra[ 'background.texture' ] = {
 			shape: 'enum',
-			values: TEXTURES,
+			values: [ ...TEXTURES, 'custom' ],
 			description: describe( name, 'background.texture' ),
 			css: { class: 'has-texture has-texture-{value}' },
 		};
@@ -489,6 +879,54 @@ function extraLeaves( name, attributes ) {
 			shape: 'boolean',
 			description: describe( name, 'background.fixed' ),
 			css: { class: 'has-fixed-background' },
+		};
+		extra[ 'background.parallax' ] = {
+			shape: 'boolean',
+			description: describe( name, 'background.parallax' ),
+			css: { class: 'has-parallax' },
+		};
+	}
+	if ( attributes.motion ) {
+		extra[ 'motion.hover' ] = {
+			shape: 'enum',
+			values: HOVER_EFFECTS,
+			description: describe( name, 'motion.hover' ),
+			css: { class: 'has-hover-{value}' },
+		};
+		extra[ 'motion.entrance' ] = {
+			shape: 'enum',
+			values: ENTRANCES,
+			description: describe( name, 'motion.entrance' ),
+			css: { class: 'has-entrance has-entrance-{value}' },
+		};
+		extra[ 'motion.delay' ] = {
+			shape: 'number',
+			description: describe( name, 'motion.delay' ),
+		};
+	}
+	if ( attributes.dividers ) {
+		for ( const side of [ 'top', 'bottom' ] ) {
+			extra[ `dividers.${ side }.shape` ] = {
+				shape: 'enum',
+				values: DIVIDERS,
+				description: describe( name, `dividers.${ side }.shape` ),
+			};
+			extra[ `dividers.${ side }.flip` ] = {
+				shape: 'boolean',
+				description: describe( name, `dividers.${ side }.flip` ),
+			};
+		}
+	}
+	if ( attributes.effect ) {
+		extra[ 'effect.layer' ] = {
+			shape: 'enum',
+			values: EFFECT_LAYERS,
+			description: describe( name, 'effect.layer' ),
+			css: { class: 'is-{value} (on .mighty-press-section__effect)' },
+		};
+		extra[ 'effect.animate' ] = {
+			shape: 'boolean',
+			description: describe( name, 'effect.animate' ),
 		};
 	}
 	if ( attributes.visibility ) {
@@ -501,6 +939,10 @@ function extraLeaves( name, attributes ) {
 				},
 			};
 		}
+		extra[ 'visibility.conditions' ] = {
+			shape: 'object',
+			description: describe( name, 'visibility.conditions' ),
+		};
 	}
 	return extra;
 }
@@ -525,8 +967,20 @@ function plainAttribute( blockName, key, def ) {
 	if ( blockName === 'button' && key === 'variant' ) {
 		out.values = BUTTON_VARIANTS;
 	}
+	if ( blockName === 'button' && key === 'size' ) {
+		out.values = [ 'small', 'medium', 'large' ];
+	}
+	if ( blockName === 'button' && key === 'iconPosition' ) {
+		out.values = [ 'start', 'end' ];
+	}
+	if ( key === 'icon' ) {
+		out.values = 'a key of icons';
+	}
 	if ( key === 'level' ) {
 		out.values = [ 1, 2, 3, 4, 5, 6 ];
+	}
+	if ( key === 'scheme' ) {
+		out.values = 'inverse | light | dark | a schemes key';
 	}
 	if ( key === 'align' ) {
 		out.values = [ 'wide', 'full', '' ];
@@ -538,8 +992,29 @@ function plainSchema( key, attr ) {
 	if ( attr.values && Array.isArray( attr.values ) ) {
 		return { enum: attr.values };
 	}
+	if ( key === 'scheme' ) {
+		return { type: 'string', pattern: '^[a-z0-9]+(?:-[a-z0-9]+)*$' };
+	}
 	if ( key === 'uniqueId' ) {
 		return { type: 'string', pattern: '^[a-z0-9-]{4,32}$' };
+	}
+	if ( key === 'htmlAttributes' ) {
+		return {
+			type: 'array',
+			items: {
+				type: 'object',
+				required: [ 'name', 'value' ],
+				additionalProperties: false,
+				properties: {
+					name: {
+						type: 'string',
+						pattern:
+							'^(?:data-[a-z0-9][a-z0-9_.-]{0,63}|aria-[a-z]{1,32}|role|title|lang|dir|tabindex)$',
+					},
+					value: { type: 'string', maxLength: 500 },
+				},
+			},
+		};
 	}
 	return SIMPLE_SCHEMA[ attr.shape ] ?? {};
 }
@@ -593,6 +1068,7 @@ function blocks() {
 					'typography',
 					'background',
 					'visibility',
+					'motion',
 					'colors',
 					'spacing',
 					'border',
@@ -721,8 +1197,8 @@ function build() {
 			{
 				step: 2,
 				name: 'Map values to tokens',
-				do: "For each category in tokens.categories, assign theme values to the existing keys by role (see each token's role). Reuse existing keys before adding new ones; add a key only for a value with a distinct role. Use mappingHints. Keep white and black. Values equal to the base need not be overridden.",
-				output: 'deliverables.tokenOverrides',
+				do: "For each category in tokens.categories, assign theme values to the existing keys by role (see each token's role). Reuse existing keys before adding new ones; add a key only for a value with a distinct role. Use mappingHints. Keep white and black. Values equal to the base need not be overridden. Style variants of the theme become presets; dark palettes become schemes.dark; colored bands (dark or brand backgrounds with their own text colors) become schemes.",
+				output: 'deliverables.themeFile (a theme) or deliverables.tokenOverrides (one site)',
 			},
 			{
 				step: 3,
@@ -733,7 +1209,7 @@ function build() {
 			{
 				step: 4,
 				name: 'Keep what MightyPress does not own',
-				do: 'Fonts are loaded by the theme (font tokens only name them). Header, navigation, footer and templates stay in the theme (block theme template parts). Content types MightyPress has no block for use core blocks inside sections and columns (see unsupported).',
+				do: 'List web fonts in the theme file fonts (MightyPress writes the @font-face rules; font tokens name the families). Turn on settings.globalStyles so the page, links, headings and core blocks use the tokens. Header, navigation, footer and templates stay in the theme (block theme template parts). Content types MightyPress has no block for use core blocks inside sections and columns (see unsupported).',
 				output: 'deliverables.themeChanges',
 			},
 			{
@@ -751,9 +1227,122 @@ function build() {
 		],
 
 		deliverables: {
+			themeFile: {
+				description:
+					"For a theme: mighty-press.json in the theme root (a child theme's wins). MightyPress reads it as the token layer between its base and each site's overrides (base < theme tokens < active preset < site overrides), so every site with the theme gets its look without an import. presets are the theme's style variants (a site picks one in Settings > MightyPress); settings are defaults a site can change; font src paths are relative to the theme folder. Filter: mighty_press_theme.",
+				schema: { $ref: '#/definitions/themeFile' },
+				example: {
+					tokens: {
+						color: {
+							primary: '#7a2e8f',
+							'primary-hover': '#5f2370',
+							'accent-soft':
+								'color-mix(in srgb, var(--mighty-press-color-accent) 16%, transparent)',
+						},
+						font: {
+							heading: "'Fraunces', Georgia, serif",
+							body: "'Inter', system-ui, sans-serif",
+						},
+						schemes: {
+							dark: {
+								color: {
+									background: '#0d0b14',
+									text: '#e9e6f2',
+									heading: '#ffffff',
+									primary: '#c08bff',
+								},
+							},
+							brand: {
+								label: 'Brand band',
+								'color-scheme': 'dark',
+								color: {
+									background: '#7a2e8f',
+									text: '#ffffff',
+									heading: '#ffffff',
+								},
+							},
+						},
+					},
+					presets: {
+						bright: {
+							label: 'Bright',
+							tokens: {
+								color: {
+									primary: '#e4572e',
+									accent: '#ffc914',
+								},
+							},
+						},
+					},
+					settings: { darkMode: 'system', globalStyles: true },
+					blockStyles: {
+						'mighty-press/column': {
+							card: {
+								label: 'Card',
+								attributes: {
+									colors: {
+										background: { token: 'color.surface' },
+									},
+									spacing: {
+										padding: {
+											desktop: {
+												top: { token: 'space.6' },
+												right: { token: 'space.6' },
+												bottom: { token: 'space.6' },
+												left: { token: 'space.6' },
+												linked: true,
+											},
+										},
+									},
+									border: {
+										radius: {
+											desktop: {
+												top: { token: 'radius.lg' },
+												right: { token: 'radius.lg' },
+												bottom: { token: 'radius.lg' },
+												left: { token: 'radius.lg' },
+											},
+										},
+									},
+									shadow: { token: 'shadow.sm' },
+								},
+							},
+						},
+						'mighty-press/button': {
+							ghost: {
+								label: 'Ghost button',
+								attributes: {
+									variant: 'outline',
+									colors: {
+										text: { token: 'color.white' },
+										border: {
+											token: 'color.white',
+											alpha: 50,
+										},
+									},
+								},
+							},
+						},
+					},
+					fonts: [
+						{
+							family: 'Fraunces',
+							src: 'assets/fonts/fraunces.woff2',
+							weight: '100 900',
+							style: 'normal',
+						},
+						{
+							family: 'Inter',
+							src: 'assets/fonts/inter.woff2',
+							weight: '100 900',
+							style: 'normal',
+						},
+					],
+				},
+			},
 			tokenOverrides: {
 				description:
-					'One JSON file with only the token keys that differ from base. Import it from Settings > MightyPress > Import a JSON export (replaces all current overrides), or paste the overrides object into the JSON editor on that page.',
+					'For one site (not a theme): one JSON file with only the token keys that differ from the layers below. Import it from Settings > MightyPress > Import a JSON export (replaces all current overrides), or paste the overrides object into the JSON editor on that page.',
 				format: {
 					plugin: 'mighty-press',
 					version: pkg.version,
@@ -831,6 +1420,8 @@ function build() {
 				'New keys are allowed in every category and appear in the editor pickers after the base keys.',
 				'Values may reference other tokens with var(--mighty-press-…) (gradients do).',
 				'A token can be removed only by overriding it; base keys always exist.',
+				'Layers, lowest first: plugin base, theme file tokens, active preset, site overrides.',
+				'schemes is reserved: it holds color schemes, not a token category (see definitions.tokenTree.properties.schemes and colorSchemes).',
 			],
 			fluidType: {
 				formula:
@@ -869,6 +1460,7 @@ function build() {
 					'A design value: {"token": "category.key"} (preferred; follows site changes) or {"custom": "CSS value"} (one-offs).',
 				examples: [
 					{ token: 'color.primary' },
+					{ token: 'color.accent', alpha: 16 },
 					{ custom: '#1a2b3c' },
 					{ custom: 'clamp(2rem, 5vw, 4rem)' },
 				],
@@ -876,6 +1468,7 @@ function build() {
 					'A token is written as var(--mighty-press-{path with dots as dashes}). The path is only shape-checked, so a typo produces an undefined variable.',
 					`A custom value is at most ${ CUSTOM_MAX } characters, without ; { } < > \\ /* url( or expression(; otherwise it is dropped.`,
 					'Numbers are accepted as custom values.',
+					'alpha (integer 0-99, colors only) derives a translucent color from the token: color-mix(in srgb, var(--mighty-press-color-accent) 16%, transparent). Any other alpha is ignored.',
 				],
 			},
 			responsive: {
@@ -918,6 +1511,170 @@ function build() {
 		},
 
 		blocks: blocks(),
+
+		bindings: {
+			description:
+				"Dynamic content through WordPress's Block Bindings API (WordPress 6.9+). A bound attribute is replaced by the source's value at render and in the editor canvas; the stored attribute is the fallback when the source returns nothing.",
+			bindable: BINDABLE,
+			sources: {
+				'mighty-press/site': {
+					args: '{ "key": "name" | "description" | "url" | "year" | key added with the mighty_press_site_fields filter }',
+				},
+				'mighty-press/post': {
+					args: `{ "field": ${ POST_FIELDS.map( ( f ) => `"${ f }"` ).join( ' | ' ) } }`,
+					note: 'The current post in a Query Loop, otherwise the post being viewed. date uses the site date format; image is the featured image URL.',
+				},
+				'core/post-data': {
+					args: '{ "field": "date" | "modified" | "link" }',
+				},
+				'core/post-meta': {
+					args: '{ "key": "meta_key" } (meta registered with show_in_rest)',
+				},
+				'core/term-data': {
+					args: '{ "field": "id" | "name" | "link" | … }',
+				},
+			},
+			example: {
+				blockName: 'mighty-press/heading',
+				attrs: {
+					uniqueId: 'a1b2c3d4',
+					content: 'Station name',
+					metadata: {
+						bindings: {
+							content: {
+								source: 'mighty-press/site',
+								args: { key: 'name' },
+							},
+						},
+					},
+				},
+			},
+		},
+		icons: {
+			description:
+				'Bundled icon set (from @wordpress/icons, GPL). Store the key; the block prints inline SVG sized 1em and colored with currentColor. Decorative unless the block gives it a label.',
+			keys: Object.keys( require( '../schema/icons.json' ) ),
+		},
+
+		extensionApi: {
+			description:
+				'For features a general design plugin should not hold (a site-specific schedule, feed or player): build them as an add-on plugin whose blocks use the MightyPress style maps, CSS generator, shared attributes, Inspector tabs and tokens. Standard section 3.5 is authoritative.',
+			version: API_VERSION,
+			stability:
+				'semver: within a major version nothing listed in standard 3.5 is removed or changes meaning; everything else is internal',
+			php: {
+				'mighty_press_register_block( $path, $args )':
+					'on init; registers block.json with a style map ($args["map"], default {dir}/style-map.json)',
+				'mighty_press_block_wrapper( $block, $attributes, $extra )':
+					'in render.php, on the outermost element',
+				'mighty_press_generate_css( $map, $attributes, $id, $custom_css )':
+					'instance CSS, byte-identical to the editor',
+				'mighty_press_style_map( $name ) / mighty_press_is_block( $name )':
+					'lookup',
+				'mighty_press_tokens()': 'resolved token document',
+				'mighty_press_icon( $key, $label )':
+					'inline SVG for a bundled icon',
+				'filter mighty_press_visibility_options':
+					'switches for visibility.conditions.option: key => { label, callback }',
+				'filter mighty_press_query_args( $args, $settings, $query )':
+					'add-on Query Loop filters read their own keys from query.mightyPress',
+			},
+			js: 'window.mightyPress.editor (script handle mighty-press-editor): useMightyBlockProps( null, props ) uses the registered map; InspectorTabs, panels, fields and token controls as listed in standard 3.5',
+			commonAttributes: COMMON_ATTRIBUTES,
+			rules: [
+				'own block namespace and CSS class prefix (mighty-press is reserved)',
+				'dynamic blocks; save() returns null or InnerBlocks.Content',
+				'style map "base" is the add-on class; component CSS at :root .{base} using --mighty-press-* tokens',
+				'a style map that offers spacing needs spacing.padding / spacing.margin rules',
+			],
+			example: 'examples/acme-notice in the MightyPress repository',
+		},
+
+		queryLoop: {
+			description:
+				"Lists of posts use core's Query Loop (core/query + core/post-template) with MightyPress blocks inside, bound to mighty-press/post. MightyPress adds filters in query.mightyPress; core keeps post type, taxonomy, author, sticky (featured), order, per page and pagination.",
+			settings: {
+				meta: '[ { "key": "public_meta_key", "compare": "= | != | > | >= | < | <= | LIKE | NOT LIKE | EXISTS | NOT EXISTS", "value": "…", "type": "CHAR | NUMERIC | DATE | DATETIME" } ] (up to 5, all must match; keys starting with _ are ignored)',
+				orderByMeta:
+					'{ "key": "meta_key", "type": "CHAR | NUMERIC | DATE | DATETIME" } (direction from query.order; posts without the field are kept)',
+				match: '"all" (default) or "any": how meta conditions combine',
+				featured:
+					'true: only posts whose Featured toggle (meta mighty_press_featured) is on; for posts, use core sticky instead',
+				after: 'published on or after: YYYY-MM-DD, today, tomorrow, yesterday, now, +N days|weeks|months|years, -N …',
+				before: 'published on or before (same formats)',
+			},
+			example: {
+				blockName: 'core/query',
+				attrs: {
+					query: {
+						perPage: 3,
+						postType: 'event',
+						order: 'asc',
+						orderBy: 'date',
+						inherit: false,
+						mightyPress: {
+							meta: [
+								{
+									key: 'event_date',
+									compare: '>=',
+									value: 'today',
+									type: 'DATE',
+								},
+							],
+							orderByMeta: { key: 'event_date', type: 'DATE' },
+						},
+					},
+				},
+				innerBlocks: [
+					{
+						blockName: 'core/post-template',
+						innerBlocks: [
+							{
+								blockName: 'mighty-press/heading',
+								attrs: {
+									uniqueId: 'e1v2n3t4',
+									content: 'Event title',
+									level: 3,
+									metadata: {
+										bindings: {
+											content: {
+												source: 'mighty-press/post',
+												args: { field: 'title' },
+											},
+										},
+									},
+								},
+							},
+						],
+					},
+				],
+			},
+		},
+		colorSchemes: {
+			description:
+				'Dark mode and colored bands. tokens.schemes.{key} is a partial color/gradient tree applied over the normal tokens. Every scheme re-declares all color and gradient variables, so gradients and derived (color-mix) colors follow too.',
+			darkMode: {
+				source: 'tokens.schemes.dark',
+				settings: {
+					system: "follow the visitor's system setting (default)",
+					light: 'light unless the visitor switches',
+					dark: 'dark unless the visitor switches',
+					off: 'always light; schemes.dark is still usable on sections',
+				},
+				mechanism:
+					'A tiny inline script in <head> sets <html data-mighty-press-scheme="light|dark"> before first paint from the visitor\'s saved choice (localStorage) or the setting; without JavaScript the system setting applies through a media query. Toggles call window.mightyPressScheme.set("dark" | "light" | null) or .toggle(); a mighty-press-scheme event fires on document.',
+				requires:
+					'settings.globalStyles (or theme CSS using the tokens) so the page background and text follow the tokens.',
+			},
+			blockAttribute:
+				'Section and Column have scheme: inverse | light | dark | another schemes key. Classes: has-scheme mighty-press-scheme-{key}. The block gets the scheme background and text color by default (instance colors still win); headings use color.heading and links color.primary inside it.',
+			classes: {
+				'.mighty-press-scheme-{key}': 'that scheme',
+				'.mighty-press-scheme-light': 'the normal (light) tokens',
+				'.mighty-press-scheme-inverse':
+					'dark on a light page, light on a dark page',
+			},
+		},
 
 		sectionBackground: {
 			layers: [
@@ -980,6 +1737,38 @@ function build() {
 		},
 
 		mappingHints: [
+			{
+				from: 'site-specific features with their own data or behavior (schedules, now playing, stream players, custom feeds)',
+				to: 'a companion add-on plugin built on the extension API (see extensionApi), not MightyPress settings',
+			},
+			{
+				from: 'WP_Query loops in templates (upcoming events, latest posts, featured posts, sorted by a custom field)',
+				to: 'core/query with query.mightyPress filters and MightyPress blocks bound to mighty-press/post (see queryLoop)',
+			},
+			{
+				from: 'template PHP that prints site or post data (bloginfo, the_title, the_permalink, get_post_meta, date("Y"))',
+				to: 'a Heading, Text or Button with metadata.bindings (see bindings)',
+			},
+			{
+				from: 'theme style variations / style picker (styles/*.json)',
+				to: 'presets in the theme file',
+			},
+			{
+				from: 'dark palette, prefers-color-scheme or a dark mode toggle',
+				to: 'tokens.schemes.dark + settings.darkMode; the toggle calls window.mightyPressScheme.toggle()',
+			},
+			{
+				from: 'dark or colored bands (.on-dark, inverse backgrounds, footers)',
+				to: 'section or column scheme: inverse, dark or a named scheme',
+			},
+			{
+				from: 'color-mix() tints, soft accents, translucent borders',
+				to: 'color tokens whose value is color-mix(in srgb, var(--mighty-press-color-x) N%, transparent)',
+			},
+			{
+				from: '@font-face rules or theme.json fontFace',
+				to: 'fonts in the theme file',
+			},
 			{
 				from: 'theme.json settings.color.palette',
 				to: 'tokens color.* by role (primary, secondary, accent, heading, text, background, surface, border…); extra brand colors as new keys',
@@ -1050,8 +1839,8 @@ function build() {
 				to: 'mighty-press/spacer (height in space tokens)',
 			},
 			{
-				from: 'is-style-* block styles',
-				to: 'attributes on the block, or a textStyles preset for recurring text looks',
+				from: 'is-style-* block styles (block-styles.php, register_block_style)',
+				to: 'blockStyles in the theme file + blockStyle on each block; a textStyles preset for recurring text looks',
 			},
 			{
 				from: 'background-attachment: fixed / parallax',
@@ -1180,6 +1969,7 @@ function build() {
 						additionalProperties: false,
 						properties: {
 							token: { $ref: '#/definitions/tokenRef' },
+							alpha: { type: 'integer', minimum: 0, maximum: 99 },
 						},
 					},
 					{
@@ -1226,76 +2016,182 @@ function build() {
 						'[;{}<>\\\\]|/\\*|[eE][xX][pP][rR][eE][sS][sS][iI][oO][nN]\\s*\\(',
 				},
 			},
-			tokenOverrides: {
+			tokenTree: {
 				type: 'object',
-				required: [ 'overrides' ],
+				additionalProperties: false,
 				properties: {
-					plugin: { const: 'mighty-press' },
-					version: { type: 'string' },
-					overrides: {
+					...Object.fromEntries(
+						Object.keys( categories )
+							.filter( ( c ) => c !== 'size' )
+							.map( ( c ) => [
+								c,
+								{
+									type: 'object',
+									propertyNames: {
+										$ref: '#/definitions/tokenKey',
+									},
+									additionalProperties: {
+										$ref: '#/definitions/tokenValue',
+									},
+								},
+							] )
+					),
+					size: {
 						type: 'object',
 						additionalProperties: false,
 						properties: {
-							...Object.fromEntries(
-								Object.keys( categories )
-									.filter( ( c ) => c !== 'size' )
-									.map( ( c ) => [
-										c,
-										{
-											type: 'object',
-											propertyNames: {
-												$ref: '#/definitions/tokenKey',
-											},
-											additionalProperties: {
-												$ref: '#/definitions/tokenValue',
-											},
-										},
-									] )
-							),
-							size: {
-								type: 'object',
-								additionalProperties: false,
-								properties: {
-									text: {
-										type: 'object',
-										propertyNames: {
-											$ref: '#/definitions/tokenKey',
-										},
-										additionalProperties: {
-											type: 'object',
-											required: [ 'min', 'max' ],
-											additionalProperties: false,
-											properties: {
-												min: {
-													type: 'number',
-													exclusiveMinimum: 0,
-												},
-												max: {
-													type: 'number',
-													exclusiveMinimum: 0,
-												},
-											},
-										},
-									},
-								},
-							},
-							textStyles: {
+							text: {
 								type: 'object',
 								propertyNames: {
 									$ref: '#/definitions/tokenKey',
 								},
 								additionalProperties: {
 									type: 'object',
+									required: [ 'min', 'max' ],
 									additionalProperties: false,
 									properties: {
-										label: { type: 'string' },
-										family: { type: 'string' },
-										size: { type: 'string' },
-										weight: { type: 'string' },
-										lineHeight: { type: 'string' },
-										letterSpacing: { type: 'string' },
-										transform: { type: 'string' },
+										min: {
+											type: 'number',
+											exclusiveMinimum: 0,
+										},
+										max: {
+											type: 'number',
+											exclusiveMinimum: 0,
+										},
 									},
+								},
+							},
+						},
+					},
+					schemes: {
+						type: 'object',
+						description:
+							'Color schemes: schemes.dark is the dark mode and the inverse scheme; other keys are named schemes for sections and columns. Each is a partial tree of color (and gradient) tokens.',
+						propertyNames: { $ref: '#/definitions/tokenKey' },
+						additionalProperties: {
+							type: 'object',
+							properties: {
+								label: { type: 'string' },
+								'color-scheme': { enum: [ 'light', 'dark' ] },
+							},
+							additionalProperties: {
+								type: 'object',
+								propertyNames: {
+									$ref: '#/definitions/tokenKey',
+								},
+								additionalProperties: {
+									$ref: '#/definitions/tokenValue',
+								},
+							},
+						},
+					},
+					textStyles: {
+						type: 'object',
+						propertyNames: {
+							$ref: '#/definitions/tokenKey',
+						},
+						additionalProperties: {
+							type: 'object',
+							additionalProperties: false,
+							properties: {
+								label: { type: 'string' },
+								family: { type: 'string' },
+								size: { type: 'string' },
+								weight: { type: 'string' },
+								lineHeight: { type: 'string' },
+								letterSpacing: { type: 'string' },
+								transform: { type: 'string' },
+							},
+						},
+					},
+				},
+			},
+			tokenOverrides: {
+				type: 'object',
+				required: [ 'overrides' ],
+				properties: {
+					plugin: { const: 'mighty-press' },
+					version: { type: 'string' },
+					overrides: { $ref: '#/definitions/tokenTree' },
+					preset: { type: 'string' },
+					presets: { $ref: '#/definitions/presets' },
+					settings: { $ref: '#/definitions/settings' },
+				},
+			},
+			presets: {
+				type: 'object',
+				propertyNames: { $ref: '#/definitions/tokenKey' },
+				additionalProperties: {
+					type: 'object',
+					required: [ 'tokens' ],
+					additionalProperties: false,
+					properties: {
+						label: { type: 'string' },
+						tokens: { $ref: '#/definitions/tokenTree' },
+					},
+				},
+			},
+			settings: {
+				type: 'object',
+				additionalProperties: false,
+				properties: {
+					darkMode: { enum: DARK_MODES },
+					globalStyles: { type: 'boolean' },
+					animations: { type: 'boolean' },
+				},
+			},
+			fontFace: {
+				type: 'object',
+				required: [ 'family', 'src' ],
+				additionalProperties: false,
+				properties: {
+					family: {
+						type: 'string',
+						pattern: '^[A-Za-z0-9][A-Za-z0-9 _-]{0,63}$',
+					},
+					src: {
+						type: 'string',
+						pattern: '\\.(woff2|woff|ttf|otf)$',
+					},
+					weight: {
+						type: 'string',
+						pattern: '^[1-9]00(?: [1-9]00)?$',
+					},
+					style: { enum: [ 'normal', 'italic' ] },
+					unicodeRange: {
+						type: 'string',
+						pattern:
+							'^U\\+[0-9A-Fa-f?]{1,6}(?:-[0-9A-Fa-f]{1,6})?(?:, ?U\\+[0-9A-Fa-f?]{1,6}(?:-[0-9A-Fa-f]{1,6})?)*$',
+					},
+				},
+			},
+			themeFile: {
+				type: 'object',
+				additionalProperties: false,
+				properties: {
+					$schema: { type: 'string' },
+					tokens: { $ref: '#/definitions/tokenTree' },
+					presets: { $ref: '#/definitions/presets' },
+					settings: { $ref: '#/definitions/settings' },
+					fonts: {
+						type: 'array',
+						items: { $ref: '#/definitions/fontFace' },
+					},
+					blockStyles: {
+						type: 'object',
+						description:
+							"Saved block styles: block name => style key => { label, attributes }. attributes use the block's attribute shapes, without identity, content or customCss.",
+						propertyNames: { pattern: '^mighty-press/[a-z0-9-]+$' },
+						additionalProperties: {
+							type: 'object',
+							propertyNames: { $ref: '#/definitions/tokenKey' },
+							additionalProperties: {
+								type: 'object',
+								required: [ 'attributes' ],
+								additionalProperties: false,
+								properties: {
+									label: { type: 'string' },
+									attributes: { type: 'object' },
 								},
 							},
 						},
@@ -1308,18 +2204,60 @@ function build() {
 
 const serialize = ( guide ) => JSON.stringify( guide, null, '\t' ) + '\n';
 
+/**
+ * Standalone JSON Schema files (draft-07) for editors and CI: the theme file
+ * and the settings export/import file. Built from the guide's definitions.
+ *
+ * @param {Object} guide Built guide.
+ * @return {Object<string, Object>} Relative path => schema.
+ */
+const SCHEMAS = {
+	'schema/theme.schema.json': {
+		root: 'themeFile',
+		title: 'MightyPress theme file (mighty-press.json)',
+	},
+	'schema/overrides.schema.json': {
+		root: 'tokenOverrides',
+		title: 'MightyPress settings export (token overrides)',
+	},
+};
+const schemas = ( guide ) =>
+	Object.fromEntries(
+		Object.entries( SCHEMAS ).map( ( [ file, { root, title } ] ) => [
+			file,
+			{
+				$schema: 'http://json-schema.org/draft-07/schema#',
+				title,
+				$comment: `Generated by scripts/design-guide.cjs from docs/design-guide.json definitions (API ${ API_VERSION }). Do not edit.`,
+				$ref: `#/definitions/${ root }`,
+				definitions: guide.definitions,
+			},
+		] )
+	);
+
 module.exports = {
 	build,
 	serialize,
+	schemas,
 	OUT,
 	FLUID,
 	CUSTOM_MAX,
 	TOKEN_VALUE_MAX,
 	MEDIA,
 	TEXTURES,
+	DARK_MODES,
+	BINDABLE,
+	POST_FIELDS,
+	API_VERSION,
+	COMMON_ATTRIBUTES,
 };
 
 if ( require.main === module ) {
-	fs.writeFileSync( OUT, serialize( build() ) );
+	const guide = build();
+	fs.writeFileSync( OUT, serialize( guide ) );
 	process.stdout.write( `Wrote ${ path.relative( ROOT, OUT ) }\n` );
+	for ( const [ file, schema ] of Object.entries( schemas( guide ) ) ) {
+		fs.writeFileSync( path.join( ROOT, file ), serialize( schema ) );
+		process.stdout.write( `Wrote ${ file }\n` );
+	}
 }

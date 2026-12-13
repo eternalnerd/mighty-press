@@ -1,0 +1,12 @@
+{
+	"$comment": "Section shape dividers (standard 6.16). viewBox 0 0 1200 120, filled area at the bottom; the top divider is turned over. Keys are public contract.",
+	"viewBox": "0 0 1200 120",
+	"shapes": {
+		"wave": "M0 60C200 0 400 0 600 60S1000 120 1200 60V120H0Z",
+		"waves": "M0 70C150 30 300 30 450 70S750 110 900 70 1050 30 1200 70V120H0Z",
+		"curve": "M0 120Q600-120 1200 120Z",
+		"slant": "M0 120L1200 0V120Z",
+		"triangle": "M0 120L600 0 1200 120Z",
+		"zigzag": "M0 120V90L50 60L100 90L150 60L200 90L250 60L300 90L350 60L400 90L450 60L500 90L550 60L600 90L650 60L700 90L750 60L800 90L850 60L900 90L950 60L1000 90L1050 60L1100 90L1150 60L1200 90V120Z"
+	}
+}

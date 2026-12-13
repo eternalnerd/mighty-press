@@ -20,54 +20,92 @@ const CUSTOM = '__custom';
 /**
  * Token palette first, then a custom color (standard 6.2).
  *
+ * With a token picked, an Opacity slider derives a translucent color from it
+ * (`{ token, alpha }`, compiled to color-mix(); standard 5.1).
+ *
  * @param {Object}   props
- * @param {Object}   props.value     { token } | { custom }.
+ * @param {Object}   props.value     { token, alpha? } | { custom }.
  * @param {Function} props.onChange  Change handler.
  * @param {Object}   props.inherited Value inherited from a larger device.
+ * @param {boolean}  props.alpha     Offer the Opacity slider (default true).
  */
-export function TokenColorPicker( { value, onChange, inherited } ) {
+export function TokenColorPicker( {
+	value,
+	onChange,
+	inherited,
+	alpha = true,
+} ) {
 	const options = tokenOptions( 'color' );
 	const current = value || inherited;
 	const custom = value?.custom;
+	const opacity = Number.isInteger( value?.alpha ) ? value.alpha : 100;
 	return (
-		<div className="mighty-press-color-picker">
-			{ options.map( ( option ) => (
-				<Button
-					key={ option.token }
-					className="mighty-press-swatch"
-					label={ option.key }
-					showTooltip
-					isPressed={ current?.token === option.token }
-					style={ { '--swatch': option.raw } }
-					onClick={ () => onChange( { token: option.token } ) }
-				/>
-			) ) }
-			<Dropdown
-				popoverProps={ { placement: 'left-start' } }
-				renderToggle={ ( { isOpen, onToggle } ) => (
+		<>
+			<div className="mighty-press-color-picker">
+				{ options.map( ( option ) => (
 					<Button
-						className="mighty-press-swatch mighty-press-swatch--custom"
-						label={ __( 'Custom color', 'mighty-press' ) }
+						key={ option.token }
+						className="mighty-press-swatch"
+						label={ option.key }
 						showTooltip
-						isPressed={ !! custom }
-						aria-expanded={ isOpen }
-						style={ custom ? { '--swatch': custom } : undefined }
-						onClick={ onToggle }
+						isPressed={ current?.token === option.token }
+						style={ { '--swatch': option.raw } }
+						onClick={ () => onChange( { token: option.token } ) }
 					/>
-				) }
-				renderContent={ () => (
-					<ColorPicker
-						color={
-							custom ||
-							( current?.token && tokenColor( current.token ) ) ||
-							'#000000'
-						}
-						enableAlpha
-						onChange={ ( hex ) => onChange( { custom: hex } ) }
-					/>
-				) }
-			/>
-		</div>
+				) ) }
+				<Dropdown
+					popoverProps={ { placement: 'left-start' } }
+					renderToggle={ ( { isOpen, onToggle } ) => (
+						<Button
+							className="mighty-press-swatch mighty-press-swatch--custom"
+							label={ __( 'Custom color', 'mighty-press' ) }
+							showTooltip
+							isPressed={ !! custom }
+							aria-expanded={ isOpen }
+							style={
+								custom ? { '--swatch': custom } : undefined
+							}
+							onClick={ onToggle }
+						/>
+					) }
+					renderContent={ () => (
+						<ColorPicker
+							color={
+								custom ||
+								( current?.token &&
+									tokenColor( current.token ) ) ||
+								'#000000'
+							}
+							enableAlpha
+							onChange={ ( hex ) => onChange( { custom: hex } ) }
+						/>
+					) }
+				/>
+			</div>
+			{ alpha && value?.token && (
+				<RangeControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					className="mighty-press-color-opacity"
+					label={ __( 'Opacity', 'mighty-press' ) }
+					value={ opacity }
+					min={ 0 }
+					max={ 100 }
+					renderTooltipContent={ ( n ) => `${ n }%` }
+					onChange={ ( next ) => {
+						const n = Math.round( Number( next ?? 100 ) );
+						onChange(
+							n >= 100
+								? { token: value.token }
+								: {
+										token: value.token,
+										alpha: Math.max( 0, n ),
+									}
+						);
+					} }
+				/>
+			) }
+		</>
 	);
 }
 

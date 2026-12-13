@@ -7,6 +7,10 @@ const {
 } = require( './helpers' );
 
 const toolbar = ( page ) => page.locator( '.mighty-press-text-toolbar' );
+const textColors = ( page ) =>
+	toolbar( page ).locator( '.mighty-press-text-toolbar__colors' ).first();
+const highlights = ( page ) =>
+	toolbar( page ).locator( '.mighty-press-text-toolbar__colors' ).nth( 1 );
 
 /**
  * Put the caret after `offset` characters of the block's text and select the
@@ -51,7 +55,9 @@ test.describe( 'text selection toolbar', () => {
 
 		await selectText( page, '.mighty-press-heading', 6, 6 );
 		await expect( toolbar( page ) ).toBeVisible();
-		await toolbar( page ).getByRole( 'button', { name: 'accent' } ).click();
+		await textColors( page )
+			.getByRole( 'button', { name: 'accent' } )
+			.click();
 		await toolbar( page )
 			.getByRole( 'button', { name: 'Underline' } )
 			.click();
@@ -70,7 +76,7 @@ test.describe( 'text selection toolbar', () => {
 
 		// The picked swatch shows as current.
 		await expect(
-			toolbar( page ).getByRole( 'button', { name: 'accent' } )
+			textColors( page ).getByRole( 'button', { name: 'accent' } )
 		).toHaveAttribute( 'aria-pressed', 'true' );
 
 		const link = await page.evaluate( async () => {
@@ -145,7 +151,7 @@ test.describe( 'text selection toolbar', () => {
 		} );
 		await selectText( page, '.mighty-press-text', 5, 4 );
 		await toolbar( page ).getByRole( 'button', { name: 'Bold' } ).click();
-		await toolbar( page )
+		await textColors( page )
 			.getByRole( 'button', { name: 'Custom color' } )
 			.click();
 		const hex = page
@@ -165,5 +171,55 @@ test.describe( 'text selection toolbar', () => {
 		await insertBlock( page, 'core/paragraph', { content: 'Core text' } );
 		await selectText( page, 'p.wp-block-paragraph', 0, 4 );
 		await expect( toolbar( page ) ).toHaveCount( 0 );
+	} );
+
+	test( 'highlight and link the selected words', async ( { page } ) => {
+		const id = await insertBlock( page, 'mighty-press/text', {
+			content: 'Listen live tonight',
+		} );
+		await selectText( page, '.mighty-press-text', 7, 4 );
+		await highlights( page )
+			.getByRole( 'button', { name: 'accent' } )
+			.click();
+		const url = toolbar( page ).getByRole( 'textbox', {
+			name: 'Link URL',
+		} );
+		await url.fill( 'https://example.com/live' );
+		await toolbar( page )
+			.getByRole( 'checkbox', { name: 'New tab' } )
+			.check();
+		await url.press( 'Enter' );
+		const content = ( await blockAttributes( page, id ) ).content;
+		expect( content ).toContain( '<mark' );
+		expect( content ).toContain( 'mighty-press-highlight' );
+		expect( content ).toContain(
+			'background-color: var(--mighty-press-color-accent);'
+		);
+		expect( content ).toContain( 'href="https://example.com/live"' );
+		expect( content ).toContain( 'target="_blank"' );
+
+		const link = await page.evaluate( async () => {
+			const { dispatch, select } = window.wp.data;
+			dispatch( 'core/editor' ).editPost( {
+				title: 'MightyPress e2e highlight and link',
+				status: 'publish',
+			} );
+			await dispatch( 'core/editor' ).savePost();
+			return select( 'core/editor' ).getPermalink();
+		} );
+		await page.goto( link );
+		const mark = page.locator(
+			'.mighty-press-text mark.mighty-press-highlight'
+		);
+		await expect( mark ).toHaveText( 'live' );
+		const anchor = page.locator(
+			'.mighty-press-text a[href="https://example.com/live"]'
+		);
+		await expect( anchor ).toHaveAttribute( 'rel', /noopener/ );
+		expect(
+			await mark.evaluate(
+				( el ) => window.getComputedStyle( el ).backgroundColor
+			)
+		).not.toBe( 'rgba(0, 0, 0, 0)' );
 	} );
 } );

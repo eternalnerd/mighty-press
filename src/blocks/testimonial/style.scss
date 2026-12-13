@@ -1,0 +1,92 @@
+// Testimonial (standard 6.14).
+:root .mighty-press-testimonial {
+	display: flex;
+	flex-direction: column;
+	gap: var(--mighty-press-space-4);
+	box-sizing: border-box;
+	margin-inline: 0;
+	padding: var(--mighty-press-space-8);
+	border-radius: var(--mighty-press-radius-lg);
+	background-color: var(--mighty-press-color-surface);
+}
+
+:root .mighty-press-testimonial__rating {
+	display: flex;
+	justify-content: var(--mighty-press-testimonial-justify, flex-start);
+	gap: 0.15em;
+	color: var(--mighty-press-color-accent);
+	font-size: 1.25em;
+}
+
+:root .mighty-press-testimonial__quote {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	font-size: var(--mighty-press-size-text-lg);
+	font-style: normal;
+
+	> p {
+		margin: 0;
+	}
+}
+
+:root .mighty-press-testimonial__author {
+	display: flex;
+	align-items: center;
+	justify-content: var(--mighty-press-testimonial-justify, flex-start);
+	gap: var(--mighty-press-space-3);
+}
+
+:root .mighty-press-testimonial__avatar {
+	width: 3rem;
+	height: 3rem;
+	border-radius: var(--mighty-press-radius-full);
+	object-fit: cover;
+}
+
+:root .mighty-press-testimonial__meta {
+	display: flex;
+	flex-direction: column;
+}
+
+:root .mighty-press-testimonial__name {
+	color: var(--mighty-press-color-heading);
+	font-style: normal;
+	font-weight: 700;
+}
+
+:root .mighty-press-testimonial__role {
+	color: var(--mighty-press-color-text-muted);
+	font-size: var(--mighty-press-size-text-sm);
+}
+
+// Side: photo and name in a column beside the quote on wide screens.
+@media (min-width: 768px) {
+
+	:root .mighty-press-testimonial:where(.is-layout-side) {
+		display: grid;
+		grid-template-columns: auto 1fr;
+		grid-template-areas: "author rating" "author quote";
+		column-gap: var(--mighty-press-space-8);
+
+		.mighty-press-testimonial__author {
+			flex-direction: column;
+			grid-area: author;
+			align-self: start;
+			text-align: center;
+		}
+
+		.mighty-press-testimonial__avatar {
+			width: 5rem;
+			height: 5rem;
+		}
+
+		.mighty-press-testimonial__rating {
+			grid-area: rating;
+		}
+
+		.mighty-press-testimonial__quote {
+			grid-area: quote;
+		}
+	}
+}

@@ -9,6 +9,31 @@
 	margin-block-start: var(--mighty-press-space-4);
 }
 
+// Highlighted words from the text toolbar (standard 6.6): the mark keeps
+// the text color; the background comes from its inline style.
+:root .mighty-press-highlight {
+	padding-inline: 0.15em;
+	border-radius: 0.2em;
+	color: inherit;
+	box-decoration-break: clone;
+}
+
+// Color schemes (standard 4.5). The token CSS re-declares the color variables
+// on `.mighty-press-scheme-*`; these rules make the block and its text use
+// them. (0,2,0), so instance colors (0,3,0) still win.
+:root .has-scheme {
+	background-color: var(--mighty-press-color-background);
+	color: var(--mighty-press-color-text);
+}
+
+:root .has-scheme :where(h1, h2, h3, h4, h5, h6) {
+	color: var(--mighty-press-color-heading);
+}
+
+:root .has-scheme :where(a:not(.mighty-press-button)) {
+	color: var(--mighty-press-color-primary);
+}
+
 // Visibility utilities (standard 7.3: the one place !important is allowed).
 @media (min-width: 1025px) {
 
@@ -28,5 +53,85 @@
 
 	.mighty-press-u-hide-mobile {
 		display: none !important;
+	}
+}
+
+// Bundled icons (standard 6.13): sized by font-size, colored by currentcolor.
+:root .mighty-press-icon {
+	display: inline-block;
+	flex-shrink: 0;
+	width: 1em;
+	height: 1em;
+	vertical-align: -0.125em;
+}
+
+// Motion (standard 6.16). Entrances animate opacity, translate and scale;
+// hover effects use transform, box-shadow and filter, so the two never fight.
+// Blocks only get these classes when the site allows animations.
+:root :is(.has-entrance, .has-hover-lift, .has-hover-grow, .has-hover-glow, .has-hover-dim) {
+	transition:
+		opacity 0.6s ease var(--mighty-press-entrance-delay, 0ms),
+		translate 0.6s ease var(--mighty-press-entrance-delay, 0ms),
+		scale 0.6s ease var(--mighty-press-entrance-delay, 0ms),
+		transform 0.2s ease,
+		box-shadow 0.2s ease,
+		filter 0.2s ease;
+}
+
+:root .has-entrance:where(.is-entered) {
+	--mighty-press-entrance-delay: 0ms;
+}
+
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+
+	:root .has-entrance:where(:not(.is-visible)) {
+		opacity: 0;
+	}
+
+	:root .has-entrance-fade-up:where(:not(.is-visible)) {
+		translate: 0 2rem;
+	}
+
+	:root .has-entrance-fade-down:where(:not(.is-visible)) {
+		translate: 0 -2rem;
+	}
+
+	:root .has-entrance-fade-left:where(:not(.is-visible)) {
+		translate: 2rem 0;
+	}
+
+	:root .has-entrance-fade-right:where(:not(.is-visible)) {
+		translate: -2rem 0;
+	}
+
+	:root .has-entrance-zoom:where(:not(.is-visible)) {
+		scale: 0.92;
+	}
+
+	:root .has-hover-lift:is(:hover, :focus-within) {
+		transform: translateY(-4px);
+	}
+
+	:root .has-hover-grow:is(:hover, :focus-within) {
+		transform: scale(1.03);
+	}
+}
+
+:root .has-hover-lift:is(:hover, :focus-within) {
+	box-shadow: var(--mighty-press-shadow-lg);
+}
+
+:root .has-hover-glow:is(:hover, :focus-within) {
+	box-shadow: 0 0 0 1px color-mix(in srgb, var(--mighty-press-color-primary) 40%, transparent), 0 0 24px color-mix(in srgb, var(--mighty-press-color-primary) 45%, transparent);
+}
+
+:root .has-hover-dim:is(:hover, :focus-within) {
+	filter: brightness(0.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:root :is(.has-entrance, .has-hover-lift, .has-hover-grow, .has-hover-glow, .has-hover-dim) {
+		transition: none;
 	}
 }

@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "acme/callout",
+	"version": "1.0.0",
+	"title": "Callout",
+	"category": "mighty-press",
+	"description": "A titled box with any blocks inside. Built with wp-scripts and JSX.",
+	"textdomain": "acme-notice",
+	"attributes": {
+		"title": {
+			"type": "string",
+			"default": ""
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

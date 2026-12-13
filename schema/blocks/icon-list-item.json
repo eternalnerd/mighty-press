@@ -1,0 +1,24 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-icon-list-item",
+	"rules": [
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "colors.icon",
+			"property": "--mighty-press-icon-list-color"
+		}
+	]
+}

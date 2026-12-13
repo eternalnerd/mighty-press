@@ -1,12 +1,18 @@
 /**
  * Selection toolbar for MightyPress text (standard 6.6): highlight some words
- * in a heading or text block to bold, italicize, underline, strike, color or
- * resize just those words. Colors and sizes come from the token scales or a
- * custom value.
+ * in a heading or text block to bold, italicize, underline, strike, color,
+ * highlight, resize or link just those words. Colors and sizes come from the
+ * token scales or a custom value.
  */
 import { __ } from '@wordpress/i18n';
 import { useBlockEditContext } from '@wordpress/block-editor';
-import { Button, Popover } from '@wordpress/components';
+import { useEffect, useState } from '@wordpress/element';
+import {
+	Button,
+	CheckboxControl,
+	Popover,
+	TextControl,
+} from '@wordpress/components';
 import { select } from '@wordpress/data';
 import {
 	applyFormat,
@@ -21,14 +27,19 @@ import {
 	formatItalic,
 	formatStrikethrough,
 	formatUnderline,
+	link as linkIcon,
+	linkOff,
 } from '@wordpress/icons';
 import {
 	TokenColorPicker,
 	TokenSizeControl,
 } from '../components/token-controls';
+import { isMightyBlock } from '../utils/blocks';
 
 export const COLOR_FORMAT = 'mighty-press/color';
 export const SIZE_FORMAT = 'mighty-press/size';
+export const HIGHLIGHT_FORMAT = 'mighty-press/highlight';
+const LINK_FORMAT = 'core/link';
 const UNDERLINE_FORMAT = 'core/underline';
 const UNDERLINE_STYLE = 'text-decoration: underline;';
 
@@ -46,6 +57,14 @@ const sizeSettings = {
 	tagName: 'span',
 	className: 'mighty-press-size',
 	attributes: { style: 'style', size: 'data-size' },
+};
+
+const highlightSettings = {
+	name: HIGHLIGHT_FORMAT,
+	title: __( 'Highlight', 'mighty-press' ),
+	tagName: 'mark',
+	className: 'mighty-press-highlight',
+	attributes: { style: 'style', color: 'data-color' },
 };
 
 const TOGGLES = [
@@ -82,7 +101,9 @@ function colorValue( attributes ) {
 	if ( attributes?.color ) {
 		return { token: `color.${ attributes.color }` };
 	}
-	const custom = attributes?.style?.match( /color:\s*([^;]+)/ )?.[ 1 ];
+	const custom = attributes?.style?.match(
+		/(?:^|;\s*)(?:background-)?color:\s*([^;]+)/
+	)?.[ 1 ];
 	return custom ? { custom: custom.trim() } : undefined;
 }
 
@@ -90,18 +111,19 @@ function colorValue( attributes ) {
  * Format attributes for a picked color. Tokens are stored as variables so
  * the text follows later palette changes.
  *
- * @param {Object} next { token } | { custom }.
+ * @param {Object} next     { token } | { custom }.
+ * @param {string} property CSS property: color or background-color.
  * @return {Object} Format attributes.
  */
-function colorAttributes( next ) {
+function colorAttributes( next, property = 'color' ) {
 	if ( next?.token ) {
 		const key = next.token.replace( /^color\./, '' );
 		return {
-			style: `color: var(--mighty-press-color-${ key });`,
+			style: `${ property }: var(--mighty-press-color-${ key });`,
 			color: key,
 		};
 	}
-	return { style: `color: ${ next.custom };` };
+	return { style: `${ property }: ${ next.custom };` };
 }
 
 /**
@@ -135,6 +157,84 @@ function sizeAttributes( next ) {
 	return { style: `font-size: ${ next.custom };` };
 }
 
+/**
+ * URL field for the selected words: applies or removes core/link.
+ *
+ * @param {Object}   props
+ * @param {Object}   props.value    Rich text value.
+ * @param {Function} props.onChange Rich text change handler.
+ */
+function LinkRow( { value, onChange } ) {
+	const active = getActiveFormat( value, LINK_FORMAT )?.attributes;
+	const [ url, setUrl ] = useState( active?.url || '' );
+	const [ newTab, setNewTab ] = useState( active?.target === '_blank' );
+	useEffect( () => {
+		setUrl( active?.url || '' );
+		setNewTab( active?.target === '_blank' );
+	}, [ active?.url, active?.target ] );
+	const apply = () => {
+		const href = url.trim();
+		if ( ! href ) {
+			onChange( removeFormat( value, LINK_FORMAT ) );
+			return;
+		}
+		onChange(
+			applyFormat( value, {
+				type: LINK_FORMAT,
+				attributes: {
+					url: href,
+					type: 'URL',
+					...( newTab
+						? { target: '_blank', rel: 'noreferrer noopener' }
+						: {} ),
+				},
+			} )
+		);
+	};
+	return (
+		<div className="mighty-press-text-toolbar__link">
+			<TextControl
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+				hideLabelFromVision
+				label={ __( 'Link URL', 'mighty-press' ) }
+				placeholder={ __(
+					'Paste a link and press Enter',
+					'mighty-press'
+				) }
+				type="url"
+				value={ url }
+				onChange={ setUrl }
+				onKeyDown={ ( event ) => {
+					if ( event.key === 'Enter' ) {
+						event.preventDefault();
+						apply();
+					}
+				} }
+			/>
+			<Button
+				size="compact"
+				icon={ linkIcon }
+				label={ __( 'Apply link', 'mighty-press' ) }
+				onClick={ apply }
+			/>
+			<Button
+				size="compact"
+				icon={ linkOff }
+				label={ __( 'Remove link', 'mighty-press' ) }
+				disabled={ ! active }
+				onClick={ () => onChange( removeFormat( value, LINK_FORMAT ) ) }
+			/>
+			<CheckboxControl
+				__nextHasNoMarginBottom
+				label={ __( 'New tab', 'mighty-press' ) }
+				checked={ newTab }
+				onChange={ setNewTab }
+			/>
+		</div>
+	);
+}
+
 function SelectionToolbar( { value, onChange, contentRef, activeAttributes } ) {
 	const { name } = useBlockEditContext();
 	const anchor = useAnchor( {
@@ -142,13 +242,16 @@ function SelectionToolbar( { value, onChange, contentRef, activeAttributes } ) {
 		settings: colorSettings,
 	} );
 	const hasSelection = value.start !== undefined && value.start !== value.end;
-	if ( ! hasSelection || ! name?.startsWith( 'mighty-press/' ) ) {
+	if ( ! hasSelection || ! isMightyBlock( name ) ) {
 		return null;
 	}
 	const available = TOGGLES.filter(
 		( item ) => !! select( 'core/rich-text' ).getFormatType( item.type )
 	);
 	const current = colorValue( activeAttributes );
+	const currentHighlight = colorValue(
+		getActiveFormat( value, HIGHLIGHT_FORMAT )?.attributes
+	);
 	const currentSize = sizeValue(
 		getActiveFormat( value, SIZE_FORMAT )?.attributes
 	);
@@ -209,6 +312,7 @@ function SelectionToolbar( { value, onChange, contentRef, activeAttributes } ) {
 							onChange(
 								[
 									COLOR_FORMAT,
+									HIGHLIGHT_FORMAT,
 									SIZE_FORMAT,
 									...TOGGLES.map( ( t ) => t.type ),
 								]
@@ -233,6 +337,7 @@ function SelectionToolbar( { value, onChange, contentRef, activeAttributes } ) {
 				</div>
 				<div className="mighty-press-text-toolbar__colors">
 					<TokenColorPicker
+						alpha={ false }
 						value={ current }
 						onChange={ ( next ) =>
 							onChange(
@@ -254,6 +359,36 @@ function SelectionToolbar( { value, onChange, contentRef, activeAttributes } ) {
 						{ __( 'Default color', 'mighty-press' ) }
 					</Button>
 				</div>
+				<div className="mighty-press-text-toolbar__colors">
+					<span className="mighty-press-text-toolbar__label">
+						{ __( 'Highlight', 'mighty-press' ) }
+					</span>
+					<TokenColorPicker
+						value={ currentHighlight }
+						onChange={ ( next ) =>
+							onChange(
+								applyFormat( value, {
+									type: HIGHLIGHT_FORMAT,
+									attributes: colorAttributes(
+										next,
+										'background-color'
+									),
+								} )
+							)
+						}
+					/>
+					<Button
+						size="small"
+						variant="tertiary"
+						disabled={ ! currentHighlight }
+						onClick={ () =>
+							onChange( removeFormat( value, HIGHLIGHT_FORMAT ) )
+						}
+					>
+						{ __( 'No highlight', 'mighty-press' ) }
+					</Button>
+				</div>
+				<LinkRow value={ value } onChange={ onChange } />
 				<div className="mighty-press-text-toolbar__sizes">
 					<TokenSizeControl
 						category="size.text"
@@ -275,6 +410,11 @@ function SelectionToolbar( { value, onChange, contentRef, activeAttributes } ) {
 }
 
 registerFormatType( SIZE_FORMAT, { ...sizeSettings, edit: () => null } );
+
+registerFormatType( HIGHLIGHT_FORMAT, {
+	...highlightSettings,
+	edit: () => null,
+} );
 
 registerFormatType( COLOR_FORMAT, {
 	...colorSettings,

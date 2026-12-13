@@ -1,0 +1,83 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/progress",
+	"version": "0.1.0",
+	"title": "Progress",
+	"category": "mighty-press",
+	"description": "A bar or goal meter: value out of a maximum, with a label.",
+	"textdomain": "mighty-press",
+	"keywords": [ "goal", "meter", "bar", "fundraising" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"value": {
+			"type": "number",
+			"default": 50
+		},
+		"max": {
+			"type": "number",
+			"default": 100
+		},
+		"format": {
+			"type": "string",
+			"default": "percent"
+		},
+		"prefix": {
+			"type": "string",
+			"default": ""
+		},
+		"suffix": {
+			"type": "string",
+			"default": ""
+		},
+		"height": {
+			"type": "number"
+		},
+		"animate": {
+			"type": "boolean",
+			"default": true
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

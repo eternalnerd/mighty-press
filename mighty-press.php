@@ -9,6 +9,7 @@
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       mighty-press
+ * Update URI:        https://github.com/eternalnerd/mighty-press
  *
  * @package MightyPress
  */
@@ -31,5 +32,7 @@ spl_autoload_register(
 		}
 	}
 );
+
+require MIGHTY_PRESS_DIR . 'includes/api.php';
 
 add_action( 'plugins_loaded', array( MightyPress\Plugin::class, 'boot' ) );

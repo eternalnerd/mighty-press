@@ -1,0 +1,67 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/live-indicator",
+	"version": "0.1.0",
+	"title": "Live Indicator",
+	"category": "mighty-press",
+	"description": "A pulsing dot or equalizer bars with a label such as LIVE or On air.",
+	"textdomain": "mighty-press",
+	"keywords": [ "on air", "pulse", "equalizer", "badge" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"label": {
+			"type": "string",
+			"default": "Live"
+		},
+		"indicator": {
+			"type": "string",
+			"default": "dot"
+		},
+		"animate": {
+			"type": "boolean",
+			"default": true
+		},
+		"size": {
+			"type": "number"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

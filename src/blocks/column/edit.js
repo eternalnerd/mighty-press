@@ -15,6 +15,8 @@ import {
 	ColorsPanel,
 	BorderPanel,
 	AdvancedTab,
+	BackgroundPanel,
+	backgroundClasses,
 } from '@mighty-press/editor';
 
 export default function Edit( props ) {
@@ -24,7 +26,9 @@ export default function Edit( props ) {
 		( select ) => select( blockEditorStore ).getBlockCount( clientId ) > 0,
 		[ clientId ]
 	);
-	const blockProps = useMightyBlockProps( map, props );
+	const blockProps = useMightyBlockProps( map, props, {
+		className: backgroundClasses( attributes ),
+	} );
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		templateLock: false,
 		renderAppender: hasChildren
@@ -60,20 +64,15 @@ export default function Edit( props ) {
 				}
 				style={
 					<>
+						<BackgroundPanel { ...props } />
 						<ColorsPanel
 							{ ...props }
+							scheme
 							initialOpen
 							fields={ [
 								{
 									key: 'text',
 									label: __( 'Text color', 'mighty-press' ),
-								},
-								{
-									key: 'background',
-									label: __(
-										'Background color',
-										'mighty-press'
-									),
 								},
 							] }
 						/>

@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/tabs",
+	"version": "0.1.0",
+	"title": "Tabs",
+	"category": "mighty-press",
+	"description": "Content in tabs; one panel shows at a time.",
+	"textdomain": "mighty-press",
+	"keywords": [ "tabbed", "panels" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"orientation": {
+			"type": "object"
+		},
+		"justify": {
+			"type": "string"
+		},
+		"gap": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"shadow": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

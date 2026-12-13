@@ -1,0 +1,16 @@
+/* Component CSS (0,2,0), tokens only (standard 7.1). */
+:root .acme-callout {
+	padding: var(--mighty-press-space-6);
+	border: 0 solid var(--mighty-press-color-border);
+	border-radius: var(--mighty-press-radius-md);
+	background: var(--mighty-press-color-surface);
+}
+
+:root .acme-callout__title {
+	margin: 0 0 var(--mighty-press-space-3);
+	font-weight: 700;
+}
+
+:root .acme-callout__body > :last-child {
+	margin-bottom: 0;
+}

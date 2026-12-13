@@ -1,6 +1,20 @@
+@use "../../styles/background" as *;
+
 :root .mighty-press-column {
+	position: relative;
 	display: flex;
 	flex-direction: column;
 	box-sizing: border-box;
 	min-width: 0;
+}
+
+// Background layers (standard 6.7), as on Section. Content sits above the
+// overlay and texture.
+:root .mighty-press-column {
+	@include background-layers("column");
+}
+
+:root .mighty-press-column:where(.has-overlay, .has-texture) > * {
+	position: relative;
+	z-index: 1;
 }

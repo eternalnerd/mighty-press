@@ -7,9 +7,7 @@
 	"category": "mighty-press",
 	"description": "A column inside a Row.",
 	"textdomain": "mighty-press",
-	"parent": [
-		"mighty-press/row"
-	],
+	"parent": [ "mighty-press/row" ],
 	"attributes": {
 		"uniqueId": {
 			"type": "string"
@@ -20,7 +18,16 @@
 		"customCss": {
 			"type": "string"
 		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
 		"visibility": {
+			"type": "object"
+		},
+		"motion": {
 			"type": "object"
 		},
 		"spacing": {
@@ -29,7 +36,13 @@
 		"verticalAlign": {
 			"type": "string"
 		},
+		"scheme": {
+			"type": "string"
+		},
 		"colors": {
+			"type": "object"
+		},
+		"background": {
 			"type": "object"
 		},
 		"border": {

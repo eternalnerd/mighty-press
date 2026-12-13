@@ -1,0 +1,161 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-tabs",
+	"rules": [
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "orientation",
+			"type": "raw",
+			"values": {
+				"horizontal": "column",
+				"vertical": "row"
+			},
+			"property": "flex-direction"
+		},
+		{
+			"attr": "orientation",
+			"type": "raw",
+			"values": {
+				"horizontal": "row",
+				"vertical": "column"
+			},
+			"property": "--mighty-press-tabs-list-direction"
+		},
+		{
+			"attr": "orientation",
+			"type": "raw",
+			"values": {
+				"horizontal": "1px",
+				"vertical": "0"
+			},
+			"property": "--mighty-press-tabs-list-bottom"
+		},
+		{
+			"attr": "orientation",
+			"type": "raw",
+			"values": {
+				"horizontal": "0",
+				"vertical": "1px"
+			},
+			"property": "--mighty-press-tabs-list-end"
+		},
+		{
+			"attr": "justify",
+			"type": "raw",
+			"values": {
+				"left": "flex-start",
+				"center": "center",
+				"right": "flex-end",
+				"stretch": "stretch"
+			},
+			"property": "--mighty-press-tabs-justify"
+		},
+		{
+			"attr": "gap",
+			"property": "gap"
+		},
+		{
+			"attr": "colors.tab",
+			"property": "--mighty-press-tabs-color"
+		},
+		{
+			"attr": "colors.tabActive",
+			"property": "--mighty-press-tabs-active"
+		},
+		{
+			"attr": "colors.indicator",
+			"property": "--mighty-press-tabs-indicator"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "shadow",
+			"property": "box-shadow",
+			"selector": " .mighty-press-tab"
+		},
+		{
+			"attr": "typography.family",
+			"property": "font-family",
+			"selector": " .mighty-press-tabs__tab"
+		},
+		{
+			"attr": "typography.size",
+			"property": "font-size",
+			"selector": " .mighty-press-tabs__tab"
+		},
+		{
+			"attr": "typography.weight",
+			"property": "font-weight",
+			"selector": " .mighty-press-tabs__tab"
+		},
+		{
+			"attr": "typography.lineHeight",
+			"property": "line-height",
+			"selector": " .mighty-press-tabs__tab"
+		},
+		{
+			"attr": "typography.letterSpacing",
+			"property": "letter-spacing",
+			"selector": " .mighty-press-tabs__tab"
+		},
+		{
+			"attr": "typography.transform",
+			"type": "raw",
+			"enum": [
+				"none",
+				"uppercase",
+				"lowercase",
+				"capitalize"
+			],
+			"property": "text-transform",
+			"selector": " .mighty-press-tabs__tab"
+		}
+	]
+}

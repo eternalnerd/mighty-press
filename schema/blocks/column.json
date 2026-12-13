@@ -21,6 +21,85 @@
 			"property": "background-color"
 		},
 		{
+			"attr": "background.gradient",
+			"property": "--mighty-press-column-gradient"
+		},
+		{
+			"attr": "background.image",
+			"type": "image",
+			"property": "--mighty-press-column-image"
+		},
+		{
+			"attr": "background.position",
+			"type": "raw",
+			"enum": [
+				"center center",
+				"top center",
+				"bottom center",
+				"center left",
+				"center right"
+			],
+			"property": "--mighty-press-column-image-position"
+		},
+		{
+			"attr": "background.size",
+			"type": "raw",
+			"enum": [
+				"cover",
+				"contain",
+				"auto"
+			],
+			"property": "--mighty-press-column-image-size"
+		},
+		{
+			"attr": "background.repeat",
+			"type": "raw",
+			"enum": [
+				"no-repeat",
+				"repeat",
+				"repeat-x",
+				"repeat-y"
+			],
+			"property": "--mighty-press-column-image-repeat"
+		},
+		{
+			"attr": "background.overlayColor",
+			"property": "background-color",
+			"selector": "::before"
+		},
+		{
+			"attr": "background.overlayOpacity",
+			"type": "raw",
+			"min": 0,
+			"max": 1,
+			"property": "opacity",
+			"selector": "::before"
+		},
+		{
+			"attr": "background.textureColor",
+			"property": "--mighty-press-column-texture-color"
+		},
+		{
+			"attr": "background.textureOpacity",
+			"type": "raw",
+			"min": 0,
+			"max": 1,
+			"property": "--mighty-press-column-texture-opacity"
+		},
+		{
+			"attr": "background.textureScale",
+			"type": "raw",
+			"min": 4,
+			"max": 400,
+			"unit": "px",
+			"property": "--mighty-press-column-texture-size"
+		},
+		{
+			"attr": "background.textureImage",
+			"type": "image",
+			"property": "--mighty-press-column-texture-image"
+		},
+		{
 			"attr": "verticalAlign",
 			"type": "raw",
 			"values": {

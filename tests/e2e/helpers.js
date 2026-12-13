@@ -93,7 +93,27 @@ async function openBlockSidebar( page ) {
 	).toBeVisible();
 }
 
+/**
+ * Publish the post being edited and return its permalink.
+ *
+ * @param {import('@playwright/test').Page} page  Page.
+ * @param {string}                          title Post title.
+ * @return {Promise<string>} Permalink.
+ */
+async function publish( page, title ) {
+	return page.evaluate( async ( postTitle ) => {
+		const { dispatch, select } = window.wp.data;
+		dispatch( 'core/editor' ).editPost( {
+			title: postTitle,
+			status: 'publish',
+		} );
+		await dispatch( 'core/editor' ).savePost();
+		return select( 'core/editor' ).getPermalink();
+	}, title );
+}
+
 module.exports = {
+	publish,
 	newPost,
 	editorFrame,
 	insertBlock,

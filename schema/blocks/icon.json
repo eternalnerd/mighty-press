@@ -1,0 +1,84 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-icon-block",
+	"rules": [
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "justify",
+			"type": "raw",
+			"values": {
+				"left": "flex-start",
+				"center": "center",
+				"right": "flex-end"
+			},
+			"property": "justify-content"
+		},
+		{
+			"attr": "size",
+			"type": "raw",
+			"min": 8,
+			"max": 320,
+			"unit": "px",
+			"property": "font-size",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "colors.icon",
+			"property": "color",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "colors.background",
+			"property": "background-color",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "colors.iconHover",
+			"property": "--mighty-press-icon-hover"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius",
+			"selector": " .mighty-press-icon-block__inner"
+		},
+		{
+			"attr": "shadow",
+			"property": "box-shadow",
+			"selector": " .mighty-press-icon-block__inner"
+		}
+	]
+}

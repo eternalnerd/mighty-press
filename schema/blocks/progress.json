@@ -1,0 +1,97 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-progress",
+	"rules": [
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "height",
+			"type": "raw",
+			"min": 2,
+			"max": 64,
+			"unit": "px",
+			"property": "--mighty-press-progress-height"
+		},
+		{
+			"attr": "colors.bar",
+			"property": "--mighty-press-progress-bar"
+		},
+		{
+			"attr": "colors.track",
+			"property": "--mighty-press-progress-track"
+		},
+		{
+			"attr": "colors.text",
+			"property": "color"
+		},
+		{
+			"attr": "border.radius",
+			"type": "corners",
+			"property": "border-{side}-radius",
+			"selector": " .mighty-press-progress__track"
+		},
+		{
+			"attr": "typography.family",
+			"property": "font-family",
+			"selector": " .mighty-press-progress__header"
+		},
+		{
+			"attr": "typography.size",
+			"property": "font-size",
+			"selector": " .mighty-press-progress__header"
+		},
+		{
+			"attr": "typography.weight",
+			"property": "font-weight",
+			"selector": " .mighty-press-progress__header"
+		},
+		{
+			"attr": "typography.lineHeight",
+			"property": "line-height",
+			"selector": " .mighty-press-progress__header"
+		},
+		{
+			"attr": "typography.letterSpacing",
+			"property": "letter-spacing",
+			"selector": " .mighty-press-progress__header"
+		},
+		{
+			"attr": "typography.transform",
+			"type": "raw",
+			"enum": [
+				"none",
+				"uppercase",
+				"lowercase",
+				"capitalize"
+			],
+			"property": "text-transform",
+			"selector": " .mighty-press-progress__header"
+		},
+		{
+			"attr": "border.width",
+			"property": "border-width",
+			"selector": " .mighty-press-progress__track"
+		},
+		{
+			"attr": "border.style",
+			"type": "raw",
+			"enum": [
+				"none",
+				"solid",
+				"dashed",
+				"dotted",
+				"double"
+			],
+			"property": "border-style",
+			"selector": " .mighty-press-progress__track"
+		},
+		{
+			"attr": "border.color",
+			"property": "border-color",
+			"selector": " .mighty-press-progress__track"
+		}
+	]
+}

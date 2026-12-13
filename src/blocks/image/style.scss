@@ -1,0 +1,36 @@
+// Advanced Image (standard 6.14). Instance CSS sets aspect ratio, fit,
+// border and shadow on the <img>; the glow is a drop-shadow filter that
+// follows the image's shape, transparent PNGs included.
+:root .mighty-press-image {
+	box-sizing: border-box;
+	max-width: 100%;
+	margin-inline: 0;
+	margin-block: 0;
+
+	&:where(.aligncenter) {
+		margin-inline: auto;
+	}
+
+	&:where(.has-glow) .mighty-press-image__img {
+		filter: drop-shadow(0 0 var(--mighty-press-image-glow-size, 24px) var(--mighty-press-image-glow, var(--mighty-press-color-primary)));
+	}
+}
+
+:root .mighty-press-image__img {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	height: auto;
+	object-fit: cover;
+}
+
+:root .mighty-press-image__link {
+	display: block;
+}
+
+:root .mighty-press-image__caption {
+	margin-block-start: var(--mighty-press-space-2);
+	color: var(--mighty-press-color-text-muted);
+	font-size: var(--mighty-press-size-text-sm);
+	text-align: center;
+}

@@ -1,0 +1,73 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/slider",
+	"version": "0.1.0",
+	"title": "Slider",
+	"category": "mighty-press",
+	"description": "Slides that scroll sideways, with arrows, dots and optional autoplay.",
+	"textdomain": "mighty-press",
+	"keywords": [ "carousel", "slideshow", "gallery" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"label": {
+			"type": "string",
+			"default": ""
+		},
+		"perView": {
+			"type": "object"
+		},
+		"gap": {
+			"type": "object"
+		},
+		"arrows": {
+			"type": "boolean",
+			"default": true
+		},
+		"dots": {
+			"type": "boolean",
+			"default": true
+		},
+		"autoplay": {
+			"type": "number",
+			"default": 0
+		},
+		"loop": {
+			"type": "boolean",
+			"default": true
+		},
+		"colors": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php",
+	"viewScript": "file:./view.js"
+}

@@ -1,0 +1,36 @@
+// Icon block (standard 6.13): the wrapper aligns, the inner element holds
+// size, color, shape and border.
+:root .mighty-press-icon-block {
+	display: flex;
+	box-sizing: border-box;
+	line-height: 1;
+}
+
+:root .mighty-press-icon-block__inner {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	box-sizing: content-box;
+	color: var(--mighty-press-color-primary);
+	font-size: 48px;
+	text-decoration: none;
+	transition: color 0.15s ease;
+
+	&:where(a):hover,
+	&:where(a):focus-visible {
+		color: var(--mighty-press-icon-hover, var(--mighty-press-color-primary-hover));
+	}
+}
+
+:root .mighty-press-icon-block:where(:not(.is-shape-none)) .mighty-press-icon-block__inner {
+	padding: 0.5em;
+	background-color: var(--mighty-press-color-surface);
+}
+
+:root .mighty-press-icon-block:where(.is-shape-circle) .mighty-press-icon-block__inner {
+	border-radius: var(--mighty-press-radius-full);
+}
+
+:root .mighty-press-icon-block:where(.is-shape-rounded) .mighty-press-icon-block__inner {
+	border-radius: var(--mighty-press-radius-md);
+}

@@ -1,0 +1,65 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/icon-list",
+	"version": "0.1.0",
+	"title": "Icon List",
+	"category": "mighty-press",
+	"description": "A list with an icon before each item (checks, arrows, stars).",
+	"textdomain": "mighty-press",
+	"keywords": [ "list", "features", "checklist" ],
+	"providesContext": {
+		"mighty-press/icon": "icon"
+	},
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"icon": {
+			"type": "string",
+			"default": "check"
+		},
+		"layout": {
+			"type": "object"
+		},
+		"gap": {
+			"type": "object"
+		},
+		"iconSize": {
+			"type": "string"
+		},
+		"typography": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

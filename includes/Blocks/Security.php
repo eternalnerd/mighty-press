@@ -29,7 +29,7 @@ final class Security {
 			return $data;
 		}
 		$content = wp_unslash( $data['post_content'] ?? '' );
-		if ( ! str_contains( $content, 'customCss' ) || ! str_contains( $content, 'mighty-press/' ) ) {
+		if ( ! str_contains( $content, 'customCss' ) ) {
 			return $data;
 		}
 		$data['post_content'] = wp_slash( serialize_blocks( self::strip( parse_blocks( $content ) ) ) );
@@ -37,13 +37,14 @@ final class Security {
 	}
 
 	/**
-	 * Recursively remove customCss from MightyPress blocks.
+	 * Recursively remove customCss from MightyPress blocks, add-on blocks included.
 	 *
 	 * @param array $blocks Parsed blocks.
 	 */
 	private static function strip( array $blocks ): array {
 		foreach ( $blocks as &$block ) {
-			if ( str_starts_with( (string) $block['blockName'], 'mighty-press/' ) ) {
+			$name = (string) $block['blockName'];
+			if ( str_starts_with( $name, 'mighty-press/' ) || Registry::has( $name ) ) {
 				unset( $block['attrs']['customCss'] );
 			}
 			if ( ! empty( $block['innerBlocks'] ) ) {

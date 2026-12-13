@@ -7,7 +7,69 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+### Added
+- Text toolbar: **highlight** selected words with a token or custom background color, and **link** them (with an option to open in a new tab). (2026-12-11)
+- Settings → MightyPress: a **Dark colors** grid (no JSON needed for dark mode) and a live **contrast check** that shows WCAG ratios for text, headings, links and buttons, light and dark, as you type. (2026-12-11)
+- Fonts: add a **Google font by name** (weights, italics, character sets). The files are downloaded once and served from your site, so visitors never connect to Google. (2026-12-11)
+- Editor: **Preview dark colors** in the Options menu shows the dark scheme while you edit. (2026-12-11)
+- Block transforms: switch core Heading, Paragraph and Buttons to MightyPress Heading, Text and Buttons and back, keeping text, links, level and alignment. (2026-12-11)
+- Quick settings pop-up: drag it by its header, move it to the **left** of blocks (remembered), and on full-width sections it sits beside the content instead of over the edge. (2026-12-11)
+- Layout guides: hovering a section, row or column shades its padding and gaps and shows its name and size. (2026-12-11)
+- Query Loop: **Filter by a term field**: only posts in categories, tags or other terms whose custom field matches. (2026-12-11)
+- Updates: sites update MightyPress from GitHub releases on the Plugins screen (private repositories need `MIGHTY_PRESS_GITHUB_TOKEN` in `wp-config.php`). (2026-12-11)
+- Developers: `schema/theme.schema.json` and `schema/overrides.schema.json` for editor validation of theme files and exports; `scripts/webpack-addon.cjs` for add-on builds with wp-scripts; a JSX example block in `examples/acme-notice`; `npm run dev-site` builds a local WordPress + SQLite test site; CI now runs the browser tests; test posts are cleaned up after each run. (2026-12-11)
+- Effects: Row and Column get the full **Background** panel (gradient, image, overlay, texture, fixed). Use **your own image as a texture**, and a gentle **Parallax** option for background images. Sections get **shape dividers** (wave, double wave, curve, slant, triangle, zigzag) top and bottom, and **background effects** (soft glows, aurora, light beams, particles) that can slowly move. (2026-12-11)
+- Motion: every block's Advanced tab has a **Motion** panel: a hover effect (lift, grow, glow, dim) and an animation when it scrolls into view (fade, fade up/down/left/right, zoom) with a delay for staggering. Content is never hidden without JavaScript, nothing moves for visitors who prefer less motion, and **Settings → MightyPress → Allow animations** turns it all off site-wide. (2026-12-11)
+- Site parts: Section can **stick to the top** (per device) with a background blur and its own colors once the page scrolls, or **overlay the next section** for a transparent header over a hero. New **Brand** block (site logo, title and tagline from your settings) and **Dark Mode Toggle** block. With "Use the tokens for the whole site" on, core's Navigation block follows the tokens, including its mobile menu and submenus. Tested in the Site Editor's template parts. (2026-12-11)
+- Patterns: Hero, Feature grid, Call to action band, FAQ, Sticky header and Testimonials in a new MightyPress pattern category. They use tokens only, so they take on each site's look. (2026-12-11)
+- New content blocks: **Image** (aspect ratio, radius, caption, link, glow), **Card** (image, heading, text, whole-card link, vertical or horizontal), **Icon** and **Icon List**, **Tabs** (keyboard support; tabs above or beside), **Accordion** (one open at a time, optional FAQ data for search engines), **Progress** (goal meter with label and "$750 / $1,000"), **Testimonial** (quote, name, role, photo, star rating), **Slider** (swipeable slides with arrows, dots, loop, autoplay with pause), **Marquee** (scrolling ticker) and **Live Indicator** (pulsing dot or equalizer bars). Everything works without JavaScript where possible and stands still for visitors who prefer reduced motion. (2026-12-11)
+- Show only when: every block's Visibility panel can limit it to a date and time range, logged-in or logged-out visitors, certain style presets, or a switch an add-on provides (such as "on air"). Hidden blocks send no markup. (2026-12-11)
+- Button: icons (before or after the text, or icon-only with a screen reader label), Small / Medium / Large sizes, and a Link button in the block toolbar. (2026-12-11)
+- Icon set: 83 icons bundled with the plugin, inline SVG that follows the text color and size. (2026-12-11)
+- Query Loop: **Match any** condition, **Featured only** with a new Featured toggle in the sidebar of pages and custom post types, and a slot add-ons can fill with their own filters. Extension API 1.1.0 adds `mighty_press_icon()` and the `mighty_press_visibility_options` filter. (2026-12-11)
+- Extension API 1.0.0 for add-on plugins: `mighty_press_register_block()` registers a block with its own style map, and it then behaves like a MightyPress block: tokens, Inspector tabs and quick settings pop-up, per-device CSS, saved block styles, custom HTML attributes and custom CSS. Add-ons can also extend Query Loop filters with the `mighty_press_query_args` filter. See standard 3.5 and the example add-on in `examples/acme-notice`. (2026-12-11)
+- Theme file: a theme can ship `mighty-press.json` with its tokens, style presets, settings and web fonts. Every site running the theme gets that look without importing anything; site settings still go on top. (2026-12-10)
+- Style presets: switch the whole look of a site between complete token sets (Settings → MightyPress). Themes can ship presets, and you can save the current look as your own. (2026-12-10)
+- Dark mode: add dark colors under `schemes.dark` and the site follows the visitor's system setting (or starts light or dark, your choice), with no flash of the wrong colors. Visitors' own choice is remembered; `window.mightyPressScheme.toggle()` is ready for a toggle button. (2026-12-10)
+- Color schemes for Section and Column: **Inverse** (dark on a light page, light on a dark one), **Light**, **Dark** or any named scheme you define, such as a brand-colored band. Everything inside follows, including gradients. (2026-12-10)
+- Web fonts: upload .woff2/.woff/.ttf/.otf files on Settings → MightyPress (or list them in the theme file) and MightyPress loads them everywhere, including the editor. Variable font weight ranges work. (2026-12-10)
+- **Use the tokens for the whole site** setting: page background, text, links, headings, buttons and fonts follow the tokens, and core blocks (images, lists, quotes…) get the tokens as their color, gradient, font size, spacing and shadow choices. Off by default. (2026-12-10)
+- Derived colors: after picking a color token, an **Opacity** slider makes a softer version of it ("accent at 16%") that still follows palette, preset and dark mode changes. Color tokens can also be built with `color-mix()` for site-wide tints. (2026-12-10)
+- Post lists: core's Query Loop gets a **More filters** panel: custom field conditions ("event date on or after today"), sorting by a custom field, and a publish date range with relative dates (`today`, `-1 month`). The editor preview matches the page. A new **Post** binding source fills MightyPress Heading, Text and Button inside the loop with each post's title, excerpt, date, link, author or featured image URL. (2026-12-11)
+- Custom HTML attributes: every block's Advanced tab can add `data-*`, `aria-*`, `role`, `title`, `lang`, `dir` and `tabindex` attributes for scripts and accessibility. Anything else (event handlers, `style`…) is dropped. (2026-12-11)
+- Dynamic content: Heading, Text and Button can show values from the post (date, link, custom fields), the term, or the site (title, tagline, home URL, current year) through WordPress block bindings (6.9+). Connect them in the block sidebar's Attributes panel. Add-ons can add site fields with the `mighty_press_site_fields` filter. (2026-12-10)
+- Saved block styles: style a block, then **Save as a style** (e.g. "Card", "Ghost button") in the new **Block style** panel at the top of the Style tab. Pick it on any other block of that type; **Update style** changes every block using it at once, and a block's own changes still win. Themes can ship block styles in `mighty-press.json`. (2026-12-10)
+- Settings export/import now includes saved presets, the active preset and settings. (2026-12-10)
+
+### Breaking
+- Font faces accept `unicodeRange`. New Query Loop setting `query.mightyPress.termMeta`. New rich-text format `mighty-press/highlight` (`<mark class="mighty-press-highlight">`). New plugin header `Update URI` (WordPress no longer looks for MightyPress updates on WordPress.org). (2026-12-11)
+- New common attribute `motion` on every block (extension API 1.2.0); Row and Column get `background`; Section gets `dividers` and `effect`; `background.parallax`, `background.textureImage` and texture `custom`. New site setting `animations`. Section's background CSS moved into a shared mixin (output unchanged). (2026-12-11)
+- Section: new attributes `sticky`, `stickyOffset`, `overlay`, `backdropBlur`, `colors.stuckText`, `colors.stuckBackground`. New blocks `brand` and `scheme-toggle`. (2026-12-11)
+- New blocks and their attributes (see `docs/design-guide.json`): image, card, icon, icon-list, icon-list-item, tabs, tab, accordion, accordion-item, progress, testimonial, slider, slide, marquee, live-indicator. Their names, attributes and class names are now public contract. (2026-12-11)
+- Button: new attributes `size`, `icon`, `iconPosition`, `iconLabel`; its text is now wrapped in `.mighty-press-button__text` in the markup. Every block: `visibility.conditions`. (2026-12-11)
+- Token values may carry `alpha` (`{ "token": "color.accent", "alpha": 16 }`). Additive; existing content is unchanged. New attribute `scheme` on Section and Column, and `blockStyle` on every block. New attribute `htmlAttributes` on every block (2026-12-11).
+
+### Changed
+- Custom CSS is now stripped for users without `unfiltered_html` on add-on blocks too, and saved block styles work on any MightyPress-powered block. (2026-12-11)
+- Bound Heading, Text and Button text is now read-only in the editor canvas (it could be typed over before). (2026-12-11)
+- Settings → MightyPress placeholders and "changed" dots compare against the theme and preset, not just the plugin's base values. (2026-12-10)
+
+### Fixed
+- The plugin zip now includes the `patterns/` folder; installed sites had no MightyPress patterns before. (2026-12-11)
+
 ### Design standard
+- v0.27: 4.5 dark colors and contrast check on the settings page, editor dark preview; 4.7 Google Fonts and `unicodeRange`; 6.4 side, drag and full-width anchoring; 6.5 hover overlay; 6.6 highlight and link; 6.11 term-field filter; new 6.17 Block transforms and 8.6 Releases and updates; 3.4 standalone schemas; 3.5 `webpack-addon.cjs` and the JSX example. (2026-12-11)
+- v0.26: 6.7 now covers Row and Column, custom textures and parallax; new 6.16 Effects and motion; 3.5 API 1.2.0 (`motion` common attribute, `BackgroundPanel`, `MotionPanel`, `backgroundClasses`). (2026-12-11)
+- v0.25: new 6.15 Site parts and patterns (Section position, Brand, dark mode toggle, Navigation colors, pattern files). (2026-12-11)
+- v0.24: new 6.14 Content and interactive blocks (no-JS fallbacks, ARIA patterns, motion rules, editor behaviour, opt-in structured data). (2026-12-11)
+- v0.23: new 6.12 Conditional visibility and 6.13 Icons; 6.11 match any, Featured flag, add-on slot; 3.5 API 1.1.0. (2026-12-11)
+- v0.22: new 3.5 Extension API (add-on blocks): PHP functions, stable JS exports, common attributes, rules for add-on blocks; semver for the API. (2026-12-11)
+- v0.16: 4.4 token layers (base, theme file, preset, site) and settings; new 4.5 Color schemes and dark mode, 4.6 Global styles sync, 4.7 Web fonts; `scheme` attribute in 5.4; naming for the theme file, filter and page attribute. (2026-12-10)
+- v0.17: 5.1 token values take `alpha` (derived colors). (2026-12-10)
+- v0.18: new 6.8 Saved block styles; `blockStyle` attribute; theme file `blockStyles`. (2026-12-10)
+- v0.19: new 6.9 Block bindings. (2026-12-10)
+- v0.20: new 6.10 Custom HTML attributes; `htmlAttributes` in 5.4. (2026-12-11)
+- v0.21: new 6.11 Query Loop; `mighty-press/post` source; RichText `identifier` rule in 6.9. (2026-12-11)
 - v0.15: 9 is now the full roadmap (Phases 2–6: theming foundation, extension API and dynamic content, content blocks, Site Editor, effects); site-specific features go in companion plugins. (2026-12-10)
 
 ## [0.1.0-alpha.4] - 2026-12-09

@@ -1,0 +1,11 @@
+{
+	"name": "acme-notice",
+	"version": "1.0.0",
+	"private": true,
+	"description": "Example MightyPress add-on. Uses the parent repository's @wordpress/scripts; a standalone add-on lists it in devDependencies.",
+	"license": "GPL-2.0-or-later",
+	"scripts": {
+		"build": "wp-scripts build --webpack-copy-php",
+		"start": "wp-scripts start --webpack-copy-php"
+	}
+}

@@ -67,3 +67,45 @@ jobs:
           files: mighty-press.zip
           body_path: release-notes.md
           prerelease: ${{ contains(github.ref_name, '-') }}
+
+  # Editor and front-end tests in a real browser, against a throwaway
+  # WordPress + SQLite site built by scripts/dev-site.sh (with the example
+  # add-on active, so its test runs too).
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.2'
+          extensions: pdo_sqlite, sqlite3, gd, zip
+
+      - run: npm ci
+      - run: npm run build
+      - run: npm run build:examples
+
+      - name: WordPress site
+        run: |
+          npm run dev-site
+          (cd .wp-dev/wordpress && php -S 127.0.0.1:8899 > ../server.log 2>&1 &)
+          sleep 1
+          curl -fsS -o /dev/null http://127.0.0.1:8899/
+
+      - run: npx playwright install --with-deps chromium
+
+      - run: npm run test:e2e
+
+      - if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: e2e-results
+          path: |
+            artifacts/e2e
+            .wp-dev/debug.log
+            .wp-dev/server.log

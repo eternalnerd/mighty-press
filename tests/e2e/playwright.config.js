@@ -5,6 +5,7 @@
  *   WP_BASE_URL               Site URL (default http://127.0.0.1:8899)
  *   WP_USERNAME / WP_PASSWORD Admin login (default admin / contents of .wp-dev/admin-password.txt)
  *   PLAYWRIGHT_CHROMIUM_PATH  Optional browser binary, if Playwright's own isn't installed
+ *   E2E_KEEP_POSTS            Set to keep the posts the tests publish (deleted after a run by default)
  */
 const path = require( 'path' );
 const { defineConfig } = require( '@playwright/test' );
@@ -16,6 +17,7 @@ module.exports = defineConfig( {
 	testMatch: '*.spec.js',
 	outputDir: path.join( __dirname, '../../artifacts/e2e' ),
 	globalSetup: require.resolve( './global-setup.js' ),
+	globalTeardown: require.resolve( './global-teardown.js' ),
 	// Tests share one site and its options, so run them one at a time.
 	workers: 1,
 	fullyParallel: false,

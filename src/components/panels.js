@@ -2,7 +2,7 @@
  * Shared Inspector panels. Every block composes these instead of building its
  * own controls (standard 6.3), so attribute groups stay identical (standard 5.4).
  */
-import { __ } from '@wordpress/i18n';
+import { __, sprintf } from '@wordpress/i18n';
 import {
 	PanelBody,
 	SelectControl,
@@ -11,10 +11,12 @@ import {
 	ToggleControl,
 	RangeControl,
 	Button,
+	CheckboxControl,
 } from '@wordpress/components';
 import { MediaUpload, MediaUploadCheck } from '@wordpress/block-editor';
 import { bindAttributes } from '../utils/attributes';
-import { textStyleOptions, canCustomCss } from '../utils/tokens';
+import { HTML_ATTRIBUTE_NAME } from '../utils/wrapper';
+import { textStyleOptions, canCustomCss, schemeOptions } from '../utils/tokens';
 import { Field, ResponsiveField } from './fields';
 import {
 	TokenColorPicker,
@@ -38,6 +40,7 @@ const TEXTURES = [
 	{ value: 'lines', label: __( 'Diagonal lines', 'mighty-press' ) },
 	{ value: 'crosshatch', label: __( 'Crosshatch', 'mighty-press' ) },
 	{ value: 'grain', label: __( 'Grain', 'mighty-press' ) },
+	{ value: 'custom', label: __( 'Your own image', 'mighty-press' ) },
 ];
 
 const selectProps = {
@@ -283,19 +286,30 @@ export function TypographyPanel( {
  * @param {Function} props.setAttributes Setter.
  * @param {Array}    props.fields        [ { key, label } ] under the `colors` group.
  * @param {boolean}  props.initialOpen   Open by default.
+ * @param {boolean}  props.scheme        Show the Color scheme field (blocks with a `scheme` attribute).
  */
 export function ColorsPanel( {
 	attributes,
 	setAttributes,
 	fields,
 	initialOpen = false,
+	scheme = false,
 } ) {
 	const attrs = bindAttributes( attributes, setAttributes );
+	const schemes = scheme ? schemeOptions() : [];
 	return (
 		<PanelBody
 			title={ __( 'Colors', 'mighty-press' ) }
 			initialOpen={ initialOpen }
 		>
+			{ schemes.length > 0 && (
+				<SelectField
+					label={ __( 'Color scheme', 'mighty-press' ) }
+					path="scheme"
+					attrs={ attrs }
+					options={ schemes }
+				/>
+			) }
 			{ fields.map( ( { key, label } ) => (
 				<ColorField
 					key={ key }
@@ -422,6 +436,43 @@ export function BorderPanel( {
 	);
 }
 
+/**
+ * Choose or replace an image from the media library; stores { id, url }.
+ *
+ * @param {Object}   props
+ * @param {Object}   props.value    Current { id, url }.
+ * @param {Function} props.onChange Receives { id, url }.
+ */
+function ImagePicker( { value, onChange } ) {
+	return (
+		<MediaUploadCheck>
+			<MediaUpload
+				allowedTypes={ [ 'image' ] }
+				value={ value?.id }
+				onSelect={ ( media ) =>
+					onChange( { id: media.id, url: media.url } )
+				}
+				render={ ( { open } ) => (
+					<div className="mighty-press-media">
+						{ value?.url && (
+							<img
+								src={ value.url }
+								alt=""
+								className="mighty-press-media__preview"
+							/>
+						) }
+						<Button variant="secondary" onClick={ open }>
+							{ value?.url
+								? __( 'Replace image', 'mighty-press' )
+								: __( 'Choose image', 'mighty-press' ) }
+						</Button>
+					</div>
+				) }
+			/>
+		</MediaUploadCheck>
+	);
+}
+
 export function BackgroundPanel( { attributes, setAttributes } ) {
 	const attrs = bindAttributes( attributes, setAttributes );
 	const image = attrs.get( 'background.image' );
@@ -454,40 +505,7 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 				onChange={ ( v ) => attrs.set( 'background.image', v ) }
 			>
 				{ ( value, onChange ) => (
-					<MediaUploadCheck>
-						<MediaUpload
-							allowedTypes={ [ 'image' ] }
-							value={ value?.id }
-							onSelect={ ( media ) =>
-								onChange( { id: media.id, url: media.url } )
-							}
-							render={ ( { open } ) => (
-								<div className="mighty-press-media">
-									{ value?.url && (
-										<img
-											src={ value.url }
-											alt=""
-											className="mighty-press-media__preview"
-										/>
-									) }
-									<Button
-										variant="secondary"
-										onClick={ open }
-									>
-										{ value?.url
-											? __(
-													'Replace image',
-													'mighty-press'
-												)
-											: __(
-													'Choose image',
-													'mighty-press'
-												) }
-									</Button>
-								</div>
-							) }
-						/>
-					</MediaUploadCheck>
+					<ImagePicker value={ value } onChange={ onChange } />
 				) }
 			</Field>
 			{ image?.url && (
@@ -566,6 +584,24 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 							attrs.set( 'background.fixed', on || undefined )
 						}
 					/>
+					{ ! attrs.get( 'background.fixed' ) && (
+						<ToggleControl
+							__nextHasNoMarginBottom
+							className="mighty-press-field"
+							label={ __( 'Parallax', 'mighty-press' ) }
+							help={ __(
+								'The image drifts gently as the page scrolls. Still for visitors who prefer less motion, and in browsers that can’t do it.',
+								'mighty-press'
+							) }
+							checked={ !! attrs.get( 'background.parallax' ) }
+							onChange={ ( on ) =>
+								attrs.set(
+									'background.parallax',
+									on || undefined
+								)
+							}
+						/>
+					) }
 				</>
 			) }
 			<ColorField
@@ -590,6 +626,23 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 				attrs={ attrs }
 				options={ TEXTURES }
 			/>
+			{ texture === 'custom' && (
+				<Field
+					label={ __( 'Texture image', 'mighty-press' ) }
+					help={ __(
+						'A PNG with transparency (or SVG, if your site allows SVG uploads). Only its shape counts: it is painted in the texture color and repeated.',
+						'mighty-press'
+					) }
+					value={ attrs.get( 'background.textureImage' ) }
+					onChange={ ( v ) =>
+						attrs.set( 'background.textureImage', v )
+					}
+				>
+					{ ( value, onChange ) => (
+						<ImagePicker value={ value } onChange={ onChange } />
+					) }
+				</Field>
+			) }
 			{ texture && (
 				<>
 					<ColorField
@@ -611,7 +664,7 @@ export function BackgroundPanel( { attributes, setAttributes } ) {
 						path="background.textureScale"
 						attrs={ attrs }
 						min={ 4 }
-						max={ 200 }
+						max={ 400 }
 						fallback={ 24 }
 					/>
 				</>
@@ -643,7 +696,202 @@ export function VisibilityPanel( { attributes, setAttributes } ) {
 					}
 				/>
 			) ) }
+			<ConditionsControl attrs={ attrs } />
 		</PanelBody>
+	);
+}
+
+/**
+ * "Show only when" conditions (standard 6.12), checked on the server.
+ *
+ * @param {Object} props
+ * @param {Object} props.attrs Bound attributes.
+ */
+export function ConditionsControl( { attrs } ) {
+	const data = window.mightyPress?.conditions || {};
+	const presets = Object.entries( data.presets || {} );
+	const options = Object.entries( data.options || {} );
+	const path = ( key ) => `visibility.conditions.${ key }`;
+	const chosen = attrs.get( path( 'presets' ) ) || [];
+	return (
+		<fieldset className="mighty-press-conditions">
+			<legend>{ __( 'Show only when', 'mighty-press' ) }</legend>
+			<TextControl
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+				type="datetime-local"
+				label={ __( 'From', 'mighty-press' ) }
+				value={ attrs.get( path( 'from' ) ) || '' }
+				onChange={ ( v ) =>
+					attrs.set( path( 'from' ), v || undefined )
+				}
+			/>
+			<TextControl
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+				type="datetime-local"
+				label={ __( 'Until', 'mighty-press' ) }
+				value={ attrs.get( path( 'until' ) ) || '' }
+				onChange={ ( v ) =>
+					attrs.set( path( 'until' ), v || undefined )
+				}
+			/>
+			<SelectControl
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+				label={ __( 'Visitor', 'mighty-press' ) }
+				value={ attrs.get( path( 'user' ) ) || '' }
+				options={ [
+					{ value: '', label: __( 'Anyone', 'mighty-press' ) },
+					{ value: 'in', label: __( 'Logged in', 'mighty-press' ) },
+					{
+						value: 'out',
+						label: __( 'Logged out', 'mighty-press' ),
+					},
+				] }
+				onChange={ ( v ) =>
+					attrs.set( path( 'user' ), v || undefined )
+				}
+			/>
+			{ options.length > 0 && (
+				<SelectControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					label={ __( 'Switch', 'mighty-press' ) }
+					value={ attrs.get( path( 'option' ) ) || '' }
+					options={ [
+						{ value: '', label: __( 'Any', 'mighty-press' ) },
+						...options.flatMap( ( [ key, label ] ) => [
+							{
+								value: key,
+								label: sprintf(
+									/* translators: %s: switch name. */
+									__( '%s is on', 'mighty-press' ),
+									label
+								),
+							},
+							{
+								value: '!' + key,
+								label: sprintf(
+									/* translators: %s: switch name. */
+									__( '%s is off', 'mighty-press' ),
+									label
+								),
+							},
+						] ),
+					] }
+					onChange={ ( v ) =>
+						attrs.set( path( 'option' ), v || undefined )
+					}
+				/>
+			) }
+			{ presets.length > 0 && (
+				<div className="mighty-press-conditions__presets">
+					<p>{ __( 'Style preset is one of', 'mighty-press' ) }</p>
+					{ presets.map( ( [ key, label ] ) => (
+						<CheckboxControl
+							__nextHasNoMarginBottom
+							key={ key }
+							label={ label || key }
+							checked={ chosen.includes( key ) }
+							onChange={ ( on ) => {
+								const next = on
+									? [ ...chosen, key ]
+									: chosen.filter( ( k ) => k !== key );
+								attrs.set(
+									path( 'presets' ),
+									next.length ? next : undefined
+								);
+							} }
+						/>
+					) ) }
+				</div>
+			) }
+		</fieldset>
+	);
+}
+
+/**
+ * Custom HTML attributes (`data-*`, `aria-*`, role, title, lang, dir,
+ * tabindex) as name/value rows (standard 6.10).
+ *
+ * @param {Object}   props
+ * @param {Array}    props.value    [ { name, value } ].
+ * @param {Function} props.onChange Change handler.
+ */
+export function HtmlAttributesControl( { value, onChange } ) {
+	const rows = Array.isArray( value ) ? value : [];
+	const update = ( index, patch ) =>
+		onChange(
+			rows.map( ( row, i ) =>
+				i === index ? { ...row, ...patch } : row
+			)
+		);
+	return (
+		<fieldset className="mighty-press-html-attributes">
+			<legend>{ __( 'HTML attributes', 'mighty-press' ) }</legend>
+			{ rows.map( ( row, index ) => {
+				const name = ( row.name || '' ).trim().toLowerCase();
+				const invalid =
+					name !== '' && ! HTML_ATTRIBUTE_NAME.test( name );
+				return (
+					<div
+						key={ index }
+						className="mighty-press-html-attributes__row"
+					>
+						<TextControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Attribute name', 'mighty-press' ) }
+							hideLabelFromVision
+							placeholder="data-name"
+							value={ row.name || '' }
+							onChange={ ( next ) =>
+								update( index, { name: next } )
+							}
+							help={
+								invalid
+									? __(
+											'Not allowed: use data-*, aria-*, role, title, lang, dir or tabindex.',
+											'mighty-press'
+										)
+									: undefined
+							}
+						/>
+						<TextControl
+							__next40pxDefaultSize
+							__nextHasNoMarginBottom
+							label={ __( 'Attribute value', 'mighty-press' ) }
+							hideLabelFromVision
+							placeholder={ __( 'value', 'mighty-press' ) }
+							value={ row.value || '' }
+							onChange={ ( next ) =>
+								update( index, { value: next } )
+							}
+						/>
+						<Button
+							size="small"
+							icon="no-alt"
+							label={ __( 'Remove attribute', 'mighty-press' ) }
+							onClick={ () =>
+								onChange(
+									rows.filter( ( _, i ) => i !== index )
+								)
+							}
+						/>
+					</div>
+				);
+			} ) }
+			<Button
+				variant="secondary"
+				size="compact"
+				onClick={ () =>
+					onChange( [ ...rows, { name: '', value: '' } ] )
+				}
+			>
+				{ __( 'Add HTML attribute', 'mighty-press' ) }
+			</Button>
+		</fieldset>
 	);
 }
 
@@ -662,6 +910,16 @@ export function AdvancedPanel( { attributes, setAttributes } ) {
 				onChange={ ( anchor ) =>
 					setAttributes( {
 						anchor: anchor.replace( /[^\w-]/g, '-' ) || undefined,
+					} )
+				}
+			/>
+			<HtmlAttributesControl
+				value={ attributes.htmlAttributes }
+				onChange={ ( htmlAttributes ) =>
+					setAttributes( {
+						htmlAttributes: htmlAttributes.length
+							? htmlAttributes
+							: undefined,
 					} )
 				}
 			/>
@@ -689,11 +947,109 @@ export function AdvancedPanel( { attributes, setAttributes } ) {
  *
  * @param {Object} props Block edit props plus spacing options.
  */
+/**
+ * Hover effect and entrance animation (standard 6.16), for every block.
+ *
+ * @param {Object}   props
+ * @param {Object}   props.attributes    Block attributes.
+ * @param {Function} props.setAttributes Setter.
+ */
+export function MotionPanel( { attributes, setAttributes } ) {
+	const attrs = bindAttributes( attributes, setAttributes );
+	const entrance = attrs.get( 'motion.entrance' );
+	const off = window.mightyPress?.animations === false;
+	return (
+		<PanelBody
+			title={ __( 'Motion', 'mighty-press' ) }
+			initialOpen={ !! attributes.motion }
+		>
+			{ off && (
+				<p className="components-base-control__help">
+					{ __(
+						'Animations are turned off for this site (Settings → MightyPress), so visitors won’t see these.',
+						'mighty-press'
+					) }
+				</p>
+			) }
+			<SelectControl
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+				label={ __( 'On hover', 'mighty-press' ) }
+				value={ attrs.get( 'motion.hover' ) || '' }
+				options={ [
+					{ value: '', label: __( 'Nothing', 'mighty-press' ) },
+					{ value: 'lift', label: __( 'Lift', 'mighty-press' ) },
+					{ value: 'grow', label: __( 'Grow', 'mighty-press' ) },
+					{ value: 'glow', label: __( 'Glow', 'mighty-press' ) },
+					{ value: 'dim', label: __( 'Dim', 'mighty-press' ) },
+				] }
+				onChange={ ( v ) =>
+					attrs.set( 'motion.hover', v || undefined )
+				}
+			/>
+			<SelectControl
+				__next40pxDefaultSize
+				__nextHasNoMarginBottom
+				label={ __( 'When it scrolls into view', 'mighty-press' ) }
+				help={ __(
+					'Plays once on the page. Visitors who prefer less motion see the block straight away.',
+					'mighty-press'
+				) }
+				value={ entrance || '' }
+				options={ [
+					{ value: '', label: __( 'Nothing', 'mighty-press' ) },
+					{ value: 'fade', label: __( 'Fade in', 'mighty-press' ) },
+					{
+						value: 'fade-up',
+						label: __( 'Fade up', 'mighty-press' ),
+					},
+					{
+						value: 'fade-down',
+						label: __( 'Fade down', 'mighty-press' ),
+					},
+					{
+						value: 'fade-left',
+						label: __( 'Fade in from the right', 'mighty-press' ),
+					},
+					{
+						value: 'fade-right',
+						label: __( 'Fade in from the left', 'mighty-press' ),
+					},
+					{ value: 'zoom', label: __( 'Zoom in', 'mighty-press' ) },
+				] }
+				onChange={ ( v ) =>
+					attrs.set( 'motion.entrance', v || undefined )
+				}
+			/>
+			{ entrance && (
+				<RangeControl
+					__next40pxDefaultSize
+					__nextHasNoMarginBottom
+					label={ __( 'Delay (ms)', 'mighty-press' ) }
+					help={ __(
+						'Stagger blocks side by side: 0, 150, 300…',
+						'mighty-press'
+					) }
+					min={ 0 }
+					max={ 3000 }
+					step={ 50 }
+					allowReset
+					value={ attrs.get( 'motion.delay' ) }
+					onChange={ ( v ) =>
+						attrs.set( 'motion.delay', v || undefined )
+					}
+				/>
+			) }
+		</PanelBody>
+	);
+}
+
 export function AdvancedTab( props ) {
 	return (
 		<>
 			<SpacingPanel { ...props } initialOpen />
 			<VisibilityPanel { ...props } />
+			<MotionPanel { ...props } />
 			<AdvancedPanel { ...props } />
 		</>
 	);

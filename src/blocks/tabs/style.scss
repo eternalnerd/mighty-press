@@ -1,0 +1,59 @@
+// Tabs (standard 6.14). Before the script runs (or without it) the tab list
+// is hidden and every panel shows its own title.
+:root .mighty-press-tabs {
+	--mighty-press-tabs-color: var(--mighty-press-color-text-muted);
+	--mighty-press-tabs-active: var(--mighty-press-color-heading);
+	--mighty-press-tabs-indicator: var(--mighty-press-color-primary);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mighty-press-space-4);
+	box-sizing: border-box;
+}
+
+:root .mighty-press-tabs__list {
+	display: none;
+	flex-direction: var(--mighty-press-tabs-list-direction, row);
+	flex-wrap: wrap;
+	justify-content: var(--mighty-press-tabs-justify, flex-start);
+	gap: var(--mighty-press-space-1);
+	border-color: var(--mighty-press-color-border);
+	border-style: solid;
+	border-width: 0 var(--mighty-press-tabs-list-end, 0) var(--mighty-press-tabs-list-bottom, 1px) 0;
+}
+
+:root .mighty-press-tabs:where(.is-ready) .mighty-press-tabs__list,
+:root .mighty-press-tabs:where(.is-editor) .mighty-press-tabs__list {
+	display: flex;
+}
+
+:root .mighty-press-tabs__tab {
+	flex: 0 1 auto;
+	margin: 0 0 -1px;
+	padding: var(--mighty-press-space-3) var(--mighty-press-space-4);
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: none;
+	color: var(--mighty-press-tabs-color);
+	font: inherit;
+	font-weight: 600;
+	cursor: pointer;
+
+	&[aria-selected="true"] {
+		border-bottom-color: var(--mighty-press-tabs-indicator);
+		color: var(--mighty-press-tabs-active);
+	}
+
+	&:hover {
+		color: var(--mighty-press-tabs-active);
+	}
+
+	&:focus-visible {
+		outline: 2px solid var(--mighty-press-tabs-indicator);
+		outline-offset: 2px;
+	}
+}
+
+:root .mighty-press-tabs__panels {
+	flex: 1 1 auto;
+	min-width: 0;
+}

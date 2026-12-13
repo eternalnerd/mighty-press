@@ -122,7 +122,13 @@ final class Generator {
 			if ( 1 !== preg_match( '/^[a-z0-9]+(?:[.-][a-z0-9]+)*$/', $value['token'] ) ) {
 				return null;
 			}
-			return 'var(--mighty-press-' . str_replace( '.', '-', $value['token'] ) . ')';
+			$var   = 'var(--mighty-press-' . str_replace( '.', '-', $value['token'] ) . ')';
+			$alpha = $value['alpha'] ?? null;
+			// Derived color (standard 5.1): the token at alpha% opacity.
+			if ( is_int( $alpha ) && $alpha >= 0 && $alpha < 100 ) {
+				return 'color-mix(in srgb, ' . $var . ' ' . $alpha . '%, transparent)';
+			}
+			return $var;
 		}
 		if ( isset( $value['custom'] ) ) {
 			return self::sanitize_value( $value['custom'] );

@@ -1,7 +1,9 @@
 import { __ } from '@wordpress/i18n';
 import { InspectorControls } from '@wordpress/block-editor';
 import { TabPanel } from '@wordpress/components';
-import { useState } from '@wordpress/element';
+import { useContext, useState } from '@wordpress/element';
+import { BlockStyleContext } from '../editor/block-styles';
+import { BlockStylePanel } from './block-style-panel';
 import { QuickSettings } from './quick-settings';
 
 const TABS = [
@@ -24,7 +26,21 @@ let lastTab = 'content';
  */
 export function InspectorTabs( { content, style, advanced } ) {
 	const [ initial ] = useState( lastTab );
-	const panes = { content, style, advanced };
+	// Saved block styles sit at the top of the Style tab (standard 6.8).
+	const hasBlockStyle = !! useContext( BlockStyleContext );
+	const panes = {
+		content,
+		style:
+			style && hasBlockStyle ? (
+				<>
+					<BlockStylePanel />
+					{ style }
+				</>
+			) : (
+				style
+			),
+		advanced,
+	};
 	const tabs = TABS.filter( ( tab ) => panes[ tab.name ] );
 	const initialTabName = tabs.some( ( t ) => t.name === initial )
 		? initial

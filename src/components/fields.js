@@ -15,8 +15,9 @@ import { ControlHeader } from './control-header';
  * @param {*}        props.value    Value.
  * @param {Function} props.onChange Change handler.
  * @param {Function} props.children (value, onChange) => element.
+ * @param {string}   [props.help]   Help text under the input.
  */
-export function Field( { label, value, onChange, children } ) {
+export function Field( { label, value, onChange, children, help } ) {
 	return (
 		<div className="mighty-press-field">
 			<ControlHeader
@@ -25,6 +26,9 @@ export function Field( { label, value, onChange, children } ) {
 				onReset={ () => onChange( undefined ) }
 			/>
 			{ children( value, onChange ) }
+			{ help && (
+				<p className="components-base-control__help">{ help }</p>
+			) }
 		</div>
 	);
 }

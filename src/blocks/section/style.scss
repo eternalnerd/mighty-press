@@ -1,5 +1,4 @@
-// Diagonal stripe stops for the lines and crosshatch textures.
-$mighty-press-stripe: #000 0 4%, transparent 4% 46%, #000 46% 54%, transparent 54% 96%, #000 96%;
+@use "../../styles/background" as *;
 
 // Section. Selectors use `:root .x` (0,2,0) so they beat theme element
 // styles; instance CSS (0,3,0) beats these. See design standard 7.1.
@@ -12,82 +11,17 @@ $mighty-press-stripe: #000 0 4%, transparent 4% 46%, #000 46% 54%, transparent 5
 	padding-block: var(--mighty-press-space-16);
 	padding-inline: var(--mighty-press-space-6);
 
-	// Background layers (standard 6.7): gradient over image. Instance CSS sets
-	// these variables; declaring them here stops nested sections inheriting.
-	--mighty-press-section-gradient: none;
-	--mighty-press-section-image: none;
-	--mighty-press-section-image-position: center center;
-	--mighty-press-section-image-size: cover;
-	--mighty-press-section-image-repeat: no-repeat;
-	--mighty-press-section-texture-color: currentcolor;
-	--mighty-press-section-texture-opacity: 0.15;
-	--mighty-press-section-texture-size: 24px;
-	background-image: var(--mighty-press-section-gradient), var(--mighty-press-section-image);
-	background-position: center center, var(--mighty-press-section-image-position);
-	background-size: 100% 100%, var(--mighty-press-section-image-size);
-	background-repeat: no-repeat, var(--mighty-press-section-image-repeat);
+	// Declared here so nested sections don't inherit a parent's dividers.
+	--mighty-press-section-divider-top-height: 60px;
+	--mighty-press-section-divider-bottom-height: 60px;
+	--mighty-press-section-divider-top-color: var(--mighty-press-color-background);
+	--mighty-press-section-divider-bottom-color: var(--mighty-press-color-background);
+	--mighty-press-section-effect-color: var(--mighty-press-color-primary);
+	--mighty-press-section-effect-color-2: var(--mighty-press-color-accent);
+	--mighty-press-section-effect-opacity: 0.6;
+	--mighty-press-section-effect-duration: 24s;
 
-	// :where() keeps this at (0,2,1) so instance ::before rules (0,3,1) win.
-	&:where(.has-overlay)::before {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		background-color: var(--mighty-press-color-black);
-		opacity: 0.5;
-		pointer-events: none;
-	}
-
-	// Texture (standard 6.7): a mask over a layer filled with the texture
-	// color (default: the text color), painted above the overlay. The masks
-	// only use alpha, so #000 in them is not a design color.
-	&:where(.has-texture)::after {
-		content: "";
-		position: absolute;
-		inset: 0;
-		border-radius: inherit;
-		background-color: var(--mighty-press-section-texture-color);
-		opacity: var(--mighty-press-section-texture-opacity);
-		mask-image: var(--mighty-press-texture);
-		mask-size: var(--mighty-press-section-texture-size) var(--mighty-press-section-texture-size);
-		mask-repeat: repeat;
-		pointer-events: none;
-	}
-
-	&:where(.has-texture-dots) {
-		--mighty-press-texture: radial-gradient(circle, #000 0 12%, transparent 14%);
-	}
-
-	&:where(.has-texture-grid) {
-		--mighty-press-texture:
-			linear-gradient(#000 0 4%, transparent 4%),
-			linear-gradient(90deg, #000 0 4%, transparent 4%);
-	}
-
-	&:where(.has-texture-lines) {
-		--mighty-press-texture: linear-gradient(45deg, #{$mighty-press-stripe});
-	}
-
-	&:where(.has-texture-crosshatch) {
-		--mighty-press-texture:
-			linear-gradient(45deg, #{$mighty-press-stripe}),
-			linear-gradient(-45deg, #{$mighty-press-stripe});
-	}
-
-	&:where(.has-texture-grain) {
-		--mighty-press-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-	}
-
-	// Fixed image: stays put while the page scrolls past; the gradient scrolls
-	// with the section. iOS Safari can't do this (it scales the image to the
-	// whole page), so the image scrolls there.
-	&:where(.has-fixed-background) {
-		background-attachment: scroll, fixed;
-
-		@supports (-webkit-touch-callout: none) {
-			background-attachment: scroll;
-		}
-	}
+	@include background-layers("section");
 }
 
 :root .mighty-press-section__inner {
@@ -97,4 +31,171 @@ $mighty-press-stripe: #000 0 4%, transparent 4% 46%, #000 46% 54%, transparent 5
 	width: 100%;
 	max-width: var(--mighty-press-section-inner-width, var(--mighty-press-width-content));
 	margin-inline: auto;
+}
+
+// Sticky and overlay (standard 6.14). Positions come from per-device
+// variables, so "sticky on desktop only" works; the admin bar is allowed for.
+:root .mighty-press-section:where(.is-sticky) {
+	position: var(--mighty-press-section-position, relative);
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--mighty-press-section-top, 0px));
+	z-index: 50;
+}
+
+:root .mighty-press-section:where(.is-overlay) {
+	position: absolute;
+	top: 0;
+	inset-inline: 0;
+	z-index: 50;
+}
+
+:root .mighty-press-section:where(.is-overlay.is-sticky) {
+	position: var(--mighty-press-section-overlay-position, absolute);
+	top: calc(var(--wp-admin--admin-bar--height, 0px) + var(--mighty-press-section-top, 0px));
+}
+
+:root .mighty-press-section:where(.has-backdrop-blur) {
+	-webkit-backdrop-filter: blur(var(--mighty-press-section-blur));
+	backdrop-filter: blur(var(--mighty-press-section-blur));
+}
+
+:root .mighty-press-section:where([data-mighty-press-sticky]) {
+	transition: background-color 0.2s ease, color 0.2s ease, box-shadow 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+	:root .mighty-press-section:where([data-mighty-press-sticky]) {
+		transition: none;
+	}
+}
+
+// Shape dividers (standard 6.16): filled in the next section's color by
+// default (the page background), above the overlay and texture, below the
+// content.
+:root .mighty-press-section__divider {
+	position: absolute;
+	left: 0;
+	z-index: 1;
+	width: 100%;
+	line-height: 0;
+	pointer-events: none;
+
+	> svg {
+		display: block;
+		width: 100%;
+		height: 100%;
+	}
+
+	&:where(.is-top) {
+		top: -1px;
+		height: var(--mighty-press-section-divider-top-height);
+		color: var(--mighty-press-section-divider-top-color);
+		transform: rotate(180deg);
+	}
+
+	&:where(.is-bottom) {
+		bottom: -1px;
+		height: var(--mighty-press-section-divider-bottom-height);
+		color: var(--mighty-press-section-divider-bottom-color);
+	}
+
+	&:where(.is-top.is-flipped) {
+		transform: rotate(180deg) scaleX(-1);
+	}
+
+	&:where(.is-bottom.is-flipped) {
+		transform: scaleX(-1);
+	}
+
+	path {
+		fill: currentcolor;
+	}
+}
+
+// Effect layers (standard 6.16): one decorative layer above the background
+// and overlay, below the texture and content. Pure CSS; moves only with
+// .is-animated and never under reduced motion.
+:root .mighty-press-section__effect {
+	position: absolute;
+	inset: 0;
+	border-radius: inherit;
+	overflow: hidden;
+	opacity: var(--mighty-press-section-effect-opacity);
+	pointer-events: none;
+
+	&::before {
+		content: "";
+		position: absolute;
+		inset: -25%;
+	}
+
+	&:where(.is-glow)::before {
+		background:
+			radial-gradient(circle at 25% 30%, var(--mighty-press-section-effect-color), transparent 35%),
+			radial-gradient(circle at 75% 70%, var(--mighty-press-section-effect-color-2), transparent 35%);
+	}
+
+	&:where(.is-aurora)::before {
+		background:
+			linear-gradient(120deg, transparent 20%, var(--mighty-press-section-effect-color) 40%, transparent 60%),
+			linear-gradient(60deg, transparent 35%, var(--mighty-press-section-effect-color-2) 55%, transparent 75%);
+		filter: blur(48px);
+	}
+
+	&:where(.is-beams)::before {
+		background: repeating-linear-gradient(105deg, transparent 0 7%, var(--mighty-press-section-effect-color) 8% 9%, transparent 10% 16%, var(--mighty-press-section-effect-color-2) 17% 17.5%, transparent 18.5% 26%);
+		filter: blur(6px);
+		mask-image: linear-gradient(to bottom, #000, transparent 85%);
+	}
+
+	&:where(.is-particles)::before {
+		background:
+			radial-gradient(circle, var(--mighty-press-section-effect-color) 0 1.5px, transparent 2.5px) 0 0 / 90px 90px,
+			radial-gradient(circle, var(--mighty-press-section-effect-color-2) 0 1px, transparent 2px) 30px 45px / 130px 130px,
+			radial-gradient(circle, var(--mighty-press-section-effect-color) 0 1px, transparent 2px) 60px 20px / 70px 70px;
+	}
+}
+
+@keyframes mighty-press-effect-drift {
+
+	from {
+		transform: translate(-6%, -4%) rotate(0deg);
+	}
+
+	to {
+		transform: translate(6%, 4%) rotate(8deg);
+	}
+}
+
+@keyframes mighty-press-effect-sweep {
+
+	from {
+		transform: translateX(-8%);
+	}
+
+	to {
+		transform: translateX(8%);
+	}
+}
+
+@keyframes mighty-press-effect-rise {
+
+	to {
+		transform: translateY(-25%);
+	}
+}
+
+@media (prefers-reduced-motion: no-preference) {
+
+	:root .mighty-press-section__effect:where(.is-animated.is-glow, .is-animated.is-aurora)::before {
+		animation: mighty-press-effect-drift var(--mighty-press-section-effect-duration) ease-in-out infinite alternate;
+	}
+
+	:root .mighty-press-section__effect:where(.is-animated.is-beams)::before {
+		animation: mighty-press-effect-sweep var(--mighty-press-section-effect-duration) ease-in-out infinite alternate;
+	}
+
+	:root .mighty-press-section__effect:where(.is-animated.is-particles)::before {
+		animation: mighty-press-effect-rise var(--mighty-press-section-effect-duration) linear infinite;
+	}
 }

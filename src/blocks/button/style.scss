@@ -31,6 +31,22 @@
 	}
 }
 
+:root .mighty-press-button--small {
+	padding: var(--mighty-press-space-2) var(--mighty-press-space-4);
+	font-size: 0.875em;
+}
+
+:root .mighty-press-button--large {
+	padding: var(--mighty-press-space-4) var(--mighty-press-space-8);
+	font-size: 1.125em;
+}
+
+// Empty text (icon-only buttons) takes no space; the editor keeps the field.
+// stylelint-disable-next-line @stylistic/max-line-length
+:root .mighty-press-button__text:where(:empty:not([contenteditable])) {
+	display: none;
+}
+
 :root .mighty-press-button--fill {
 	--mighty-press-button-color: var(--mighty-press-color-white);
 	--mighty-press-button-bg: var(--mighty-press-color-primary);

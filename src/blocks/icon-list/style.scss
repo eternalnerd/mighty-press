@@ -1,0 +1,11 @@
+// Icon List (standard 6.13): items in a column or wrapping in a row.
+:root .mighty-press-icon-list {
+	display: flex;
+	flex-direction: column;
+	flex-wrap: wrap;
+	gap: var(--mighty-press-space-2) var(--mighty-press-space-6);
+	box-sizing: border-box;
+	margin-block: 0;
+	padding-inline-start: 0;
+	list-style: none;
+}

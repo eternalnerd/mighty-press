@@ -1,6 +1,6 @@
 const defaultConfig = require( '@wordpress/scripts/config/webpack.config' );
-const DependencyExtractionWebpackPlugin = require( '@wordpress/dependency-extraction-webpack-plugin' );
 const path = require( 'path' );
+const { withMightyPress, EDITOR_GLOBAL } = require( './scripts/webpack-addon.cjs' );
 
 const defaultEntry =
 	typeof defaultConfig.entry === 'function'
@@ -9,39 +9,25 @@ const defaultEntry =
 
 // Blocks import the shared editor library as '@mighty-press/editor'. It is
 // built once (build/editor.js, handle `mighty-press-editor`) and read from
-// `window.mightyPress.editor`, so blocks don't each bundle a copy.
-const EDITOR_REQUEST = '@mighty-press/editor';
-
-module.exports = {
+// `window.mightyPress.editor`, so blocks don't each bundle a copy. Add-ons
+// map it the same way with scripts/webpack-addon.cjs.
+module.exports = withMightyPress( {
 	...defaultConfig,
 	entry: {
 		...defaultEntry,
 		editor: {
 			import: path.resolve( __dirname, 'src/editor/index.js' ),
 			library: {
-				name: [ 'mightyPress', 'editor' ],
+				name: EDITOR_GLOBAL,
 				type: 'window',
 			},
 		},
 		global: path.resolve( __dirname, 'src/styles/global.scss' ),
+		motion: path.resolve( __dirname, 'src/frontend/motion.js' ),
 		'editor-canvas': path.resolve(
 			__dirname,
 			'src/styles/editor-canvas.scss'
 		),
 		'editor-ui': path.resolve( __dirname, 'src/styles/editor-ui.scss' ),
 	},
-	plugins: [
-		...defaultConfig.plugins.filter(
-			( plugin ) =>
-				! ( plugin instanceof DependencyExtractionWebpackPlugin )
-		),
-		new DependencyExtractionWebpackPlugin( {
-			requestToExternal: ( request ) =>
-				request === EDITOR_REQUEST
-					? [ 'mightyPress', 'editor' ]
-					: undefined,
-			requestToHandle: ( request ) =>
-				request === EDITOR_REQUEST ? 'mighty-press-editor' : undefined,
-		} ),
-	],
-};
+} );

@@ -1,0 +1,22 @@
+:root .mighty-press-tab {
+	box-sizing: border-box;
+
+	&:focus-visible {
+		outline: 2px solid var(--mighty-press-color-primary);
+		outline-offset: 2px;
+	}
+
+	&[hidden] {
+		display: none;
+	}
+}
+
+// The panel's own title, for visitors without JavaScript.
+:root .mighty-press-tab__title {
+	margin-block: var(--mighty-press-space-4) var(--mighty-press-space-2);
+	font-weight: 700;
+}
+
+:root .mighty-press-tabs:where(.is-ready, .is-editor) .mighty-press-tab__title {
+	display: none;
+}

@@ -1,0 +1,18 @@
+:root .mighty-press-icon-list-item {
+	display: flex;
+	align-items: flex-start;
+	gap: 0.5em;
+	box-sizing: border-box;
+	margin: 0;
+
+	> .mighty-press-icon {
+		width: var(--mighty-press-icon-list-size, 1.125em);
+		height: var(--mighty-press-icon-list-size, 1.125em);
+		margin-top: 0.15em;
+		color: var(--mighty-press-icon-list-color, var(--mighty-press-color-primary));
+	}
+}
+
+:root .mighty-press-icon-list-item__text {
+	min-width: 0;
+}

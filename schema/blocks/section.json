@@ -100,6 +100,11 @@
 			"property": "--mighty-press-section-texture-size"
 		},
 		{
+			"attr": "background.textureImage",
+			"type": "image",
+			"property": "--mighty-press-section-texture-image"
+		},
+		{
 			"attr": "minHeight",
 			"property": "min-height"
 		},
@@ -145,6 +150,85 @@
 		{
 			"attr": "shadow",
 			"property": "box-shadow"
+		},
+		{
+			"attr": "sticky",
+			"type": "raw",
+			"values": {
+				"on": "sticky",
+				"off": "relative"
+			},
+			"property": "--mighty-press-section-position"
+		},
+		{
+			"attr": "sticky",
+			"type": "raw",
+			"values": {
+				"on": "fixed",
+				"off": "absolute"
+			},
+			"property": "--mighty-press-section-overlay-position"
+		},
+		{
+			"attr": "stickyOffset",
+			"property": "--mighty-press-section-top"
+		},
+		{
+			"attr": "backdropBlur",
+			"type": "raw",
+			"min": 1,
+			"max": 40,
+			"unit": "px",
+			"property": "--mighty-press-section-blur"
+		},
+		{
+			"attr": "colors.stuckText",
+			"property": "color",
+			"selector": ".is-stuck"
+		},
+		{
+			"attr": "colors.stuckBackground",
+			"property": "background-color",
+			"selector": ".is-stuck"
+		},
+		{
+			"attr": "dividers.top.color",
+			"property": "--mighty-press-section-divider-top-color"
+		},
+		{
+			"attr": "dividers.top.height",
+			"property": "--mighty-press-section-divider-top-height"
+		},
+		{
+			"attr": "dividers.bottom.color",
+			"property": "--mighty-press-section-divider-bottom-color"
+		},
+		{
+			"attr": "dividers.bottom.height",
+			"property": "--mighty-press-section-divider-bottom-height"
+		},
+		{
+			"attr": "effect.color",
+			"property": "--mighty-press-section-effect-color"
+		},
+		{
+			"attr": "effect.color2",
+			"property": "--mighty-press-section-effect-color-2"
+		},
+		{
+			"attr": "effect.opacity",
+			"type": "raw",
+			"min": 0,
+			"max": 1,
+			"property": "--mighty-press-section-effect-opacity"
+		},
+		{
+			"attr": "effect.speed",
+			"type": "raw",
+			"min": 5,
+			"max": 120,
+			"unit": "s",
+			"property": "--mighty-press-section-effect-duration"
 		}
 	]
 }

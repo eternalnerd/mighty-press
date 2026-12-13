@@ -1,0 +1,28 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "acme/notice",
+	"version": "1.0.0",
+	"title": "Notice",
+	"category": "mighty-press",
+	"description": "A short message in a colored box.",
+	"textdomain": "acme-notice",
+	"attributes": {
+		"message": {
+			"type": "string",
+			"default": ""
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style.css",
+	"render": "file:./render.php"
+}

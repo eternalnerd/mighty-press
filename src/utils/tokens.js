@@ -72,6 +72,38 @@ export function tokenOptions( path ) {
 }
 
 /**
+ * Color schemes a block can switch to (standard 4.5), as select options. Empty
+ * when the tokens define no schemes. With a dark scheme: Inverse (the opposite
+ * of the page), Light and Dark; then every other scheme by its label.
+ *
+ * @return {{value: string, label: string}[]} Options.
+ */
+export function schemeOptions() {
+	const schemes = getTokens().schemes || {};
+	const options = [];
+	if ( schemes.dark ) {
+		options.push(
+			{ value: 'inverse', label: __( 'Inverse', 'mighty-press' ) },
+			{ value: 'light', label: __( 'Light', 'mighty-press' ) },
+			{
+				value: 'dark',
+				label: schemes.dark.label || __( 'Dark', 'mighty-press' ),
+			}
+		);
+	}
+	for ( const [ key, scheme ] of Object.entries( schemes ) ) {
+		if (
+			! [ 'dark', 'light', 'inverse' ].includes( key ) &&
+			scheme &&
+			typeof scheme === 'object'
+		) {
+			options.push( { value: key, label: scheme.label || key } );
+		}
+	}
+	return options;
+}
+
+/**
  * Text style presets as select options.
  *
  * @return {{value: string, label: string}[]} Options.

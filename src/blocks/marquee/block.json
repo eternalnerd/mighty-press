@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/marquee",
+	"version": "0.1.0",
+	"title": "Marquee",
+	"category": "mighty-press",
+	"description": "A line of text items that scrolls continuously (ticker).",
+	"textdomain": "mighty-press",
+	"keywords": [ "ticker", "scrolling", "news" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"items": {
+			"type": "array",
+			"default": []
+		},
+		"separator": {
+			"type": "string",
+			"default": "dot"
+		},
+		"speed": {
+			"type": "number",
+			"default": 30
+		},
+		"direction": {
+			"type": "string",
+			"default": "left"
+		},
+		"pauseOnHover": {
+			"type": "boolean",
+			"default": true
+		},
+		"gap": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

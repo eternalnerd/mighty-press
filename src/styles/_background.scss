@@ -1,0 +1,116 @@
+// Background layers (standard 6.7), shared by Section, Row and Column:
+// gradient over image, overlay (::before), texture (::after) and a fixed
+// image. Instance CSS sets the --mighty-press-{block}-* variables; declaring
+// them here stops nested blocks inheriting them.
+// Diagonal stripe stops for the lines and crosshatch textures.
+$mighty-press-stripe: #000 0 4%, transparent 4% 46%, #000 46% 54%, transparent 54% 96%, #000 96%;
+
+@mixin background-layers($name) {
+	// Background layers (standard 6.7): gradient over image. Instance CSS sets
+	// these variables; declaring them here stops nested sections inheriting.
+	--mighty-press-#{$name}-gradient: none;
+	--mighty-press-#{$name}-image: none;
+	--mighty-press-#{$name}-image-position: center center;
+	--mighty-press-#{$name}-image-size: cover;
+	--mighty-press-#{$name}-image-repeat: no-repeat;
+	--mighty-press-#{$name}-texture-color: currentcolor;
+	--mighty-press-#{$name}-texture-opacity: 0.15;
+	--mighty-press-#{$name}-texture-size: 24px;
+	--mighty-press-#{$name}-texture-image: none;
+	background-image: var(--mighty-press-#{$name}-gradient), var(--mighty-press-#{$name}-image);
+	background-position: center center, var(--mighty-press-#{$name}-image-position);
+	background-size: 100% 100%, var(--mighty-press-#{$name}-image-size);
+	background-repeat: no-repeat, var(--mighty-press-#{$name}-image-repeat);
+
+	// :where() keeps this at (0,2,1) so instance ::before rules (0,3,1) win.
+	&:where(.has-overlay)::before {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background-color: var(--mighty-press-color-black);
+		opacity: 0.5;
+		pointer-events: none;
+	}
+
+	// Texture (standard 6.7): a mask over a layer filled with the texture
+	// color (default: the text color), painted above the overlay. The masks
+	// only use alpha, so #000 in them is not a design color.
+	&:where(.has-texture)::after {
+		content: "";
+		position: absolute;
+		inset: 0;
+		border-radius: inherit;
+		background-color: var(--mighty-press-#{$name}-texture-color);
+		opacity: var(--mighty-press-#{$name}-texture-opacity);
+		mask-image: var(--mighty-press-texture);
+		mask-size: var(--mighty-press-#{$name}-texture-size) var(--mighty-press-#{$name}-texture-size);
+		mask-repeat: repeat;
+		pointer-events: none;
+	}
+
+	&:where(.has-texture-dots) {
+		--mighty-press-texture: radial-gradient(circle, #000 0 12%, transparent 14%);
+	}
+
+	&:where(.has-texture-grid) {
+		--mighty-press-texture:
+			linear-gradient(#000 0 4%, transparent 4%),
+			linear-gradient(90deg, #000 0 4%, transparent 4%);
+	}
+
+	&:where(.has-texture-lines) {
+		--mighty-press-texture: linear-gradient(45deg, #{$mighty-press-stripe});
+	}
+
+	&:where(.has-texture-crosshatch) {
+		--mighty-press-texture:
+			linear-gradient(45deg, #{$mighty-press-stripe}),
+			linear-gradient(-45deg, #{$mighty-press-stripe});
+	}
+
+	// An uploaded image: only its alpha counts, painted in the texture color.
+	&:where(.has-texture-custom) {
+		--mighty-press-texture: var(--mighty-press-#{$name}-texture-image);
+	}
+
+	&:where(.has-texture-grain) {
+		--mighty-press-texture: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+	}
+
+	// Fixed image: stays put while the page scrolls past; the gradient scrolls
+	// with the section. iOS Safari can't do this (it scales the image to the
+	// whole page), so the image scrolls there.
+	&:where(.has-fixed-background) {
+		background-attachment: scroll, fixed;
+
+		@supports (-webkit-touch-callout: none) {
+			background-attachment: scroll;
+		}
+	}
+
+	// Parallax: the image drifts slower than the page while the block scrolls
+	// through the viewport. Scroll-driven CSS only: browsers without it, and
+	// anyone who prefers reduced motion, get a still image. Movement needs
+	// image to spare (it is taller than the block at cover size).
+	@supports (animation-timeline: view()) {
+		@media (prefers-reduced-motion: no-preference) {
+
+			&:where(.has-parallax) {
+				animation: mighty-press-parallax linear both;
+				animation-timeline: view();
+			}
+		}
+	}
+}
+
+@keyframes mighty-press-parallax {
+
+	from {
+		background-position: center center, center 0%;
+	}
+
+	to {
+		background-position: center center, center 100%;
+	}
+}

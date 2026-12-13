@@ -1,0 +1,94 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/image",
+	"version": "0.1.0",
+	"title": "Advanced Image",
+	"category": "mighty-press",
+	"description": "Image with aspect ratio, rounded corners, caption, link and a glow.",
+	"textdomain": "mighty-press",
+	"keywords": [ "photo", "picture", "media" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"id": {
+			"type": "number"
+		},
+		"url": {
+			"type": "string",
+			"default": ""
+		},
+		"alt": {
+			"type": "string",
+			"default": ""
+		},
+		"caption": {
+			"type": "string",
+			"default": ""
+		},
+		"href": {
+			"type": "string",
+			"default": ""
+		},
+		"opensInNewTab": {
+			"type": "boolean",
+			"default": false
+		},
+		"sizeSlug": {
+			"type": "string",
+			"default": "large"
+		},
+		"aspectRatio": {
+			"type": "object"
+		},
+		"objectFit": {
+			"type": "string"
+		},
+		"width": {
+			"type": "object"
+		},
+		"align": {
+			"type": "string"
+		},
+		"border": {
+			"type": "object"
+		},
+		"shadow": {
+			"type": "object"
+		},
+		"glow": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

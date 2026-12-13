@@ -16,6 +16,8 @@ import {
 	SelectField,
 	ColorsPanel,
 	AdvancedTab,
+	BackgroundPanel,
+	backgroundClasses,
 } from '@mighty-press/editor';
 
 const LAYOUTS = {
@@ -77,7 +79,9 @@ export default function Edit( props ) {
 		setAttributes( { columns: next } );
 	};
 
-	const blockProps = useMightyBlockProps( map, props );
+	const blockProps = useMightyBlockProps( map, props, {
+		className: backgroundClasses( attributes ),
+	} );
 	const innerBlocksProps = useInnerBlocksProps( blockProps, {
 		allowedBlocks: ALLOWED,
 		orientation: 'horizontal',
@@ -147,20 +151,19 @@ export default function Edit( props ) {
 					</PanelBody>
 				}
 				style={
-					<ColorsPanel
-						{ ...props }
-						initialOpen
-						fields={ [
-							{
-								key: 'text',
-								label: __( 'Text color', 'mighty-press' ),
-							},
-							{
-								key: 'background',
-								label: __( 'Background color', 'mighty-press' ),
-							},
-						] }
-					/>
+					<>
+						<BackgroundPanel { ...props } />
+						<ColorsPanel
+							{ ...props }
+							initialOpen
+							fields={ [
+								{
+									key: 'text',
+									label: __( 'Text color', 'mighty-press' ),
+								},
+							] }
+						/>
+					</>
 				}
 				advanced={ <AdvancedTab { ...props } /> }
 			/>

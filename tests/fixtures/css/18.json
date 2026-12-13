@@ -1,0 +1,24 @@
+{
+    "name": "row and column: background layers and a custom texture",
+    "map": "column",
+    "id": "fx18abcd",
+    "attributes": {
+        "background": {
+            "gradient": {
+                "token": "gradient.brand"
+            },
+            "overlayColor": {
+                "token": "color.black"
+            },
+            "overlayOpacity": 0.3,
+            "texture": "custom",
+            "textureImage": {
+                "id": 5,
+                "url": "https://example.com/t.png"
+            },
+            "textureScale": 120,
+            "parallax": true
+        }
+    },
+    "expected": ":root .mighty-press-column.mighty-press-block-fx18abcd{--mighty-press-column-gradient:var(--mighty-press-gradient-brand);--mighty-press-column-texture-size:120px;--mighty-press-column-texture-image:url(\"https://example.com/t.png\");}:root .mighty-press-column.mighty-press-block-fx18abcd::before{background-color:var(--mighty-press-color-black);opacity:0.3;}"
+}

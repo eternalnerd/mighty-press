@@ -6,8 +6,15 @@
  * @package MightyPress
  */
 
+defined( 'DAY_IN_SECONDS' ) || define( 'DAY_IN_SECONDS', 86400 );
+
 require __DIR__ . '/../../includes/Css/Generator.php';
 require __DIR__ . '/../../includes/Tokens/Compiler.php';
+require __DIR__ . '/../../includes/Blocks/Block_Styles.php';
+require __DIR__ . '/../../includes/Blocks/Render.php';
+require __DIR__ . '/../../includes/Blocks/Query_Loop.php';
+require __DIR__ . '/../../includes/Blocks/Registry.php';
+require __DIR__ . '/../../includes/Blocks/Conditions.php';
 
 use MightyPress\Css\Generator;
 use MightyPress\Tokens\Compiler;

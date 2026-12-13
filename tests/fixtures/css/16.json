@@ -1,0 +1,28 @@
+{
+	"name": "token opacity (alpha) becomes color-mix; invalid alpha is ignored",
+	"map": "column",
+	"id": "alpha001",
+	"attributes": {
+		"colors": {
+			"background": {
+				"token": "color.accent",
+				"alpha": 16
+			},
+			"text": {
+				"token": "color.text",
+				"alpha": 100
+			}
+		},
+		"border": {
+			"color": {
+				"token": "color.border",
+				"alpha": "50"
+			}
+		},
+		"shadow": {
+			"token": "shadow.md",
+			"alpha": 0.5
+		}
+	},
+	"expected": ":root .mighty-press-column.mighty-press-block-alpha001{color:var(--mighty-press-color-text);background-color:color-mix(in srgb, var(--mighty-press-color-accent) 16%, transparent);border-color:var(--mighty-press-color-border);box-shadow:var(--mighty-press-shadow-md);}"
+}

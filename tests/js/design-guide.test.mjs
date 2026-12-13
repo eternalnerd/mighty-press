@@ -16,6 +16,14 @@ test( 'docs/design-guide.json is up to date (run `npm run guide`)', () => {
 	);
 } );
 
+test( 'schema/*.schema.json are up to date (run `npm run guide`)', () => {
+	for ( const [ file, schema ] of Object.entries(
+		guide.schemas( guide.build() )
+	) ) {
+		assert.equal( src( file ), guide.serialize( schema ), file );
+	}
+} );
+
 test( 'guide limits match the code', () => {
 	const compiler = src( 'includes/Tokens/Compiler.php' );
 	assert.match(
@@ -39,9 +47,35 @@ test( 'guide limits match the code', () => {
 		MEDIA,
 		'breakpoint media queries'
 	);
-	// Texture lists, compared without whitespace or trailing commas.
+	assert.ok(
+		src( 'includes/Tokens/Compiler.php' ).includes(
+			`DARK_MODES = array( ${ guide.DARK_MODES.map( ( m ) => `'${ m }'` ).join( ', ' ) } )`
+		),
+		'dark modes'
+	);
+	const bindings = src( 'includes/Blocks/Bindings.php' ).replace(
+		/\s+/g,
+		' '
+	);
+	for ( const [ block, attributes ] of Object.entries( guide.BINDABLE ) ) {
+		assert.ok(
+			bindings.includes(
+				`'${ block }' => array( ${ attributes
+					.map( ( a ) => `'${ a }'` )
+					.join( ', ' ) } )`
+			),
+			`bindable ${ block }`
+		);
+	}
 	const squash = ( s ) =>
 		s.replace( /\s+/g, '' ).replace( /,([\])])/g, '$1' );
+	assert.ok(
+		squash( src( 'includes/Blocks/Query_Loop.php' ) ).includes(
+			`POST_FIELDS=array(${ guide.POST_FIELDS.map( ( f ) => `'${ f }'` ).join( ',' ) })`
+		),
+		'post fields'
+	);
+	// Texture lists, compared without whitespace or trailing commas.
 	const list = guide.TEXTURES.map( ( t ) => `'${ t }'` ).join( ',' );
 	assert.ok(
 		squash( src( 'includes/Blocks/Render.php' ) ).includes(

@@ -1,0 +1,51 @@
+{
+    "name": "section: sticky per device, offset, blur, stuck colors, dividers and effect",
+    "map": "section",
+    "id": "fx17abcd",
+    "attributes": {
+        "sticky": {
+            "desktop": "on",
+            "mobile": "off"
+        },
+        "stickyOffset": {
+            "desktop": {
+                "token": "space.2"
+            }
+        },
+        "backdropBlur": 12,
+        "colors": {
+            "stuckBackground": {
+                "token": "color.background",
+                "alpha": 90
+            },
+            "stuckText": {
+                "custom": "#111111"
+            }
+        },
+        "dividers": {
+            "bottom": {
+                "shape": "wave",
+                "color": {
+                    "token": "color.surface"
+                },
+                "height": {
+                    "desktop": {
+                        "custom": "80px"
+                    },
+                    "mobile": {
+                        "custom": "40px"
+                    }
+                }
+            }
+        },
+        "effect": {
+            "layer": "glow",
+            "color": {
+                "token": "color.accent"
+            },
+            "opacity": 0.4,
+            "speed": 30
+        }
+    },
+    "expected": ":root .mighty-press-section.mighty-press-block-fx17abcd{--mighty-press-section-position:sticky;--mighty-press-section-overlay-position:fixed;--mighty-press-section-top:var(--mighty-press-space-2);--mighty-press-section-blur:12px;--mighty-press-section-divider-bottom-color:var(--mighty-press-color-surface);--mighty-press-section-divider-bottom-height:80px;--mighty-press-section-effect-color:var(--mighty-press-color-accent);--mighty-press-section-effect-opacity:0.4;--mighty-press-section-effect-duration:30s;}:root .mighty-press-section.mighty-press-block-fx17abcd.is-stuck{color:#111111;background-color:color-mix(in srgb, var(--mighty-press-color-background) 90%, transparent);}@media (max-width:767px){:root .mighty-press-section.mighty-press-block-fx17abcd{--mighty-press-section-position:relative;--mighty-press-section-overlay-position:absolute;--mighty-press-section-divider-bottom-height:40px;}}"
+}

@@ -1,0 +1,75 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mighty-press/accordion",
+	"version": "0.1.0",
+	"title": "Accordion",
+	"category": "mighty-press",
+	"description": "Questions or sections that open and close.",
+	"textdomain": "mighty-press",
+	"keywords": [ "faq", "toggle", "collapse", "details" ],
+	"attributes": {
+		"uniqueId": {
+			"type": "string"
+		},
+		"anchor": {
+			"type": "string"
+		},
+		"customCss": {
+			"type": "string"
+		},
+		"blockStyle": {
+			"type": "string"
+		},
+		"htmlAttributes": {
+			"type": "array"
+		},
+		"visibility": {
+			"type": "object"
+		},
+		"motion": {
+			"type": "object"
+		},
+		"spacing": {
+			"type": "object"
+		},
+		"single": {
+			"type": "boolean",
+			"default": false
+		},
+		"faqSchema": {
+			"type": "boolean",
+			"default": false
+		},
+		"iconStyle": {
+			"type": "string",
+			"default": "chevron"
+		},
+		"gap": {
+			"type": "object"
+		},
+		"colors": {
+			"type": "object"
+		},
+		"border": {
+			"type": "object"
+		},
+		"shadow": {
+			"type": "object"
+		},
+		"typography": {
+			"type": "object"
+		}
+	},
+	"supports": {
+		"html": false
+	},
+	"providesContext": {
+		"mighty-press/accordionName": "uniqueId",
+		"mighty-press/accordionSingle": "single",
+		"mighty-press/accordionIcon": "iconStyle"
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"render": "file:./render.php"
+}

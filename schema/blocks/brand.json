@@ -1,0 +1,83 @@
+{
+	"$comment": "Style map: read by includes/Css/Generator.php and src/css/generator.js. See docs/DESIGN-STANDARD.md section 5.",
+	"base": "mighty-press-brand",
+	"rules": [
+		{
+			"attr": "spacing.padding",
+			"type": "box",
+			"property": "padding-{side}"
+		},
+		{
+			"attr": "spacing.margin",
+			"type": "box",
+			"property": "margin-{side}"
+		},
+		{
+			"attr": "logoWidth",
+			"property": "--mighty-press-brand-logo-width"
+		},
+		{
+			"attr": "gap",
+			"property": "gap"
+		},
+		{
+			"attr": "colors.title",
+			"property": "color",
+			"selector": " .mighty-press-brand__title"
+		},
+		{
+			"attr": "colors.tagline",
+			"property": "color",
+			"selector": " .mighty-press-brand__tagline"
+		},
+		{
+			"attr": "glow.color",
+			"property": "--mighty-press-brand-glow-color"
+		},
+		{
+			"attr": "glow.size",
+			"type": "raw",
+			"min": 0,
+			"max": 80,
+			"unit": "px",
+			"property": "--mighty-press-brand-glow-size"
+		},
+		{
+			"attr": "typography.family",
+			"property": "font-family",
+			"selector": " .mighty-press-brand__title"
+		},
+		{
+			"attr": "typography.size",
+			"property": "font-size",
+			"selector": " .mighty-press-brand__title"
+		},
+		{
+			"attr": "typography.weight",
+			"property": "font-weight",
+			"selector": " .mighty-press-brand__title"
+		},
+		{
+			"attr": "typography.lineHeight",
+			"property": "line-height",
+			"selector": " .mighty-press-brand__title"
+		},
+		{
+			"attr": "typography.letterSpacing",
+			"property": "letter-spacing",
+			"selector": " .mighty-press-brand__title"
+		},
+		{
+			"attr": "typography.transform",
+			"type": "raw",
+			"enum": [
+				"none",
+				"uppercase",
+				"lowercase",
+				"capitalize"
+			],
+			"property": "text-transform",
+			"selector": " .mighty-press-brand__title"
+		}
+	]
+}

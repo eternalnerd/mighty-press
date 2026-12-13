@@ -9,10 +9,22 @@ import { Button, Popover, ToolbarButton } from '@wordpress/components';
 import { select as selectStore, useDispatch, useSelect } from '@wordpress/data';
 import { useEffect, useRef, useState } from '@wordpress/element';
 import { store as preferencesStore } from '@wordpress/preferences';
-import { closeSmall, pin, cog, drawerRight } from '@wordpress/icons';
+import {
+	arrowLeft,
+	arrowRight,
+	closeSmall,
+	pin,
+	cog,
+	drawerRight,
+} from '@wordpress/icons';
+import { isMightyBlock } from '../utils/blocks';
 
 const PREF_SCOPE = 'mighty-press';
 const PREF_AUTO_OPEN = 'quickSettingsAutoOpen';
+const PREF_SIDE = 'quickSettingsSide';
+// A block at least this share of the canvas width counts as full width: the
+// pop-up then anchors to its content box instead of the outer edge.
+const FULL_WIDTH = 0.9;
 // Interface scope of the editor sidebar (post and site editor, WP 6.6+).
 const SIDEBAR_SCOPE = 'core';
 
@@ -62,7 +74,7 @@ function restoreSidebarSoon( enable ) {
 	setTimeout( () => {
 		const block = selectStore( blockEditorStore ).getSelectedBlock();
 		const popupShown =
-			block?.name?.startsWith( 'mighty-press/' ) &&
+			isMightyBlock( block?.name ) &&
 			autoOpenPref() &&
 			! session.preferSidebar;
 		if ( popupShown || ! session.closedArea ) {
@@ -90,6 +102,26 @@ function blockElement( clientId ) {
 		iframe?.contentDocument?.getElementById( id ) ||
 		document.getElementById( id )
 	);
+}
+
+/**
+ * Where the pop-up attaches: the block, or for a full-width block with an
+ * inner content box (Section), that box, so the pop-up stays on screen
+ * instead of covering the block's right edge.
+ *
+ * @param {HTMLElement} element Block element.
+ * @return {HTMLElement} Anchor element.
+ */
+export function popupAnchor( element ) {
+	const view = element?.ownerDocument?.defaultView;
+	if ( ! view ) {
+		return element;
+	}
+	const inner = element.querySelector( ':scope > [class$="__inner"]' );
+	const wide =
+		element.getBoundingClientRect().width >=
+		view.document.documentElement.clientWidth * FULL_WIDTH;
+	return wide && inner ? inner : element;
 }
 
 /**
@@ -153,6 +185,17 @@ export function QuickSettings( { children } ) {
 	const [ autoOpen, setAutoOpen ] = useQuickSettingsAutoOpen();
 	const [ isOpen, setIsOpen ] = useState( false );
 	const [ anchor, setAnchor ] = useState( null );
+	const side = useSelect(
+		( sel ) =>
+			sel( preferencesStore ).get( PREF_SCOPE, PREF_SIDE ) === 'left'
+				? 'left'
+				: 'right',
+		[]
+	);
+	const { set: setPref } = useDispatch( preferencesStore );
+	// Dragged distance from where the pop-up was placed; reset per opening.
+	const [ drag, setDrag ] = useState( { x: 0, y: 0 } );
+	const panelRef = useRef();
 
 	// Selecting the block opens the panel (closing the sidebar to make room),
 	// unless the user turned auto-open off or chose the sidebar; leaving the
@@ -213,8 +256,36 @@ export function QuickSettings( { children } ) {
 	};
 
 	useEffect( () => {
-		setAnchor( isOpen ? blockElement( clientId ) : null );
+		setAnchor( isOpen ? popupAnchor( blockElement( clientId ) ) : null );
+		setDrag( { x: 0, y: 0 } );
 	}, [ isOpen, clientId ] );
+
+	// Move the whole pop-up box (its content element), not just the panel,
+	// which the box would clip.
+	useEffect( () => {
+		const box = panelRef.current?.closest( '.components-popover__content' );
+		if ( box ) {
+			box.style.translate =
+				drag.x || drag.y ? `${ drag.x }px ${ drag.y }px` : '';
+		}
+	}, [ drag, isOpen, anchor ] );
+
+	const startDrag = ( event ) => {
+		if ( event.button !== 0 || event.target.closest( 'button' ) ) {
+			return;
+		}
+		event.preventDefault();
+		const start = { x: event.clientX - drag.x, y: event.clientY - drag.y };
+		const doc = event.currentTarget.ownerDocument;
+		const move = ( e ) =>
+			setDrag( { x: e.clientX - start.x, y: e.clientY - start.y } );
+		const end = () => {
+			doc.removeEventListener( 'pointermove', move );
+			doc.removeEventListener( 'pointerup', end );
+		};
+		doc.addEventListener( 'pointermove', move );
+		doc.addEventListener( 'pointerup', end );
+	};
 
 	const title = getBlockType( name )?.title || __( 'Block', 'mighty-press' );
 
@@ -234,7 +305,7 @@ export function QuickSettings( { children } ) {
 				<Popover
 					className="mighty-press-quick-settings"
 					anchor={ anchor }
-					placement="right-start"
+					placement={ `${ side }-start` }
 					offset={ 16 }
 					shift
 					resize
@@ -244,11 +315,17 @@ export function QuickSettings( { children } ) {
 					onClose={ () => setIsOpen( false ) }
 				>
 					<div
+						ref={ panelRef }
 						className="mighty-press-quick-settings__panel"
 						role="dialog"
 						aria-label={ title }
 					>
-						<div className="mighty-press-quick-settings__header">
+						{ /* Drag the header to move the pop-up; double-click puts it back. */ }
+						<div
+							className="mighty-press-quick-settings__header"
+							onPointerDown={ startDrag }
+							onDoubleClick={ () => setDrag( { x: 0, y: 0 } ) }
+						>
 							<span className="mighty-press-quick-settings__title">
 								{ title }
 							</span>
@@ -268,6 +345,31 @@ export function QuickSettings( { children } ) {
 								}
 								isPressed={ autoOpen }
 								onClick={ () => setAutoOpen( ! autoOpen ) }
+							/>
+							<Button
+								size="small"
+								icon={
+									side === 'right' ? arrowLeft : arrowRight
+								}
+								label={
+									side === 'right'
+										? __(
+												'Show on the left of blocks',
+												'mighty-press'
+											)
+										: __(
+												'Show on the right of blocks',
+												'mighty-press'
+											)
+								}
+								onClick={ () => {
+									setDrag( { x: 0, y: 0 } );
+									setPref(
+										PREF_SCOPE,
+										PREF_SIDE,
+										side === 'right' ? 'left' : 'right'
+									);
+								} }
 							/>
 							<Button
 								size="small"

@@ -1,0 +1,9 @@
+// Accordion (standard 6.14): native <details>, styled. Item borders, title
+// padding and colors come from the parent's instance CSS.
+:root .mighty-press-accordion {
+	--mighty-press-accordion-icon: var(--mighty-press-color-primary);
+	display: flex;
+	flex-direction: column;
+	gap: var(--mighty-press-space-2);
+	box-sizing: border-box;
+}
