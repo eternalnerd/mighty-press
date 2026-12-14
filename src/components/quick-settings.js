@@ -225,13 +225,17 @@ export function QuickSettings( { children } ) {
 
 	// The user opening a sidebar takes over from the pop-up; closing it hands
 	// back to the pop-up. Only transitions count, not the state on mount.
+	// Unselected blocks update lazily, so `sidebarOpen` can be stale when the
+	// block is selected again (the effect above may just have closed the
+	// sidebar): compare the store's current state instead.
 	const wasSidebarOpen = useRef( sidebarOpen );
 	useEffect( () => {
-		if ( sidebarOpen === wasSidebarOpen.current ) {
+		const open = !! activeArea();
+		if ( open === wasSidebarOpen.current ) {
 			return;
 		}
-		wasSidebarOpen.current = sidebarOpen;
-		if ( sidebarOpen ) {
+		wasSidebarOpen.current = open;
+		if ( open ) {
 			setIsOpen( false );
 			session.closedArea = null;
 			if ( isSelected ) {

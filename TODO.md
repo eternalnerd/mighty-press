@@ -173,7 +173,7 @@ Goal: header, footer and templates are built and edited in the Site Editor (the 
 
 ## Done
 
-- [x] 2026-12-14: Fixed `dev-site.sh` on a new site (SQLite activation redirect left MightyPress inactive, failing all CI e2e tests); e2e job timeout 30 min
+- [x] 2026-12-14: Fixed `dev-site.sh` on a new site (SQLite activation redirect left MightyPress inactive, failing all CI e2e tests); e2e job timeout 30 min; quick settings stale-sidebar race (CI-only failure, not reproduced locally)
 - [x] 2026-12-11: Leftovers from Phases 0–3 and 7: text toolbar highlight and link, dark colors and contrast check on the settings page, Google Fonts by name, dark preview in the editor, standalone JSON Schemas, block transforms, quick settings drag/side/anchor, layout-guide hover overlay, dev-site script and CI e2e, test-post cleanup, JSX add-on example and webpack helper, Query Loop term-meta filter, GitHub update checker; standard v0.27
 - [x] 2026-12-11: Phase 6 effects: Row/Column backgrounds, custom texture, parallax, shape dividers, effect layers, hover and entrance motion, site-wide animation switch; API 1.2.0; standard v0.26 (6.7, 6.16)
 - [x] 2026-12-11: Phase 5 site parts: Section sticky/overlay, Brand, Dark Mode Toggle, Navigation colors, six patterns, Site Editor e2e; standard v0.25 (6.15)
