@@ -56,6 +56,7 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ### Fixed
 - The plugin zip now includes the `patterns/` folder; installed sites had no MightyPress patterns before. (2026-12-11)
+- `npm run dev-site` on a new site activated only the SQLite plugin (its activation redirect ended the script), so MightyPress was inactive and every CI browser test failed. It now activates SQLite silently and fails if any plugin stays inactive; the CI e2e job also stops after 30 minutes. (2026-12-14)
 
 ### Design standard
 - v0.27: 4.5 dark colors and contrast check on the settings page, editor dark preview; 4.7 Google Fonts and `unicodeRange`; 6.4 side, drag and full-width anchoring; 6.5 hover overlay; 6.6 highlight and link; 6.11 term-field filter; new 6.17 Block transforms and 8.6 Releases and updates; 3.4 standalone schemas; 3.5 `webpack-addon.cjs` and the JSX example. (2026-12-11)

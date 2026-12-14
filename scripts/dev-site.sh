@@ -113,12 +113,16 @@ fi
 php "$DIR/wp.php" '
 	update_option( "permalink_structure", "" );
 	switch_theme( "twentytwentyfive" );
-	foreach ( array( "sqlite-database-integration/load.php", "mighty-press/mighty-press.php", "acme-notice/acme-notice.php" ) as $p ) {
+	$plugins = array( "sqlite-database-integration/load.php", "mighty-press/mighty-press.php", "acme-notice/acme-notice.php" );
+	foreach ( $plugins as $p ) {
 		if ( ! is_plugin_active( $p ) ) {
-			$r = activate_plugin( $p );
+			// Silent for SQLite: its activation hook redirects and exits, which would end this script.
+			$r = activate_plugin( $p, "", false, $p === $plugins[0] );
 			if ( is_wp_error( $r ) ) { fwrite( STDERR, $p . ": " . $r->get_error_message() . "\n" ); exit( 1 ); }
 		}
 	}
+	$missing = array_filter( $plugins, fn( $p ) => ! is_plugin_active( $p ) );
+	if ( $missing ) { fwrite( STDERR, "Not active: " . implode( ", ", $missing ) . "\n" ); exit( 1 ); }
 	echo "Ready: ", home_url(), " (WordPress ", get_bloginfo( "version" ), ")\n";
 '
 
