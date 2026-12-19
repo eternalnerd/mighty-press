@@ -7,6 +7,8 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+## [0.1.0-alpha.5] - 2026-12-19
+
 ### Added
 - Text toolbar: **highlight** selected words with a token or custom background color, and **link** them (with an option to open in a new tab). (2026-12-11)
 - Settings → MightyPress: a **Dark colors** grid (no JSON needed for dark mode) and a live **contrast check** that shows WCAG ratios for text, headings, links and buttons, light and dark, as you type. (2026-12-11)

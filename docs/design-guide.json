@@ -4,7 +4,7 @@
 		"name": "MightyPress design guide",
 		"purpose": "Everything an agent or developer needs to rebuild an existing WordPress theme design on MightyPress: map the theme to design tokens (one JSON override file), then rebuild page content as MightyPress block markup.",
 		"plugin": "mighty-press",
-		"pluginVersion": "0.1.0-alpha.4",
+		"pluginVersion": "0.1.0-alpha.5",
 		"designStandard": "v0.27",
 		"humanReference": "docs/DESIGN-STANDARD.md (authoritative when this file and it disagree)",
 		"conventions": "Dotted paths (\"colors.text\") are attribute or token paths. {instance} is the instance selector `:root .{baseClass}.mighty-press-block-{uniqueId}`. JSON Schemas are draft-07; $ref targets are in /definitions."
@@ -190,7 +190,7 @@
 			"description": "For one site (not a theme): one JSON file with only the token keys that differ from the layers below. Import it from Settings > MightyPress > Import a JSON export (replaces all current overrides), or paste the overrides object into the JSON editor on that page.",
 			"format": {
 				"plugin": "mighty-press",
-				"version": "0.1.0-alpha.4",
+				"version": "0.1.0-alpha.5",
 				"overrides": "{ partial token tree, same shape as tokens/base.json }"
 			},
 			"schema": {
@@ -198,7 +198,7 @@
 			},
 			"example": {
 				"plugin": "mighty-press",
-				"version": "0.1.0-alpha.4",
+				"version": "0.1.0-alpha.5",
 				"overrides": {
 					"color": {
 						"primary": "#7a2e8f",
