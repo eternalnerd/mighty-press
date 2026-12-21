@@ -105,3 +105,73 @@ test( 'reduced motion: no autoplay, marquee still', async ( { browser } ) => {
 	).toBeHidden();
 	await context.close();
 } );
+
+test( 'slider in the editor: jump to a slide, follow the selection, show all', async ( {
+	page,
+} ) => {
+	const errors = [];
+	await newPost( page, errors );
+	const ids = await page.evaluate( () => {
+		const { createBlock } = window.wp.blocks;
+		const slide = ( content ) =>
+			createBlock( 'mighty-press/slide', {}, [
+				createBlock( 'mighty-press/text', { content } ),
+			] );
+		const slider = createBlock(
+			'mighty-press/slider',
+			{ label: 'Shows', arrows: true },
+			[ slide( 'First' ), slide( 'Second' ), slide( 'Third' ) ]
+		);
+		window.wp.data.dispatch( 'core/block-editor' ).insertBlocks( slider );
+		window.wp.data.dispatch( 'core/block-editor' ).clearSelectedBlock();
+		return slider.innerBlocks.map( ( s ) => s.innerBlocks[ 0 ].clientId );
+	} );
+	const canvas = editorFrame( page );
+	const slider = canvas.locator( '.mighty-press-slider' );
+	const track = slider.locator( '.mighty-press-slider__track' );
+	const text = ( t ) => track.getByText( t, { exact: true } );
+
+	await expect( text( 'First' ) ).toBeInViewport();
+	await expect( text( 'Third' ) ).not.toBeInViewport();
+	const page3 = slider.getByRole( 'button', { name: 'Show slide 3' } );
+	await page3.click();
+	await expect( page3 ).toHaveAttribute( 'aria-pressed', 'true' );
+	await expect( text( 'Third' ) ).toBeInViewport();
+	await expect( text( 'First' ) ).not.toBeInViewport();
+
+	// Arrows work in the editor.
+	await slider.getByRole( 'button', { name: 'Previous slide' } ).click();
+	await expect( text( 'Second' ) ).toBeInViewport();
+	await expect(
+		slider.getByRole( 'button', { name: 'Show slide 2' } )
+	).toHaveAttribute( 'aria-pressed', 'true' );
+
+	// Selecting a block on a hidden slide (as from List View) scrolls to it.
+	await page.evaluate(
+		( id ) =>
+			window.wp.data.dispatch( 'core/block-editor' ).selectBlock( id ),
+		ids[ 0 ]
+	);
+	await expect( text( 'First' ) ).toBeInViewport();
+
+	// Show all: every slide visible at once; nothing is saved.
+	await page.evaluate( () =>
+		window.wp.data.dispatch( 'core/block-editor' ).clearSelectedBlock()
+	);
+	await slider.getByRole( 'button', { name: 'Show all slides' } ).click();
+	for ( const t of [ 'First', 'Second', 'Third' ] ) {
+		await expect( text( t ) ).toBeInViewport();
+	}
+	await expect(
+		slider.getByRole( 'button', { name: /Show slide/ } )
+	).toHaveCount( 0 );
+	const attrs = await page.evaluate(
+		() =>
+			window.wp.data.select( 'core/block-editor' ).getBlocks()[ 0 ]
+				.attributes
+	);
+	expect( JSON.stringify( attrs ) ).not.toContain( 'showAll' );
+	await slider.getByRole( 'button', { name: 'Show one at a time' } ).click();
+	await expect( text( 'Second' ) ).not.toBeInViewport();
+	expect( errors ).toEqual( [] );
+} );

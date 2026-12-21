@@ -7,14 +7,26 @@
  * @package MightyPress
  *
  * @var array    $attributes Block attributes.
- * @var string   $content    Rendered slides.
+ * @var string   $content    Rendered slides (ignored when the slides come from a group).
  * @var WP_Block $block      Block instance.
  */
 
 use MightyPress\Blocks\Icons;
 use MightyPress\Blocks\Render;
+use MightyPress\Blocks\Slides;
 
-$mighty_press_count    = count( $block->inner_blocks );
+if ( 'group' === ( $attributes['source'] ?? 'inner' ) ) {
+	$mighty_press_slides = Slides::render_group( (int) ( $attributes['slideGroup'] ?? 0 ) );
+	if ( 0 === $mighty_press_slides['count'] ) {
+		return; // An empty group prints nothing.
+	}
+	$mighty_press_html  = $mighty_press_slides['html'];
+	$mighty_press_count = $mighty_press_slides['count'];
+} else {
+	$mighty_press_html  = $content;
+	$mighty_press_count = count( $block->inner_blocks );
+}
+
 $mighty_press_autoplay = max( 0, min( 60, (int) ( $attributes['autoplay'] ?? 0 ) ) );
 $mighty_press_label    = trim( (string) ( $attributes['label'] ?? '' ) );
 $mighty_press_controls = '';
@@ -63,6 +75,6 @@ $mighty_press_wrapper = Render::wrapper(
 printf(
 	'<div %1$s><div class="mighty-press-slider__track" tabindex="0">%2$s</div>%3$s</div>',
 	$mighty_press_wrapper, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped by get_block_wrapper_attributes().
-	$content, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered inner blocks.
+	$mighty_press_html, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Rendered slide blocks.
 	'' === $mighty_press_controls ? '' : '<div class="mighty-press-slider__controls">' . $mighty_press_controls . '</div>' // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Escaped above.
 );

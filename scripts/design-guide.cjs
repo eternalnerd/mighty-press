@@ -357,6 +357,10 @@ const ATTRS = {
 	'colors.rating': 'Star color.',
 	'slider:label':
 		'Accessible name of the carousel region (default "Slides").',
+	'slider:source':
+		'"inner" (default): the Slide blocks inside. "group": the published slides of `slideGroup`, edited under Slides in wp-admin (inner blocks are ignored and not saved).',
+	'slider:slideGroup':
+		'Term ID of the Slide group (taxonomy mighty_press_slide_group) used when source is "group".',
 	'slider:perView': 'Slides visible at once, 1–6, per device.',
 	'slider:gap': 'Space between slides.',
 	'slider:arrows': 'Show previous/next buttons.',

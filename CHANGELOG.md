@@ -7,6 +7,19 @@ Sections used: **Added**, **Changed**, **Deprecated**, **Removed**, **Fixed**, *
 
 ## [Unreleased]
 
+## [0.1.0-alpha.6] - 2026-12-21
+
+### Added
+- **Slide groups**: a Slides menu in wp-admin with Slide groups, so slides can be reused. Set a Slider's **Slides** to "From a slide group" to show that group's published slides in their Order, each until its optional end date. In the editor they show read-only with a dashed outline and a group tag, with **Edit slide** and **Add slide to group** links; the page saves only which group. (2026-12-21)
+- Slider in the editor: numbered buttons (and the arrows, when on) jump to any slide, selecting a block on another slide (e.g. from List View) scrolls to it, and **Show all slides** stacks every slide for editing. The view isn't saved. (2026-12-20)
+
+### Breaking
+- Slider: new attributes `source` (`inner` | `group`, default `inner`) and `slideGroup` (term ID). Existing sliders are unchanged. (2026-12-21)
+
+### Design standard
+- v0.29: 6.14 Slide groups: the slide post type and taxonomy, order and end date, how group slides render and how the editor shows them. (2026-12-21)
+- v0.28: 6.14 Editor: every item of a block must be reachable without List View; editor-only views are local state, never attributes. (2026-12-20)
+
 ## [0.1.0-alpha.5] - 2026-12-19
 
 ### Added

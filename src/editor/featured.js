@@ -28,9 +28,13 @@ function FeaturedToggle() {
 	if (
 		! meta ||
 		! ( FEATURED_META in meta ) ||
-		[ 'post', 'wp_template', 'wp_template_part', 'wp_block' ].includes(
-			postType
-		)
+		[
+			'post',
+			'wp_template',
+			'wp_template_part',
+			'wp_block',
+			'mighty_press_slide',
+		].includes( postType )
 	) {
 		return null;
 	}

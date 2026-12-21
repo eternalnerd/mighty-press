@@ -86,3 +86,66 @@
 	font: 500 11px/16px system-ui, sans-serif;
 	white-space: nowrap;
 }
+
+// Slider in the editor (standard 6.14): numbered buttons jump between slides;
+// "Show all slides" stacks them (per-view columns) so every slide can be seen
+// and edited at once. Editor view only, never saved.
+:root .mighty-press-slider.is-editor .mighty-press-slider__controls {
+	flex-wrap: wrap;
+}
+
+:root .mighty-press-slider.is-editor .mighty-press-slider__controls > .components-button {
+	order: 4;
+}
+
+:root .mighty-press-slider.is-editor .mighty-press-slider__pages {
+	display: inline-flex;
+	order: 0;
+	flex-wrap: wrap;
+	gap: 2px;
+}
+
+:root .mighty-press-slider.is-show-all .mighty-press-slider__track {
+	grid-template-columns: repeat(var(--mighty-press-slider-per-view), minmax(0, 1fr));
+	grid-auto-columns: auto;
+	grid-auto-flow: row;
+	overflow: visible;
+	scroll-snap-type: none;
+}
+
+// Slides from a slide group (standard 6.14): read-only previews here, edited
+// under Slides. A dashed accent border and a corner tag set them apart from
+// slides edited in place. Editor chrome, so fixed colors (the quick settings
+// accent) instead of tokens.
+:root .mighty-press-slider.is-slide-group {
+	--mighty-press-slide-group-accent: #5b4bdb;
+}
+
+:root .mighty-press-slider.is-slide-group .mighty-press-slider__track > [data-type="mighty-press/slide"] {
+	position: relative;
+	outline: 2px dashed var(--mighty-press-slide-group-accent);
+	outline-offset: -2px;
+	cursor: default;
+
+	&::before {
+		content: var(--mighty-press-slide-group-label, "Slide group");
+		position: absolute;
+		z-index: 2;
+		top: 0;
+		right: 0;
+		padding: 2px 8px;
+		border-bottom-left-radius: 6px;
+		background: var(--mighty-press-slide-group-accent);
+		color: #fff;
+		font: 500 11px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+		pointer-events: none;
+	}
+}
+
+:root .mighty-press-slider.is-editor .mighty-press-slider__empty {
+	margin: 0;
+	padding: 24px;
+	border: 2px dashed #5b4bdb;
+	text-align: center;
+	font: 13px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}

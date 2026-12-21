@@ -37,6 +37,15 @@
 			"type": "string",
 			"default": ""
 		},
+		"source": {
+			"type": "string",
+			"enum": [ "inner", "group" ],
+			"default": "inner"
+		},
+		"slideGroup": {
+			"type": "number",
+			"default": 0
+		},
 		"perView": {
 			"type": "object"
 		},

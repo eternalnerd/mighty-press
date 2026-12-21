@@ -3,7 +3,7 @@
 > The rulebook for this plugin. Every block, setting, and stylesheet follows it.
 > If code and this document disagree, fix one of them in the same change and log it in [CHANGELOG.md](../CHANGELOG.md).
 
-- **Status:** v0.27
+- **Status:** v0.29
 - **Last updated:** 2026-12-11
 - **Plugin name:** MightyPress. Code prefix `mighty-press` (see Section 2.1).
 
@@ -466,8 +466,9 @@ Blocks that move, open or switch follow one set of rules (Image, Card, Icon, Ico
 - **Work without JavaScript.** Use native HTML where it exists (Accordion is `<details>`/`<summary>`; one-open-at-a-time is the `name` attribute). Where a script is needed, the no-JS page still shows all content: Tabs print every panel under its title, Slider is a scroll-snap row that swipes. Controls that only work with the script are hidden until it adds `is-ready`.
 - **Follow WAI-ARIA patterns.** Tabs: `tablist`/`tab`/`tabpanel`, arrow keys, Home/End. Slider: a `region` with `aria-roledescription="carousel"`, labelled arrows and dots (`aria-current`), slides as `group`s. Progress: `role="progressbar"` with `aria-valuenow`/`aria-valuetext`. Ratings: `role="img"` with "Rated N out of 5".
 - **Motion.** Every animation is off under `prefers-reduced-motion` (Marquee stops and wraps, its duplicate is hidden; Slider never autoplays; pulses and bar growth stand still). Autoplay always comes with a pause button and stops on hover and focus. Duplicated content for loops is `aria-hidden`.
-- **Editor.** The editor shows the same markup with `is-editor` on the root; switching (active tab) and motion (marquee) are paused or driven by editor state, never by the front-end script. Items with a title (tab, accordion item) edit it in place.
+- **Editor.** The editor shows the same markup with `is-editor` on the root; switching (active tab) and motion (marquee) are paused or driven by editor state, never by the front-end script. Items with a title (tab, accordion item) edit it in place. Every item must be reachable without List View: the Slider shows numbered slide buttons and working arrows under the track, scrolls to the slide holding the selection, and has a "Show all slides" view that stacks them (per-view columns) for editing. Editor views like this are local state, never attributes.
 - **Structured data** is opt-in per block (Accordion's FAQ toggle prints `FAQPage` JSON-LD built from the rendered titles and answers, with HTML characters escaped).
+- **Slide groups.** Slides can live in their own list: post type `mighty_press_slide` (one Slide block per post, `template_lock: insert`; not public, no URLs) with the taxonomy `mighty_press_slide_group`. A Slider with `source: "group"` renders the group's published slides by Order (`menu_order`), then newest first, until each slide's optional end date (`mighty_press_slide_until`, site time; a future publish date sets the start), at most 50 (`Slides::render_group()`, which also stops a slide from rendering its own group). In the editor these slides are controlled inner blocks: shown, never saved into the page, editing mode `disabled`, with a dashed accent outline and a "Slide group: name" tag; the controls offer "Edit slide N" and "Add slide to group" (a new slide opened that way joins the group). An empty or missing group prints nothing on the front end.
 - Parent/child pairs pass settings down with block context (`mighty-press/accordionSingle`, `mighty-press/icon`), never by reading the parent in PHP.
 
 ### 6.15 Site parts and patterns

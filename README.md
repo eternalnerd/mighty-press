@@ -13,7 +13,7 @@ A personal Gutenberg block plugin with tabbed, responsive block settings (Conten
 
 ## Status
 
-**0.1.0-alpha.5.** Foundation, content, interactive and motion blocks, the token system with dark mode and color schemes, the settings page (dark colors, contrast check, Google Fonts), patterns and site parts, block styles, conditions, bindings, Query Loop filters, an extension API for add-on blocks, and updates from GitHub releases. Tested on WordPress 7.2 with Twenty Twenty-Five. Not yet used on a real site.
+**0.1.0-alpha.6.** Foundation, content, interactive and motion blocks, the token system with dark mode and color schemes, the settings page (dark colors, contrast check, Google Fonts), patterns and site parts, block styles, conditions, bindings, Query Loop filters, reusable slide groups, an extension API for add-on blocks, and updates from GitHub releases. Tested on WordPress 7.2 with Twenty Twenty-Five. Not yet used on a real site.
 
 ## Install
 

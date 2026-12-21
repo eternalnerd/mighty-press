@@ -415,3 +415,17 @@
 		font-size: 20px;
 	}
 }
+
+// Slider "From a slide group" links (standard 6.14).
+.mighty-press-slider-group__links {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: 4px;
+	margin: 8px 0 16px;
+}
+
+// Slide settings panel in the slide editor (standard 6.14).
+.mighty-press-slide-settings .components-base-control + .components-base-control {
+	margin-top: 16px;
+}

@@ -126,6 +126,8 @@ Goal: other plugins can add blocks and data sources that work like MightyPress's
 - [x] **P3** Run `examples/acme-notice` in CI and on the dev site (today the e2e test skips where it isn't active). Done 2026-12-11: active on the `dev-site.sh` site and in CI; the hosted dev site still needs it installed
 - [ ] **P3** Publish `scripts/webpack-addon.cjs` as an npm package (`@mighty-press/scripts`) once the API leaves alpha
 - [ ] **P3** Install `acme-notice` on the hosted dev site so its e2e tests run there too
+- [ ] **P3** Slide groups: drag to reorder a group's slides (today: the Order number in each slide, or the Order column)
+- [ ] **P3** Slide groups: a slide's own Inspector settings (background, height) are edited in the slide editor only; consider a per-slider override
 - [x] **P3** Query Loop filters: OR between conditions, "featured" for post types without sticky (a meta flag). Done 2026-12-11
 - [x] **P3** Query Loop: filter by taxonomy-term meta. Done 2026-12-11: `termMeta`, standard 6.11
 - [x] **P2** Button: icon, link popover in the block toolbar, small size. Done 2026-12-11 (plus large; bundled icon set, standard 6.13)
@@ -173,6 +175,9 @@ Goal: header, footer and templates are built and edited in the Site Editor (the 
 
 ## Done
 
+- [x] 2026-12-21: **0.1.0-alpha.6** released (slider editor navigation, slide groups)
+- [x] 2026-12-21: Slide groups: Slides post type and Slide groups, Slider source "From a slide group", read-only editor preview with group tag, Order and Show until; standard v0.29
+- [x] 2026-12-20: Slider editor navigation: numbered slide buttons, working arrows, follow selection, Show all slides; standard v0.28
 - [x] 2026-12-19: **0.1.0-alpha.5** released (everything since alpha.4: Phases 4–7 work, CI e2e)
 - [x] 2026-12-14: Fixed `dev-site.sh` on a new site (SQLite activation redirect left MightyPress inactive, failing all CI e2e tests); e2e job timeout 30 min; quick settings stale-sidebar race (CI-only failure, not reproduced locally)
 - [x] 2026-12-11: Leftovers from Phases 0–3 and 7: text toolbar highlight and link, dark colors and contrast check on the settings page, Google Fonts by name, dark preview in the editor, standalone JSON Schemas, block transforms, quick settings drag/side/anchor, layout-guide hover overlay, dev-site script and CI e2e, test-post cleanup, JSX add-on example and webpack helper, Query Loop term-meta filter, GitHub update checker; standard v0.27

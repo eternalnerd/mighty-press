@@ -16,6 +16,7 @@ import './block-styles';
 import './bindings';
 import './query-loop';
 import './featured';
+import './slides';
 
 export * from '../components';
 export * from '../hooks';
